@@ -163,6 +163,9 @@ vi.mock("@/features/auth/auth-client", () => ({
     .mockResolvedValue({ session: null, bars: [], activeRun: null }),
   getTabletMachinesRequest: vi.fn().mockResolvedValue({ machines: [] }),
   getAvailableOperatorsRequest: vi.fn().mockResolvedValue({ operators: [] }),
+  getTabletNotificationsRequest: vi.fn().mockResolvedValue({ notifications: [], unreadCount: 0 }),
+  markTabletNotificationReadRequest: vi.fn(),
+  operatorTabletHeartbeatRequest: vi.fn().mockResolvedValue({ success: true }),
   startMachineSessionRequest: vi.fn(),
   operatorTabletLogoutRequest: vi.fn(),
   endMachineSessionRequest: vi.fn(),
@@ -304,6 +307,13 @@ vi.mock("@/features/auth/auth-client", () => ({
       cuttingBarsPagination: { page: 1, pageSize: 10, total: 0, totalPages: 1 },
       barMetrics: { assigned: 0, inProgress: 0, fabricatedToday: 0, fabricatedTotal: 0 },
     },
+  }),
+  getMachineReleasableBarsRequest: vi.fn().mockResolvedValue({
+    bars: [
+      { id: "bar-1", offerId: "offer-1", offerReference: "OFF-001", reference: "OFF-001-B001" },
+      { id: "bar-2", offerId: "offer-2", offerReference: "OFF-002", reference: "OFF-002-B001" },
+    ],
+    pagination: { page: 1, pageSize: 50, total: 2, totalPages: 1 },
   }),
   getMachineHistoryRequest: vi
     .fn()
@@ -1142,9 +1152,59 @@ describe("shared UI foundation", () => {
       await screen.findByRole("heading", { name: "Choisissez une affaire" }),
     ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /OFF-2026-0042/ }));
-    expect(screen.getByText("OFF42-B001")).toBeInTheDocument();
-    expect(screen.getByText("Barres regroupées par profil")).toBeInTheDocument();
+    expect(await screen.findByText("OFF42-B001")).toBeInTheDocument();
+    expect(await screen.findByText(/Barres regroup/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Accueil production tablette" })).toHaveAttribute(
+      "href",
+      "/production/tablet?offerId=offer-1",
+    );
     expect(screen.queryByText("Aucune barre en attente")).not.toBeInTheDocument();
+  });
+
+  it("keeps the selected Affair in the URL and returns to the chooser with browser Back", async () => {
+    const previousUrl = `${window.location.pathname}${window.location.search}`;
+    window.history.replaceState({}, "", "/production/tablet?offerId=offer-1");
+    vi.mocked(getCurrentTabletOperatorRequest).mockResolvedValueOnce({
+      operator: { id: "operator-1", displayName: "Ahmed Ben Ali" },
+    });
+    vi.mocked(getCurrentMachineSessionRequest).mockResolvedValueOnce({
+      session: {
+        id: "session-1",
+        status: "ACTIVE",
+        machineId: "machine-1",
+        machineName: "Kaltenbach 01",
+        machineInternalNumber: "KAL-01",
+        leadOperatorId: "operator-1",
+        startedAt: "2026-01-01T08:00:00.000Z",
+        endedAt: null,
+        team: [{ id: "operator-1", displayName: "Ahmed Ben Ali", role: "LEAD" }],
+      },
+      offers: [{ id: "offer-1", reference: "OFF-2026-0042", name: "Atelier Nord", barCount: 0 }],
+      bars: [],
+      activeRun: null,
+      pagination: { page: 1, pageSize: 20, total: 0, totalPages: 1 },
+    });
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={queryClient}>
+        <OperatorTabletSessionView />
+      </QueryClientProvider>,
+    );
+
+    expect(await screen.findByRole("heading", { name: /OFF-2026-0042/ })).toBeInTheDocument();
+    expect(
+      await screen.findByText("Aucune barre en attente sur cette machine"),
+    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(getCurrentMachineSessionRequest).toHaveBeenCalledWith(
+        expect.objectContaining({ offerId: "offer-1" }),
+      ),
+    );
+    window.history.replaceState({}, "", "/production/tablet");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+    expect(await screen.findByRole("heading", { name: "Choisissez une affaire" })).toBeInTheDocument();
+    expect(window.location.search).toBe("");
+    window.history.replaceState({}, "", previousUrl);
   });
 
   it("renders the Offer-first workspace with a useful empty state", async () => {
@@ -2046,7 +2106,7 @@ describe("shared UI foundation", () => {
     expect(await screen.findByRole("heading", { name: "CNC-06" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Copier le numéro" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Actualiser" })).toBeInTheDocument();
-    expect(screen.getByText("Barres regroupées par profil")).toBeInTheDocument();
+    expect(await screen.findByText(/Barres regroup/)).toBeInTheDocument();
   });
 
   it("lets a manager release an unstarted bar from a machine in maintenance", async () => {
@@ -2125,8 +2185,8 @@ describe("shared UI foundation", () => {
       </QueryClientProvider>,
     );
 
-    await user.click(await screen.findByRole("button", { name: "Tout sélectionner (page)" }));
-    expect(screen.getByText(/2 éligible\(s\) sur cette page · 2 sélectionnée\(s\)/)).toBeInTheDocument();
+    await user.click(await screen.findByRole("button", { name: "Tout sélectionner (tous les résultats)" }));
+    expect(screen.getByText(/2 barre\(s\) affectée\(s\) sur cette machine · 2 sélectionnée\(s\) sur tous les résultats/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Libérer la sélection (2)" }));
     expect(await screen.findByRole("alertdialog")).toHaveTextContent("OFF-001-B001");
     await user.click(screen.getByRole("button", { name: "Confirmer la libération (2)" }));
@@ -3288,8 +3348,8 @@ describe("shared UI foundation", () => {
       </QueryClientProvider>,
     );
     expect(await screen.findByText("Catalogue des profils")).toBeInTheDocument();
-    await screen.findAllByRole("button", { name: "Modifier" });
-    await user.click(screen.getAllByRole("button", { name: "Modifier" })[0]!);
+    await screen.findByRole("button", { name: "Modifier IPE200" });
+    await user.click(screen.getByRole("button", { name: "Modifier IPE200" }));
     const designation = document.getElementById("catalog-profile")!;
     expect(designation).toBeEnabled();
     expect(screen.queryByLabelText("Référence du profil")).not.toBeInTheDocument();

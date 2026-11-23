@@ -446,11 +446,7 @@ function SavedPlans({
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Supprimer le reliquat du plan ?</AlertDialogTitle>
-            <AlertDialogDescription>
-              Les barres proposées mais non validées seront retirées du plan et ne seront pas
-              créées. Les barres déjà validées ne changent pas. L'action reste inscrite dans
-              l'historique.
-            </AlertDialogDescription>
+            <AlertDialogDescription>Les barres proposées mais non validées seront retirées du plan et ne seront pas créées. Les barres deja valides ne changent pas. L'action reste inscrite dans l'historique.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Retour</AlertDialogCancel>

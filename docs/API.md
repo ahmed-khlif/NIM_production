@@ -269,3 +269,6 @@ Paginated list sorting is server-side: supported `sortBy` fields and `sortDirect
 `GET /production/notifications` and `POST /production/notifications/:id/read` expose only the signed-in operator's persisted inbox and read state. When a lead starts a machine session, selected helpers receive an inbox notification in the same transaction as the history event.
 
 The operator who creates a machine session is its lead and alone may end that shared session. All active teammates may observe a `ProductionRun` and report a non-conformity, while only `startedByOperatorId` may finish or cancel that run. One running bar per physical machine remains enforced; a teammate may start the next bar after the current run ends, not concurrently on the same machine.
+
+
+The operator tablet accepts `offerId` for queue continuity after finishing or cancelling a bar. In addition to Affaires with currently assigned waiting bars, the API returns an empty queue for an Affaire with a production run in the same active machine session; arbitrary Affaire IDs remain rejected. This lets the operator continue with the next bar in the same Affaire, or see a clear completed-queue state when none remain.

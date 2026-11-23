@@ -673,7 +673,11 @@ export function PlanningCalendarView({ offerId, machineId }: PlanningCalendarVie
   };
   const visibleEvents = board?.events ?? [];
   const scheduledMachineIds = useMemo(() => new Set(visibleEvents.map((event) => event.machine.id)), [visibleEvents]);
-  const timelineMachines = showAllMachines
+  // An offer- or machine-scoped board is already a deliberate context. Keep its
+  // machines visible even before the first event is scheduled so the empty
+  // timeline remains actionable (and the user can schedule the first bar).
+  const keepScopedMachinesVisible = Boolean(activeOffer || activeMachine);
+  const timelineMachines = showAllMachines || keepScopedMachinesVisible
     ? board?.machines ?? []
     : (board?.machines ?? []).filter((machine) => scheduledMachineIds.has(machine.id));
   const detailEvent = detailQuery.data?.event;

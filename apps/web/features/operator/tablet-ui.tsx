@@ -17,14 +17,20 @@ import {
 } from "@/features/auth/auth-client";
 import type { OperatorIdentity } from "@nim/types";
 
+export function tabletQueueHref(offerId?: string | null): string {
+  return offerId ? `/production/tablet?offerId=${encodeURIComponent(offerId)}` : "/production/tablet";
+}
+
 export function TabletHeader({
   operator,
   machineName,
   action,
+  homeHref = "/production/tablet",
 }: {
   operator?: OperatorIdentity | null;
   machineName?: string;
   action?: React.ReactNode;
+  homeHref?: string;
 }): React.ReactNode {
   const queryClient = useQueryClient();
   const seenNotificationIds = useRef<Set<string> | null>(null);
@@ -82,7 +88,7 @@ export function TabletHeader({
     <header className="sticky top-0 z-20 border-b border-white/10 bg-[#111] text-white shadow-sm">
       <div className="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-4">
-          <Link href="/production/tablet" aria-label="Accueil production tablette">
+          <Link href={homeHref} aria-label="Accueil production tablette">
             <NimLogo compact invert />
           </Link>
           <span className="hidden h-8 w-px bg-white/15 sm:block" />

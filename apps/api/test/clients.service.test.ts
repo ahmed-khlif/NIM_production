@@ -1,9 +1,18 @@
 import { BadRequestException, ConflictException } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
-import * as XLSX from "xlsx";
+import ExcelJS from "exceljs";
 import type { PrismaService } from "../src/infrastructure/prisma/prisma.service";
 import type { PieceImageStorage } from "../src/pieces/piece-image.storage";
 import { ClientsService } from "../src/clients/clients.service";
+
+async function readWorkbookRows(buffer: Buffer): Promise<unknown[][]> {
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.load(buffer as never);
+  const worksheet = workbook.worksheets[0];
+  return worksheet
+    ? worksheet.getSheetValues().slice(1).map((row) => (Array.isArray(row) ? row.slice(1) : []))
+    : [];
+}
 
 const actor = {
   user: { id: "admin-1", username: "admin", displayName: "Admin", role: "ADMIN" as const },
@@ -247,8 +256,7 @@ describe("ClientsService", () => {
     const prisma = { client: { findMany: vi.fn().mockResolvedValue([client]) } };
     const { service } = makeService(prisma);
     const buffer = await service.exportWorkbook({ search: "NIM", status: "ALL" });
-    const workbook = XLSX.read(buffer, { type: "buffer" });
-    const rows = XLSX.utils.sheet_to_json<unknown[]>(workbook.Sheets.Clients!, { header: 1 });
+    const rows = await readWorkbookRows(buffer);
 
     expect(prisma.client.findMany).toHaveBeenCalledWith(
       expect.objectContaining({

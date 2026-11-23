@@ -8,3 +8,12 @@ allowBuilds:
   argon2: true
   esbuild: true
   prisma: true
+overrides:
+  body-parser: 2.4.0
+  deepmerge-ts: 8.0.2
+  effect: 3.22.4
+  js-yaml: 5.5.0
+  multer: 2.5.0
+  postcss: 8.5.29
+  qs: 6.17.1
+  uuid: 11.1.1

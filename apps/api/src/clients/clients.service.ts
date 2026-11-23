@@ -8,12 +8,12 @@ import {
 } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import { Prisma } from "@prisma/client";
-import * as XLSX from "xlsx";
 import { z } from "zod";
 import type { AuthContext } from "../auth/auth.types";
 import { PrismaService } from "../infrastructure/prisma/prisma.service";
 import { PieceImageStorage } from "../pieces/piece-image.storage";
 import { parseListSort } from "../list-sorting";
+import { writeXlsxWorkbook, type SpreadsheetCell } from "../infrastructure/spreadsheets/spreadsheet";
 
 const phoneSchema = z
   .string()
@@ -192,7 +192,7 @@ export class ClientsService {
 
   async exportWorkbook(input: ClientListOptions = {}): Promise<Buffer> {
     const clients = await this.exportData(input);
-    const rows = clients.map((client) => [
+    const rows: SpreadsheetCell[][] = clients.map((client) => [
       client.name,
       client.taxId ?? "",
       client.phoneNumbers.join(" · "),
@@ -202,33 +202,33 @@ export class ClientsService {
       client.createdAt,
       client.updatedAt,
     ]);
-    const sheet = XLSX.utils.aoa_to_sheet([
-      [
-        "Nom / raison sociale",
-        "Matricule fiscal",
-        "Téléphones",
-        "E-mails",
-        "Affaires liées",
-        "État",
-        "Créé le",
-        "Modifié le",
-      ],
-      ...rows,
-    ]);
-    sheet["!cols"] = [
-      { wch: 32 },
-      { wch: 24 },
-      { wch: 30 },
-      { wch: 32 },
-      { wch: 16 },
-      { wch: 14 },
-      { wch: 24 },
-      { wch: 24 },
+    const header: SpreadsheetCell[] = [
+      "Nom / raison sociale",
+      "Matricule fiscal",
+      "T\u00e9l\u00e9phones",
+      "E-mails",
+      "Affaires li\u00e9es",
+      "\u00c9tat",
+      "Cr\u00e9\u00e9 le",
+      "Modifi\u00e9 le",
     ];
-    if (clients.length > 0) sheet["!autofilter"] = { ref: `A1:H${clients.length + 1}` };
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, sheet, "Clients");
-    return Buffer.from(XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }));
+    return writeXlsxWorkbook(
+      [header, ...rows],
+      "Clients",
+      (worksheet) => {
+        worksheet.columns = [
+          { width: 32 },
+          { width: 24 },
+          { width: 30 },
+          { width: 32 },
+          { width: 16 },
+          { width: 14 },
+          { width: 24 },
+          { width: 24 },
+        ];
+        if (clients.length > 0) worksheet.autoFilter = `A1:H${clients.length + 1}`;
+      },
+    );
   }
 
   async get(id: string) {

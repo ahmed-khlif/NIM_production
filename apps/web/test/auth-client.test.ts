@@ -5,6 +5,7 @@ import {
   loginRequest,
   operatorTabletHeartbeatRequest,
   operatorTabletLogoutRequest,
+  abortAuthenticatedRequests,
 } from "@/features/auth/auth-client";
 
 describe("auth client", () => {
@@ -25,13 +26,29 @@ describe("auth client", () => {
       );
     vi.stubGlobal("fetch", fetchMock);
 
-    await expect(loginRequest({ username: "admin", password: "NimAdmin!2026" })).resolves.toEqual({
+    await expect(loginRequest({ username: "admin", password: "test-password" })).resolves.toEqual({
       user: { username: "admin" },
     });
     expect(fetchMock).toHaveBeenCalledWith(
       "http://localhost:4000/auth/login",
       expect.objectContaining({ credentials: "include", method: "POST" }),
     );
+  });
+
+  it("does not resolve an authenticated request after logout invalidates the client epoch", async () => {
+    let resolveFetch!: (response: Response) => void;
+    const fetchMock = vi.fn().mockReturnValue(
+      new Promise<Response>((resolve) => {
+        resolveFetch = resolve;
+      }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    const request = getCurrentUser();
+    abortAuthenticatedRequests();
+    resolveFetch(new Response(JSON.stringify({ user: { username: "admin" } }), { status: 200 }));
+
+    await expect(request).rejects.toMatchObject({ name: "AbortError" });
   });
 
   it("maps API errors to a stable ApiError", async () => {

@@ -596,7 +596,7 @@ export function MachineDetailView(): React.ReactNode {
       </div>
       <Card>
         <CardHeader className="nim-sticky-table-tools">
-          <CardTitle className="text-sm">Barres associées à la machine</CardTitle>
+          <CardTitle className="text-sm">Barres regroupées et associées à la machine</CardTitle>
           <p className="text-xs text-slate-500">
             Le total historique de barres fabriquées est de {machine.barMetrics.fabricatedTotal}.
           </p>
@@ -664,8 +664,7 @@ export function MachineDetailView(): React.ReactNode {
                       : "Tout sélectionner (tous les résultats)"}
                 </Button>
                 <span className="text-xs text-slate-500">
-                  {machine.barMetrics.assigned} barre(s) affectée(s) sur cette machine ·{" "}
-                  {selectedBarList.length} sélectionnée(s) sur tous les résultats
+                  {`${machine.barMetrics.assigned} barre(s) affectée(s) sur cette machine · ${selectedBarList.length} sélectionnée(s) sur tous les résultats`}
                 </span>
               </div>
               <Button

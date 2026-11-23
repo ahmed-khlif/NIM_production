@@ -1,10 +1,15 @@
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from "@nestjs/common";
 import { Prisma } from "@prisma/client";
-import * as XLSX from "xlsx";
 import { materialProfileSchema, updateMaterialProfileSchema } from "@nim/validation";
 import type { MaterialProfileCatalogItem } from "@nim/types";
 import type { AuthContext } from "../auth/auth.types";
 import { PrismaService } from "../infrastructure/prisma/prisma.service";
+import {
+  parseHtmlTableRecords,
+  readXlsxRows,
+  writeXlsxWorkbook,
+  type SpreadsheetCell,
+} from "../infrastructure/spreadsheets/spreadsheet";
 
 type MaterialProfileRecord = {
   id: string;
@@ -98,13 +103,13 @@ export class MaterialProfilesService {
     }
     let rows: unknown[][];
     try {
-      const workbook = XLSX.read(Buffer.from(dataBase64, "base64"), {
-        type: "buffer",
-        cellDates: false,
-      });
-      const sheet = workbook.Sheets[workbook.SheetNames[0]!];
-      if (!sheet) throw new Error("empty");
-      rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: null, raw: true }) as unknown[][];
+      const buffer = Buffer.from(dataBase64, "base64");
+      const text = buffer.toString("utf8");
+      const htmlText = text.includes("\uFFFD") ? buffer.toString("latin1") : text;
+      rows = /<\s*(?:html|table|meta)\b/i.test(htmlText)
+        ? parseHtmlTableRecords(htmlText)
+        : await readXlsxRows(buffer);
+      if (!rows.length) throw new Error("empty");
     } catch {
       throw new BadRequestException({
         code: "INVALID_WORKBOOK",
@@ -361,7 +366,7 @@ export class MaterialProfilesService {
       ...Array.from({ length: maxLengths }, (_, index) => `Longeure ${index + 1}`),
       "Actif",
     ];
-    const data = rows.map((row) => [
+    const data: SpreadsheetCell[][] = rows.map((row) => [
       row.profile,
       row.aliases.join(" ; "),
       Number(row.kgPerMeter),
@@ -369,10 +374,7 @@ export class MaterialProfilesService {
       ...Array(Math.max(0, maxLengths - row.rawLengthsMm.length)).fill(null),
       row.isActive ? "Oui" : "Non",
     ]);
-    const sheet = XLSX.utils.aoa_to_sheet([header, ...data]);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, sheet, "Profils matière");
-    return Buffer.from(XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }));
+    return writeXlsxWorkbook([header, ...data], "Profils matière");
   }
 
   async create(

@@ -27,14 +27,14 @@
     "argon2": "^0.41.1",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
     "helmet": "^8.3.0",
+    "highs": "^1.14.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
     "socket.io": "^4.8.4",
-    "xlsx": "0.18.5",
-    "zod": "^3.24.1",
-    "highs": "^1.14.0",
-    "dotenv": "^16.4.7"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@nestjs/testing": "^11.0.0",

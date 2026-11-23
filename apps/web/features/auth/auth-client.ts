@@ -473,6 +473,47 @@ export class ApiError extends Error {
   }
 }
 
+const activeRequestControllers = new Set<AbortController>();
+let authEpoch = 0;
+
+function createAbortError(): Error {
+  if (typeof DOMException !== "undefined") return new DOMException("Request cancelled", "AbortError");
+  const error = new Error("Request cancelled");
+  error.name = "AbortError";
+  return error;
+}
+
+function isAbortError(error: unknown): boolean {
+  return typeof error === "object" && error !== null && "name" in error
+    ? (error as { name?: unknown }).name === "AbortError"
+    : false;
+}
+
+export function abortAuthenticatedRequests(): void {
+  authEpoch += 1;
+  for (const controller of activeRequestControllers) controller.abort();
+  activeRequestControllers.clear();
+}
+
+function trackRequest(callerSignal?: AbortSignal) {
+  const controller = new AbortController();
+  const epoch = authEpoch;
+  const abortFromCaller = () => controller.abort();
+  if (callerSignal) {
+    if (callerSignal.aborted) controller.abort();
+    else callerSignal.addEventListener("abort", abortFromCaller, { once: true });
+  }
+  activeRequestControllers.add(controller);
+  return {
+    controller,
+    epoch,
+    release: () => {
+      activeRequestControllers.delete(controller);
+      callerSignal?.removeEventListener("abort", abortFromCaller);
+    },
+  };
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const method = (init?.method ?? "GET").toUpperCase();
   if (
@@ -487,25 +528,31 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       "Aucune action d’écriture n’est envoyée hors connexion. Rétablissez le réseau puis réessayez.",
     );
   }
+  const tracked = trackRequest(init?.signal ?? undefined);
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, {
       ...init,
       credentials: "include",
+      signal: tracked.controller.signal,
       headers: { "Content-Type": "application/json", ...init?.headers },
     });
-  } catch {
+  } catch (error) {
+    if (isAbortError(error) || tracked.epoch !== authEpoch) throw error;
     throw new ApiError(
       0,
       "NETWORK_ERROR",
       "Le serveur est indisponible. Vérifiez votre connexion.",
     );
+  } finally {
+    tracked.release();
   }
   const payload = (await response.json().catch(() => null)) as {
     code?: string;
     message?: string;
     details?: unknown;
   } | null;
+  if (tracked.epoch !== authEpoch) throw createAbortError();
   if (!response.ok)
     throw new ApiError(
       response.status,
@@ -524,25 +571,31 @@ async function uploadRequest<T>(path: string, formData: FormData): Promise<T> {
       "Aucune image n’est envoyée hors connexion. Rétablissez le réseau puis réessayez.",
     );
   }
+  const tracked = trackRequest();
   let response: Response;
   try {
     response = await fetch(`${API_URL}${path}`, {
       method: "POST",
       body: formData,
       credentials: "include",
+      signal: tracked.controller.signal,
     });
-  } catch {
+  } catch (error) {
+    if (isAbortError(error) || tracked.epoch !== authEpoch) throw error;
     throw new ApiError(
       0,
       "NETWORK_ERROR",
       "Le serveur est indisponible. Vérifiez votre connexion.",
     );
+  } finally {
+    tracked.release();
   }
   const payload = (await response.json().catch(() => null)) as {
     code?: string;
     message?: string;
     details?: unknown;
   } | null;
+  if (tracked.epoch !== authEpoch) throw createAbortError();
   if (!response.ok)
     throw new ApiError(
       response.status,

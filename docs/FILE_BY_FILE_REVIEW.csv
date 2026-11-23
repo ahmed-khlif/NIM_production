@@ -1,0 +1,509 @@
+﻿path,area,kind,lines,size_bytes,review_priority,review_note
+api/.env,api,asset/config,9,427,P0,SECURITY: archive contains populated environment; do not share or track; rotate if exposed.
+api/.env.example,api,asset/config,11,455,P2,"General backend configuration, testing and deployment."
+api/README.md,api,asset/config,24,3110,P2,"General backend configuration, testing and deployment."
+api/dist/app.module.d.ts,api,compiled,2,35,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/app.module.js,api,compiled,67,3564,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/assignments/assignments.controller.d.ts,api,compiled,17,1070,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/assignments/assignments.controller.js,api,compiled,113,5439,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/assignments/assignments.module.d.ts,api,compiled,2,43,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/assignments/assignments.module.js,api,compiled,25,1519,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/assignments/assignments.service.d.ts,api,compiled,45,1617,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/assignments/assignments.service.js,api,compiled,534,26786,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.controller.d.ts,api,compiled,20,725,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.controller.js,api,compiled,88,4020,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.decorators.d.ts,api,compiled,6,392,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.decorators.js,api,compiled,15,682,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.guards.d.ts,api,compiled,13,537,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.guards.js,api,compiled,63,2976,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.module.d.ts,api,compiled,2,36,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.module.js,api,compiled,25,1424,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.service.d.ts,api,compiled,80,2991,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.service.js,api,compiled,306,21690,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.types.d.ts,api,compiled,11,331,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/auth/auth.types.js,api,compiled,4,160,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/clients/clients.controller.d.ts,api,compiled,118,3669,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/clients/clients.controller.js,api,compiled,178,8056,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/clients/clients.module.d.ts,api,compiled,2,39,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/clients/clients.module.js,api,compiled,26,1498,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/clients/clients.service.d.ts,api,compiled,135,3967,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/clients/clients.service.js,api,compiled,529,22605,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/cutting-bars/cutting-bars.controller.d.ts,api,compiled,192,6478,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/cutting-bars/cutting-bars.controller.js,api,compiled,151,6985,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/cutting-bars/cutting-bars.module.d.ts,api,compiled,2,43,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/cutting-bars/cutting-bars.module.js,api,compiled,26,1587,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/cutting-bars/cutting-bars.service.d.ts,api,compiled,232,7305,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/cutting-bars/cutting-bars.service.js,api,compiled,900,43687,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/dashboard/dashboard.controller.d.ts,api,compiled,7,363,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/dashboard/dashboard.controller.js,api,compiled,44,2318,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/dashboard/dashboard.module.d.ts,api,compiled,2,41,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/dashboard/dashboard.module.js,api,compiled,25,1487,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/dashboard/dashboard.service.d.ts,api,compiled,23,996,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/dashboard/dashboard.service.js,api,compiled,489,23056,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/cutting-optimizer-execution.d.ts,api,compiled,10,410,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/cutting-optimizer-execution.js,api,compiled,118,5034,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/cutting-optimizer.d.ts,api,compiled,20,755,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/cutting-optimizer.js,api,compiled,574,27068,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/faconnage.controller.d.ts,api,compiled,85,2910,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/faconnage.controller.js,api,compiled,117,5752,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/faconnage.module.d.ts,api,compiled,2,41,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/faconnage.module.js,api,compiled,27,1741,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/faconnage.service.d.ts,api,compiled,84,3261,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/faconnage.service.js,api,compiled,851,45377,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/faconnage.types.d.ts,api,compiled,74,2209,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/faconnage.types.js,api,compiled,12,413,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/highs-cutting-solver.d.ts,api,compiled,29,1027,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/faconnage/highs-cutting-solver.js,api,compiled,155,6093,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/health/health.controller.d.ts,api,compiled,18,459,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/health/health.controller.js,api,compiled,68,3139,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/health/health.module.d.ts,api,compiled,2,38,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/health/health.module.js,api,compiled,17,1015,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/history/history.controller.d.ts,api,compiled,11,898,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/history/history.controller.js,api,compiled,92,4427,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/history/history.module.d.ts,api,compiled,2,39,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/history/history.module.js,api,compiled,24,1355,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/history/history.service.d.ts,api,compiled,17,564,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/history/history.service.js,api,compiled,116,5260,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/infrastructure/http/stable-exception.filter.d.ts,api,compiled,5,231,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/infrastructure/http/stable-exception.filter.js,api,compiled,60,3180,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/infrastructure/prisma/prisma.module.d.ts,api,compiled,2,38,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/infrastructure/prisma/prisma.module.js,api,compiled,18,1072,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/infrastructure/prisma/prisma.service.d.ts,api,compiled,5,227,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/infrastructure/prisma/prisma.service.js,api,compiled,20,1056,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/list-sorting.d.ts,api,compiled,8,308,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/list-sorting.js,api,compiled,15,646,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/machines/machines.controller.d.ts,api,compiled,82,3035,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/machines/machines.controller.js,api,compiled,207,9360,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/machines/machines.module.d.ts,api,compiled,2,40,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/machines/machines.module.js,api,compiled,21,1442,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/machines/machines.service.d.ts,api,compiled,81,2788,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/machines/machines.service.js,api,compiled,724,31918,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/main.d.ts,api,compiled,1,27,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/main.js,api,compiled,51,2408,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/material-profiles/material-profiles.controller.d.ts,api,compiled,42,1448,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/material-profiles/material-profiles.controller.js,api,compiled,107,5362,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/material-profiles/material-profiles.module.d.ts,api,compiled,2,48,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/material-profiles/material-profiles.module.js,api,compiled,24,1505,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/material-profiles/material-profiles.service.d.ts,api,compiled,38,1291,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/material-profiles/material-profiles.service.js,api,compiled,502,22963,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/notifications/notification-delivery.d.ts,api,compiled,18,580,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/notifications/notification-delivery.js,api,compiled,333,16355,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/notifications/notifications.controller.d.ts,api,compiled,9,642,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/notifications/notifications.controller.js,api,compiled,75,4161,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/notifications/notifications.module.d.ts,api,compiled,2,45,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/notifications/notifications.module.js,api,compiled,25,1516,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/notifications/notifications.service.d.ts,api,compiled,35,1170,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/notifications/notifications.service.js,api,compiled,126,5682,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/offers/offers.controller.d.ts,api,compiled,31,1556,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/offers/offers.controller.js,api,compiled,168,7767,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/offers/offers.module.d.ts,api,compiled,2,38,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/offers/offers.module.js,api,compiled,25,1390,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/offers/offers.service.d.ts,api,compiled,347,10774,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/offers/offers.service.js,api,compiled,948,42676,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operator-auth.decorators.d.ts,api,compiled,2,182,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operator-auth.decorators.js,api,compiled,12,553,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operator-auth.guard.d.ts,api,compiled,7,331,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operator-auth.guard.js,api,compiled,42,2145,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operator-auth.service.d.ts,api,compiled,26,1052,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operator-auth.service.js,api,compiled,209,9167,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operator-auth.types.d.ts,api,compiled,14,408,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operator-auth.types.js,api,compiled,4,187,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operator-tablet-auth.controller.d.ts,api,compiled,17,711,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operator-tablet-auth.controller.js,api,compiled,77,3840,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operators.controller.d.ts,api,compiled,12,460,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operators.controller.js,api,compiled,55,2759,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operators.module.d.ts,api,compiled,2,41,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operators.module.js,api,compiled,28,1900,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operators.service.d.ts,api,compiled,11,474,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/operators/operators.service.js,api,compiled,96,4378,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/pieces/offer-pieces.controller.d.ts,api,compiled,49,2416,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/pieces/offer-pieces.controller.js,api,compiled,241,11422,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/pieces/piece-image.storage.d.ts,api,compiled,7,250,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/pieces/piece-image.storage.js,api,compiled,46,2278,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/pieces/pieces.controller.d.ts,api,compiled,46,2003,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/pieces/pieces.controller.js,api,compiled,230,10344,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/pieces/pieces.module.d.ts,api,compiled,2,38,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/pieces/pieces.module.js,api,compiled,28,1725,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/pieces/pieces.service.d.ts,api,compiled,81,3380,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/pieces/pieces.service.js,api,compiled,1870,84981,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/planning/planning.controller.d.ts,api,compiled,29,1417,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/planning/planning.controller.js,api,compiled,144,6600,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/planning/planning.module.d.ts,api,compiled,2,40,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/planning/planning.module.js,api,compiled,26,1526,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/planning/planning.service.d.ts,api,compiled,45,1715,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/planning/planning.service.js,api,compiled,983,51160,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/production/production.controller.d.ts,api,compiled,22,983,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/production/production.controller.js,api,compiled,89,4413,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/production/production.module.d.ts,api,compiled,2,42,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/production/production.module.js,api,compiled,29,2063,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/production/production.service.d.ts,api,compiled,21,1053,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/production/production.service.js,api,compiled,608,29415,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/production/tablet-production.controller.d.ts,api,compiled,158,5446,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/production/tablet-production.controller.js,api,compiled,255,11833,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/production/tablet-production.service.d.ts,api,compiled,140,4569,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/production/tablet-production.service.js,api,compiled,1765,82381,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/quality/quality.controller.d.ts,api,compiled,46,1965,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/quality/quality.controller.js,api,compiled,148,7758,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/quality/quality.module.d.ts,api,compiled,2,39,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/quality/quality.module.js,api,compiled,26,1568,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/quality/quality.service.d.ts,api,compiled,69,2550,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/quality/quality.service.js,api,compiled,747,35107,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/realtime/realtime.gateway.d.ts,api,compiled,23,779,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/realtime/realtime.gateway.js,api,compiled,72,3158,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/realtime/realtime.module.d.ts,api,compiled,2,40,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/realtime/realtime.module.js,api,compiled,19,1257,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/realtime/realtime.service.d.ts,api,compiled,9,334,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/realtime/realtime.service.js,api,compiled,34,1632,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/settings/settings.controller.d.ts,api,compiled,12,483,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/settings/settings.controller.js,api,compiled,53,2585,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/settings/settings.module.d.ts,api,compiled,2,40,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/settings/settings.module.js,api,compiled,20,1342,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/settings/settings.service.d.ts,api,compiled,9,409,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/settings/settings.service.js,api,compiled,48,3063,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/users/users.controller.d.ts,api,compiled,53,1908,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/users/users.controller.js,api,compiled,129,6217,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/users/users.module.d.ts,api,compiled,2,37,P2,Generated output: inspect source instead; exclude from source packages.
+api/dist/users/users.module.js,api,compiled,18,1094,P2,Generated output: inspect source instead; exclude from source packages.
+api/nest-cli.json,api,asset/config,5,111,P2,"General backend configuration, testing and deployment."
+api/package.json,api,asset/config,50,1372,P0,Dependencies: xlsx@0.18.5 security remediation + install audit.
+api/prisma/migrations/20261008153756_auth_rbac/migration.sql,api,migration,67,2155,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261008155758_user_management/migration.sql,api,migration,5,156,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261008160437_machines/migration.sql,api,migration,26,764,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261008161057_pieces_piece_units/migration.sql,api,migration,77,2841,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261008193935_assignments_reassignment/migration.sql,api,migration,36,1417,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261008194000_assignment_active_unique/migration.sql,api,migration,4,182,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261008201433_production_operations/migration.sql,api,migration,41,1842,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261008201500_production_active_unique/migration.sql,api,migration,8,357,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261009095556_quality_controls/migration.sql,api,migration,37,1517,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261009113156_piece_import/migration.sql,api,migration,27,968,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261009210630_user_settings/migration.sql,api,migration,17,630,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261010104201_piece_images/migration.sql,api,migration,29,1113,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261011120000_quality_disposition_lifecycle/migration.sql,api,migration,90,3716,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261012100000_piece_tekla_fields/migration.sql,api,migration,8,302,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261012114500_piece_faconnage_indexes/migration.sql,api,migration,3,247,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261014170000_offers_isolation/migration.sql,api,migration,147,5796,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261015100000_cutting_bars_assignments/migration.sql,api,migration,80,4304,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261015143000_operators_tablet_production/migration.sql,api,migration,191,11114,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261015170000_use_existing_operator_users/migration.sql,api,migration,178,8825,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261016100000_cutting_plan_proposals/migration.sql,api,migration,194,8597,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261016100100_migrate_approved_cutting_plans/migration.sql,api,migration,10,443,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261018120000_cancel_running_tablet_production/migration.sql,api,migration,4,138,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261020100000_operator_email_password_login/migration.sql,api,migration,17,749,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261020110000_operator_username_password_login/migration.sql,api,migration,2,136,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261022120000_material_profile_catalog/migration.sql,api,migration,670,51526,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261022130000_material_profile_lookup_key/migration.sql,api,migration,8,325,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261023100000_real_notifications/migration.sql,api,migration,32,1333,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261101100000_client_directory/migration.sql,api,migration,52,2366,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261102110000_material_profile_aliases/migration.sql,api,migration,1,93,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261102130000_material_profile_reference/migration.sql,api,migration,7,387,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261104120000_remove_material_profile_reference/migration.sql,api,migration,3,100,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261104130000_remove_import_batch_storage/migration.sql,api,migration,4,229,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/20261106120000_machine_schedule_events/migration.sql,api,migration,74,4155,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/migrations/migration_lock.toml,api,migration,3,128,P1,SQL migration: execute on clean PostgreSQL and verify constraints/drift.
+api/prisma/schema.prisma,api,source,858,31285,P2,"General backend configuration, testing and deployment."
+api/prisma/seed.ts,api,source,20,970,P2,"General backend configuration, testing and deployment."
+api/src/app.module.ts,api,source,56,2124,P2,"General backend configuration, testing and deployment."
+api/src/assignments/assignments.controller.ts,api,source,79,2736,P1,"Check maintenance guards, concurrency, rollback and history."
+api/src/assignments/assignments.module.ts,api,source,13,528,P1,"Check maintenance guards, concurrency, rollback and history."
+api/src/assignments/assignments.service.ts,api,source,562,22660,P1,"Check maintenance guards, concurrency, rollback and history."
+api/src/auth/auth.controller.ts,api,source,44,1892,P1,"Check sessions, role guards, logout/cache, password handling."
+api/src/auth/auth.decorators.ts,api,source,16,731,P1,"Check sessions, role guards, logout/cache, password handling."
+api/src/auth/auth.guards.ts,api,source,38,1698,P1,"Check sessions, role guards, logout/cache, password handling."
+api/src/auth/auth.module.ts,api,source,13,466,P1,"Check sessions, role guards, logout/cache, password handling."
+api/src/auth/auth.service.ts,api,source,281,19736,P1,"Check sessions, role guards, logout/cache, password handling."
+api/src/auth/auth.types.ts,api,source,14,318,P1,"Check sessions, role guards, logout/cache, password handling."
+api/src/clients/clients.controller.ts,api,source,117,3646,P2,"Check archive/restore, export escaping and media privacy."
+api/src/clients/clients.module.ts,api,source,14,521,P2,"Check archive/restore, export escaping and media privacy."
+api/src/clients/clients.service.ts,api,source,536,18251,P2,"Check archive/restore, export escaping and media privacy."
+api/src/cutting-bars/cutting-bars.controller.ts,api,source,99,3058,P1,"Check bar assignment, release/cancel and unit membership."
+api/src/cutting-bars/cutting-bars.module.ts,api,source,14,563,P1,"Check bar assignment, release/cancel and unit membership."
+api/src/cutting-bars/cutting-bars.service.ts,api,source,957,38117,P1,"Check bar assignment, release/cancel and unit membership."
+api/src/dashboard/dashboard.controller.ts,api,source,17,711,P1,"Check KPI math, local date boundaries, unique units vs inspections."
+api/src/dashboard/dashboard.module.ts,api,source,13,514,P1,"Check KPI math, local date boundaries, unique units vs inspections."
+api/src/dashboard/dashboard.service.ts,api,source,581,23708,P1,Inspection cycles counted as records; verify unique-unit rate and timezone.
+api/src/faconnage/cutting-optimizer-execution.ts,api,source,114,3991,P0,"Check physical cut feasibility, kerf/offcut policy and solver fallback."
+api/src/faconnage/cutting-optimizer.ts,api,source,744,27357,P0,Physical kerf/offcut absent from length-only optimization; blocker.
+api/src/faconnage/faconnage.controller.ts,api,source,75,2498,P0,"Check physical cut feasibility, kerf/offcut policy and solver fallback."
+api/src/faconnage/faconnage.module.ts,api,source,15,704,P0,"Check physical cut feasibility, kerf/offcut policy and solver fallback."
+api/src/faconnage/faconnage.service.ts,api,source,945,40649,P0,"Check physical cut feasibility, kerf/offcut policy and solver fallback."
+api/src/faconnage/faconnage.types.ts,api,source,88,2268,P0,"Check physical cut feasibility, kerf/offcut policy and solver fallback."
+api/src/faconnage/highs-cutting-solver.ts,api,source,236,7282,P0,"Check physical cut feasibility, kerf/offcut policy and solver fallback."
+api/src/health/health.controller.ts,api,source,43,1440,P2,"General backend configuration, testing and deployment."
+api/src/health/health.module.ts,api,source,5,172,P2,"General backend configuration, testing and deployment."
+api/src/history/history.controller.ts,api,source,57,2059,P1,Verify append-oriented event emission and retained references.
+api/src/history/history.module.ts,api,source,12,422,P1,Verify append-oriented event emission and retained references.
+api/src/history/history.service.ts,api,source,107,4253,P1,Verify append-oriented event emission and retained references.
+api/src/infrastructure/http/stable-exception.filter.ts,api,source,55,2304,P2,"General backend configuration, testing and deployment."
+api/src/infrastructure/prisma/prisma.module.ts,api,source,6,205,P2,"General backend configuration, testing and deployment."
+api/src/infrastructure/prisma/prisma.service.ts,api,source,10,318,P2,"General backend configuration, testing and deployment."
+api/src/list-sorting.ts,api,source,20,737,P2,"General backend configuration, testing and deployment."
+api/src/machines/machines.controller.ts,api,source,173,5248,P1,"Check maintenance, role policy, active production and history."
+api/src/machines/machines.module.ts,api,source,9,500,P1,"Check maintenance, role policy, active production and history."
+api/src/machines/machines.service.ts,api,source,811,27753,P1,"Check maintenance, role policy, active production and history."
+api/src/main.ts,api,source,57,2353,P2,"General backend configuration, testing and deployment."
+api/src/material-profiles/material-profiles.controller.ts,api,source,50,2164,P1,Upgrade Excel parser; validate lengths/weights and CSV aliases.
+api/src/material-profiles/material-profiles.module.ts,api,source,12,487,P1,Upgrade Excel parser; validate lengths/weights and CSV aliases.
+api/src/material-profiles/material-profiles.service.ts,api,source,499,18271,P1,Upgrade Excel parser; validate lengths/weights and CSV aliases.
+api/src/notifications/notification-delivery.ts,api,source,377,15988,P2,"Check recipient scope, duplicate alerts, read state and delivery."
+api/src/notifications/notifications.controller.ts,api,source,32,1964,P2,"Check recipient scope, duplicate alerts, read state and delivery."
+api/src/notifications/notifications.module.ts,api,source,13,499,P2,"Check recipient scope, duplicate alerts, read state and delivery."
+api/src/notifications/notifications.service.ts,api,source,137,4720,P2,"Check recipient scope, duplicate alerts, read state and delivery."
+api/src/offers/offers.controller.ts,api,source,131,4033,P1,Check offer isolation and revision effects on cutting plans.
+api/src/offers/offers.module.ts,api,source,13,443,P1,Check offer isolation and revision effects on cutting plans.
+api/src/offers/offers.service.ts,api,source,1077,37947,P1,Check offer isolation and revision effects on cutting plans.
+api/src/operators/operator-auth.decorators.ts,api,source,14,617,P2,"General backend configuration, testing and deployment."
+api/src/operators/operator-auth.guard.ts,api,source,23,1015,P2,"General backend configuration, testing and deployment."
+api/src/operators/operator-auth.service.ts,api,source,216,7251,P2,"General backend configuration, testing and deployment."
+api/src/operators/operator-auth.types.ts,api,source,18,392,P2,"General backend configuration, testing and deployment."
+api/src/operators/operator-tablet-auth.controller.ts,api,source,47,1679,P2,"General backend configuration, testing and deployment."
+api/src/operators/operators.controller.ts,api,source,23,877,P2,"General backend configuration, testing and deployment."
+api/src/operators/operators.module.ts,api,source,16,781,P2,"General backend configuration, testing and deployment."
+api/src/operators/operators.service.ts,api,source,80,2794,P2,"General backend configuration, testing and deployment."
+api/src/pieces/offer-pieces.controller.ts,api,source,191,6298,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+api/src/pieces/piece-image.storage.ts,api,source,38,1320,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+api/src/pieces/pieces.controller.ts,api,source,184,5910,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+api/src/pieces/pieces.module.ts,api,source,16,693,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+api/src/pieces/pieces.service.ts,api,source,2158,75878,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+api/src/planning/planning.controller.ts,api,source,73,2556,P1,"Check overlap locks, calendar boundaries, and text encoding."
+api/src/planning/planning.module.ts,api,source,14,537,P1,"Check overlap locks, calendar boundaries, and text encoding."
+api/src/planning/planning.service.ts,api,source,1063,46008,P1,"Check overlap locks, calendar boundaries, and text encoding."
+api/src/production/production.controller.ts,api,source,41,1656,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+api/src/production/production.module.ts,api,source,20,965,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+api/src/production/production.service.ts,api,source,646,24520,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+api/src/production/tablet-production.controller.ts,api,source,175,5321,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+api/src/production/tablet-production.service.ts,api,source,1862,69095,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+api/src/quality/quality.controller.ts,api,source,120,4350,P1,"Check inspection cycles, nonconformity/disposition and audit."
+api/src/quality/quality.module.ts,api,source,14,586,P1,"Check inspection cycles, nonconformity/disposition and audit."
+api/src/quality/quality.service.ts,api,source,830,30692,P1,"Check inspection cycles, nonconformity/disposition and audit."
+api/src/realtime/realtime.gateway.ts,api,source,56,2027,P1,"Broadcast to all authenticated sockets, no session revalidation after connect."
+api/src/realtime/realtime.module.ts,api,source,7,341,P1,Check recipient authorization and session revocation.
+api/src/realtime/realtime.service.ts,api,source,31,1081,P1,Check recipient authorization and session revocation.
+api/src/settings/settings.controller.ts,api,source,21,901,P2,Check preferences and permissions.
+api/src/settings/settings.module.ts,api,source,8,422,P2,Check preferences and permissions.
+api/src/settings/settings.service.ts,api,source,29,1893,P2,Check preferences and permissions.
+api/src/users/users.controller.ts,api,source,74,3380,P1,Test admin role matrix and disabled account behavior.
+api/src/users/users.module.ts,api,source,6,241,P1,Test admin role matrix and disabled account behavior.
+api/storage/media/clients/cl_88841f9f2a991b2fc3bc0141bf3be77d/319125b3-4f81-4baf-881b-7e75ed2721c9.jpg,api,asset/config,231,7886,P0,Private uploaded media in archive; exclude from repository/source package.
+api/test/app.integration.test.ts,api,test,43,1618,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/assignments.service.test.ts,api,test,303,11223,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/auth.guards.test.ts,api,test,26,967,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/auth.service.test.ts,api,test,202,6905,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/clients.controller.test.ts,api,test,18,759,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/clients.service.test.ts,api,test,331,11438,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/cutting-bars.service.test.ts,api,test,539,20875,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/cutting-optimizer-execution.test.ts,api,test,22,784,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/dashboard.service.test.ts,api,test,238,8142,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/faconnage.optimizer.test.ts,api,test,101,3923,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/faconnage.service.test.ts,api,test,386,16938,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/health.controller.test.ts,api,test,36,1281,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/history.service.test.ts,api,test,92,3052,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/list-sorting.test.ts,api,test,26,1079,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/machines.service.test.ts,api,test,292,10633,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/material-profiles.service.test.ts,api,test,399,13204,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/notification-delivery.test.ts,api,test,168,5970,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/notifications.service.test.ts,api,test,144,5189,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/offers.service.test.ts,api,test,443,15693,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/operator-auth.service.test.ts,api,test,42,1496,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/operators.service.test.ts,api,test,178,6322,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/pieces.service.test.ts,api,test,959,36371,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/planning.service.test.ts,api,test,636,27494,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/production-monitor.controller.test.ts,api,test,22,1321,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/production.service.test.ts,api,test,534,19274,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/quality.service.test.ts,api,test,384,12337,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/realtime.service.test.ts,api,test,41,2233,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/settings.service.test.ts,api,test,27,1906,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/stable-exception.filter.test.ts,api,test,16,761,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/test/tablet-production.service.test.ts,api,test,819,28964,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+api/tsconfig.build.json,api,asset/config,5,158,P2,"General backend configuration, testing and deployment."
+api/tsconfig.json,api,asset/config,14,347,P2,"General backend configuration, testing and deployment."
+api/vitest.config.ts,api,source,8,177,P2,"General backend configuration, testing and deployment."
+web/README.md,web,asset/config,29,3536,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/(app)/assignments/page.tsx,web,source,5,121,P1,"Check maintenance guards, concurrency, rollback and history."
+web/app/(app)/clients/[clientId]/page.tsx,web,source,5,170,P2,"Check archive/restore, export escaping and media privacy."
+web/app/(app)/clients/page.tsx,web,source,5,149,P2,"Check archive/restore, export escaping and media privacy."
+web/app/(app)/dashboard/page.tsx,web,source,5,159,P1,"Check KPI math, local date boundaries, unique units vs inspections."
+web/app/(app)/error.tsx,web,source,9,1361,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/(app)/history/page.tsx,web,source,5,149,P1,Verify append-oriented event emission and retained references.
+web/app/(app)/layout.tsx,web,source,6,320,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/(app)/loading.tsx,web,source,5,489,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/(app)/machines/[id]/page.tsx,web,source,5,175,P1,"Check maintenance, role policy, active production and history."
+web/app/(app)/machines/[id]/planning/page.tsx,web,source,10,300,P1,"Check overlap locks, calendar boundaries, and text encoding."
+web/app/(app)/machines/page.tsx,web,source,5,154,P1,"Check maintenance, role policy, active production and history."
+web/app/(app)/notifications/page.tsx,web,source,5,179,P2,"Check recipient scope, duplicate alerts, read state and delivery."
+web/app/(app)/offers/[offerId]/bar-assignments/page.tsx,web,source,6,319,P1,Check offer isolation and revision effects on cutting plans.
+web/app/(app)/offers/[offerId]/bars/[barId]/page.tsx,web,source,5,178,P1,Check offer isolation and revision effects on cutting plans.
+web/app/(app)/offers/[offerId]/bars/page.tsx,web,source,6,278,P1,Check offer isolation and revision effects on cutting plans.
+web/app/(app)/offers/[offerId]/faconnage/page.tsx,web,source,10,322,P0,"Check physical cut feasibility, kerf/offcut policy and solver fallback."
+web/app/(app)/offers/[offerId]/history/page.tsx,web,source,10,281,P1,Verify append-oriented event emission and retained references.
+web/app/(app)/offers/[offerId]/layout.tsx,web,source,12,371,P1,Check offer isolation and revision effects on cutting plans.
+web/app/(app)/offers/[offerId]/page.tsx,web,source,10,300,P1,Check offer isolation and revision effects on cutting plans.
+web/app/(app)/offers/[offerId]/pieces/[id]/page.tsx,web,source,10,297,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/app/(app)/offers/[offerId]/pieces/import/page.tsx,web,source,10,297,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/app/(app)/offers/[offerId]/pieces/page.tsx,web,source,10,276,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/app/(app)/offers/[offerId]/planning/page.tsx,web,source,10,311,P1,"Check overlap locks, calendar boundaries, and text encoding."
+web/app/(app)/offers/[offerId]/production/page.tsx,web,source,10,308,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+web/app/(app)/offers/[offerId]/quality/page.tsx,web,source,11,447,P1,"Check inspection cycles, nonconformity/disposition and audit."
+web/app/(app)/offers/page.tsx,web,source,5,144,P1,Check offer isolation and revision effects on cutting plans.
+web/app/(app)/operators/page.tsx,web,source,5,142,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/(app)/pieces/[id]/page.tsx,web,source,5,121,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/app/(app)/pieces/faconnage/page.tsx,web,source,5,119,P0,"Check physical cut feasibility, kerf/offcut policy and solver fallback."
+web/app/(app)/pieces/import/page.tsx,web,source,5,122,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/app/(app)/pieces/page.tsx,web,source,5,116,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/app/(app)/planning/page.tsx,web,source,5,179,P1,"Check overlap locks, calendar boundaries, and text encoding."
+web/app/(app)/production/page.tsx,web,source,5,164,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+web/app/(app)/profile/page.tsx,web,source,5,146,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/(app)/quality/page.tsx,web,source,6,315,P1,"Check inspection cycles, nonconformity/disposition and audit."
+web/app/(app)/search/page.tsx,web,source,10,301,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/(app)/settings/page.tsx,web,source,5,154,P2,Check preferences and permissions.
+web/app/(app)/settings/profiles/page.tsx,web,source,5,187,P2,Check preferences and permissions.
+web/app/(app)/unauthorized/page.tsx,web,source,7,1177,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/(app)/users/page.tsx,web,source,5,139,P1,Test admin role matrix and disabled account behavior.
+web/app/(tablet)/layout.tsx,web,source,5,203,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/(tablet)/production/login/page.tsx,web,source,5,128,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+web/app/(tablet)/production/tablet/bars/[barId]/page.tsx,web,source,5,192,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+web/app/(tablet)/production/tablet/page.tsx,web,source,5,208,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+web/app/(tablet)/production/tablet/runs/[runId]/page.tsx,web,source,5,192,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+web/app/globals.css,web,source,400,9507,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/icon.svg,web,asset/config,6,308,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/layout.tsx,web,source,25,758,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/login/page.tsx,web,source,5,138,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/manifest.ts,web,source,18,564,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/not-found.tsx,web,source,7,1116,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/operator/page.tsx,web,source,5,117,P1,"Check tablet identity, session/team concurrency and touch UX."
+web/app/page.tsx,web,source,5,113,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/app/providers.tsx,web,source,40,1444,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/access/access-denied.tsx,web,source,16,611,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/brand/nim-logo.tsx,web,source,16,499,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/dashboard/dashboard-charts.tsx,web,source,567,28103,P1,"Check KPI math, local date boundaries, unique units vs inspections."
+web/components/layout/app-header.tsx,web,source,332,14259,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/layout/app-shell.tsx,web,source,25,815,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/layout/app-sidebar.tsx,web,source,223,8466,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/layout/global-search-form.tsx,web,source,137,5940,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/layout/navigation-config.ts,web,source,114,2443,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/navigation/return-navigation.tsx,web,source,106,2926,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/preferences/ui-preferences-sync.tsx,web,source,27,754,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/pwa/offline-status.tsx,web,source,37,1826,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/pwa/service-worker-register.tsx,web,source,10,274,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/realtime/realtime-sync.tsx,web,source,28,1095,P1,Check recipient authorization and session revocation.
+web/components/theme/theme-toggle.tsx,web,source,36,1125,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/alert-dialog.tsx,web,source,141,4433,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/avatar.tsx,web,source,50,1419,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/badge.tsx,web,source,36,1140,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/button.tsx,web,source,49,1980,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/card.tsx,web,source,76,1828,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/category-badge.tsx,web,source,30,1448,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/chart.tsx,web,source,126,3514,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/command.tsx,web,source,153,4887,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/confirm-dialog.tsx,web,source,5,460,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/data-table-shell.tsx,web,source,3,265,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/data-table.tsx,web,source,112,4338,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/date-picker.tsx,web,source,155,6359,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/dialog.tsx,web,source,104,3814,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/dropdown-menu.tsx,web,source,188,7632,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/empty-state.tsx,web,source,37,1166,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/filter-bar.tsx,web,source,5,458,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/input.tsx,web,source,22,814,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/kpi-card.tsx,web,source,8,1336,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/label.tsx,web,source,26,724,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/machine-status.tsx,web,source,7,426,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/page-header.tsx,web,source,43,1142,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/pagination.tsx,web,source,119,4321,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/priority-badge.tsx,web,source,13,694,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/production-progress.tsx,web,source,6,508,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/production-status-badge.tsx,web,source,30,856,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/progress.tsx,web,source,6,473,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/role-badge.tsx,web,source,54,1809,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/scroll-area.tsx,web,source,48,1656,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/search-field.tsx,web,source,6,408,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/select.tsx,web,source,152,5773,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/separator.tsx,web,source,31,770,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/sheet.tsx,web,source,122,4261,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/skeleton.tsx,web,source,15,266,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/status-badge.tsx,web,source,14,1161,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/suggestion-input.tsx,web,source,149,6083,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/switch.tsx,web,source,28,1196,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/table-sort.tsx,web,source,62,1751,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/table.tsx,web,source,418,14747,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/tabs.tsx,web,source,55,1927,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/time-picker.tsx,web,source,49,2481,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/timeline-item.tsx,web,source,4,759,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components/ui/tooltip.tsx,web,source,32,1267,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/components.json,web,asset/config,20,416,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/features/assignments/assignments-view.tsx,web,source,959,39742,P1,"Check maintenance guards, concurrency, rollback and history."
+web/features/auth/auth-client.ts,web,source,1970,62046,P1,"Check sessions, role guards, logout/cache, password handling."
+web/features/auth/auth-provider.tsx,web,source,44,1638,P1,Logout resets auth query only; remove all user-scoped data.
+web/features/auth/login-form.tsx,web,source,242,10555,P1,"Check sessions, role guards, logout/cache, password handling."
+web/features/auth/profile-view.tsx,web,source,143,8294,P1,"Check sessions, role guards, logout/cache, password handling."
+web/features/auth/protected-route.tsx,web,source,33,2557,P1,"Check sessions, role guards, logout/cache, password handling."
+web/features/clients/client-detail-view.tsx,web,source,364,14470,P2,"Check archive/restore, export escaping and media privacy."
+web/features/clients/client-exports.ts,web,source,77,3052,P2,"Check archive/restore, export escaping and media privacy."
+web/features/clients/client-form-sheet.tsx,web,source,239,9456,P2,"Check archive/restore, export escaping and media privacy."
+web/features/clients/clients-view.tsx,web,source,510,21258,P2,"Check archive/restore, export escaping and media privacy."
+web/features/dashboard/dashboard-view.tsx,web,source,693,28086,P1,"Check KPI math, local date boundaries, unique units vs inspections."
+web/features/history/event-labels.ts,web,source,1,97,P1,Verify append-oriented event emission and retained references.
+web/features/history/history-view.tsx,web,source,490,21875,P1,Verify append-oriented event emission and retained references.
+web/features/machines/machine-detail-view.tsx,web,source,1066,43982,P1,"Check maintenance, role policy, active production and history."
+web/features/machines/machines-view.tsx,web,source,972,39757,P1,"Check maintenance, role policy, active production and history."
+web/features/notifications/notifications-view.tsx,web,source,134,10704,P2,"Check recipient scope, duplicate alerts, read state and delivery."
+web/features/offers/cutting-bar-groups.ts,web,source,36,1089,P1,Check offer isolation and revision effects on cutting plans.
+web/features/offers/offer-bar-assignments-view.tsx,web,source,756,32063,P1,Check offer isolation and revision effects on cutting plans.
+web/features/offers/offer-bar-detail-view.tsx,web,source,325,13836,P1,Check offer isolation and revision effects on cutting plans.
+web/features/offers/offer-bar-ui.tsx,web,source,41,1365,P1,Check offer isolation and revision effects on cutting plans.
+web/features/offers/offer-bars-view.tsx,web,source,600,35691,P1,Check offer isolation and revision effects on cutting plans.
+web/features/offers/offer-form-sheet.tsx,web,source,344,14122,P1,Check offer isolation and revision effects on cutting plans.
+web/features/offers/offer-overview-view.tsx,web,source,529,25171,P1,Check offer isolation and revision effects on cutting plans.
+web/features/offers/offer-production-view.tsx,web,source,407,26098,P1,Check offer isolation and revision effects on cutting plans.
+web/features/offers/offer-ui.tsx,web,source,44,1284,P1,Check offer isolation and revision effects on cutting plans.
+web/features/offers/offer-workspace-navigation.ts,web,source,29,1471,P1,Check offer isolation and revision effects on cutting plans.
+web/features/offers/offer-workspace-shell.tsx,web,source,162,6742,P1,Check offer isolation and revision effects on cutting plans.
+web/features/offers/offers-view.tsx,web,source,394,21955,P1,Check offer isolation and revision effects on cutting plans.
+web/features/operator/operator-tablet-bar-view.tsx,web,source,289,11880,P1,"Check tablet identity, session/team concurrency and touch UX."
+web/features/operator/operator-tablet-login-view.tsx,web,source,180,8113,P1,"Check tablet identity, session/team concurrency and touch UX."
+web/features/operator/operator-tablet-run-view.tsx,web,source,625,25351,P1,"Check tablet identity, session/team concurrency and touch UX."
+web/features/operator/operator-tablet-session-view.tsx,web,source,1185,52094,P1,"Check tablet identity, session/team concurrency and touch UX."
+web/features/operator/operator-view.tsx,web,source,523,22985,P1,"Check tablet identity, session/team concurrency and touch UX."
+web/features/operator/tablet-ui.tsx,web,source,286,12340,P1,"Check tablet identity, session/team concurrency and touch UX."
+web/features/pieces/faconnage-optimization-panel.tsx,web,source,719,42295,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/features/pieces/faconnage-preparation-view.tsx,web,source,1005,41276,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/features/pieces/piece-detail-view.tsx,web,source,425,16034,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/features/pieces/piece-image-gallery.tsx,web,source,314,12085,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/features/pieces/piece-import-view.tsx,web,source,693,29805,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/features/pieces/pieces-view.tsx,web,source,1994,81259,P1,"Check piece/unit status, import validation, photos, cross-offer isolation."
+web/features/planning/offer-batch-schedule-sheet.tsx,web,source,388,29120,P1,"Check overlap locks, calendar boundaries, and text encoding."
+web/features/planning/planning-calendar-view.tsx,web,source,870,61974,P1,"Check overlap locks, calendar boundaries, and text encoding."
+web/features/planning/planning-time.ts,web,source,117,4793,P1,"Check overlap locks, calendar boundaries, and text encoding."
+web/features/production/production-home.tsx,web,source,118,10674,P1,"Check bar/unit synchronization, start/cancel/finish, duplicate requests."
+web/features/quality/quality-view.tsx,web,source,1325,58660,P1,"Check inspection cycles, nonconformity/disposition and audit."
+web/features/search/global-search-view.tsx,web,source,176,11785,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/features/settings/material-profiles-view.tsx,web,source,760,33987,P2,Check preferences and permissions.
+web/features/settings/settings-view.tsx,web,source,272,10664,P2,Check preferences and permissions.
+web/features/users/users-view.tsx,web,source,986,41855,P1,Test admin role matrix and disabled account behavior.
+web/lib/list-query-state.ts,web,source,51,2047,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/lib/query-client.ts,web,source,52,1862,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/lib/realtime-query-invalidation.ts,web,source,23,1583,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/lib/utils.ts,web,source,1,30,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/next-env.d.ts,web,source,6,268,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/next.config.ts,web,source,12,431,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/package.json,web,asset/config,62,1854,P1,Resolve Next 15.x version via lockfile and update patched release.
+web/postcss.config.mjs,web,asset/config,8,105,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/public/assets/brand/nim-logo.png,web,asset/config,1174,43329,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/public/assets/illustrations/login-security.png,web,asset/config,36156,1568562,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/public/assets/illustrations/machine-maintenance.png,web,asset/config,34515,1557359,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/public/assets/illustrations/production-in-progress.png,web,asset/config,42055,1778774,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/public/sw.js,web,source,9,1049,P1,Caches all same-origin successful GET requests; restrict cache.
+web/tailwind.config.ts,web,source,66,1887,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/test/auth-client.test.ts,web,test,111,3737,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/test/client-exports.test.ts,web,test,30,1067,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/test/event-labels.test.ts,web,test,19,877,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/test/list-query-state.test.tsx,web,test,45,1928,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/test/next-config.test.ts,web,test,8,294,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/test/planning-time.test.ts,web,test,36,1671,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/test/query-client.test.ts,web,test,18,992,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/test/realtime-query-invalidation.test.ts,web,test,30,1144,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/test/setup.ts,web,test,5,158,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/test/shared-ux.test.tsx,web,test,147,5331,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/test/table-server-sorting.test.tsx,web,test,22,992,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/test/ui-components.test.tsx,web,test,3649,148712,P2,Existing test: execute with full workspace; inspect assertions for regression scenarios.
+web/tsconfig.json,web,asset/config,29,441,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/tsconfig.tsbuildinfo,web,asset/config,1,301251,P2,"General Next.js view, accessible shadcn components and design tokens."
+web/vitest.config.ts,web,source,15,379,P2,"General Next.js view, accessible shadcn components and design tokens."

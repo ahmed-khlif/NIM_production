@@ -7,7 +7,7 @@ import { AuthService } from "../auth/auth.service";
 import type { AuthContext } from "../auth/auth.types";
 import { RealtimeService } from "./realtime.service";
 
-type AuthenticatedSocket = Socket & { data: { auth?: AuthContext } };
+type AuthenticatedSocket = Socket & { data: { auth?: AuthContext; sessionToken?: string } };
 
 const realtimeOrigins = (process.env.CORS_ORIGINS ?? process.env.APP_URL ?? "http://localhost:3000")
   .split(",")
@@ -43,14 +43,40 @@ export class RealtimeGateway implements OnModuleInit, OnModuleDestroy {
       client.disconnect(true);
       return;
     }
+    client.data.sessionToken = token;
     client.data.auth = auth;
     client.emit("realtime:connected", { userId: auth.user.id });
   }
 
   private broadcast(event: RealtimeEvent): void {
+    void this.broadcastAuthorized(event);
+  }
+
+  private async broadcastAuthorized(event: RealtimeEvent): Promise<void> {
     if (!this.server?.sockets?.sockets) return;
     for (const client of this.server.sockets.sockets.values()) {
-      if (client.data.auth) client.emit("realtime:event", event);
+      const auth = await this.refreshAuth(client as AuthenticatedSocket);
+      if (auth && this.canReceive(auth, event)) client.emit("realtime:event", event);
     }
+  }
+
+  private async refreshAuth(client: AuthenticatedSocket): Promise<AuthContext | null> {
+    const token = client.data.sessionToken;
+    const auth = token ? await this.auth.validateSession(token) : null;
+    if (!auth) {
+      client.disconnect(true);
+      return null;
+    }
+    client.data.auth = auth;
+    return auth;
+  }
+
+  private canReceive(auth: AuthContext, event: RealtimeEvent): boolean {
+    if (event.recipientUserIds?.includes(auth.user.id)) return true;
+    if (auth.user.role === "ADMIN" || auth.user.role === "PRODUCTION_MANAGER") return true;
+    if (auth.user.role === "QUALITY_CONTROLLER") {
+      return event.entityType === "QUALITY_CONTROL" || event.entityType === "NON_CONFORMITY";
+    }
+    return false;
   }
 }

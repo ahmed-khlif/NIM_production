@@ -25,7 +25,7 @@ import {
   getTabletBarRequest,
   startTabletBarRequest,
 } from "@/features/auth/auth-client";
-import { TabletBackButton, TabletHeader, TabletProblem } from "./tablet-ui";
+import { TabletBackButton, TabletHeader, TabletProblem, tabletQueueHref } from "./tablet-ui";
 
 function errorMessage(error: unknown): string {
   return error instanceof ApiError ? error.message : "Le serveur ne confirme pas cette action.";
@@ -109,12 +109,13 @@ export function OperatorTabletBarView(): React.ReactNode {
       <TabletHeader
         operator={operator}
         machineName={session.machineName}
+        homeHref={tabletQueueHref(bar.offerId)}
         action={
           <StatusBadge tone="info" className="min-h-8 px-3">Affectée</StatusBadge>
         }
       />
       <main className="mx-auto max-w-4xl space-y-4 p-4 pt-5 sm:p-6 sm:pt-7">
-        <TabletBackButton href="/production/tablet">File de la machine</TabletBackButton>
+        <TabletBackButton href={tabletQueueHref(bar.offerId)}>File de la machine</TabletBackButton>
         <section>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
             {bar.offerReference} · Détail barre

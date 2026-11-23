@@ -80,7 +80,7 @@ function printMaterialReport(report: Awaited<ReturnType<typeof getOfferMaterialR
       members.map((member) => member.reference).sort((left, right) => left.localeCompare(right, "fr", { numeric: true })),
     );
     const pieceReferences = members.flatMap((member) => member.items)
-      .map((item) => `${item.reference} × ${item.sequenceNumber}`);
+      .map((item) => `${item.reference} · ${item.sequenceNumber}`);
     const totalWaste = bar.wasteMm * members.length;
     const wasteRate = bar.rawLengthMm ? (bar.wasteMm / bar.rawLengthMm) * 100 : 0;
     const machine = bar.machine ? ` · ${escapeHtml(bar.machine.name)}` : "";

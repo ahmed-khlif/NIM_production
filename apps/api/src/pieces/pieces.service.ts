@@ -9,7 +9,6 @@ import {
 } from "@nestjs/common";
 import { Prisma } from "@prisma/client";
 import type { Piece, PieceProductionStatus, PieceUnitStatus } from "@prisma/client";
-import * as XLSX from "xlsx";
 import { randomUUID } from "node:crypto";
 import { deliverBusinessNotification } from "../notifications/notification-delivery";
 import { basename } from "node:path";
@@ -45,6 +44,7 @@ import type { AuthContext } from "../auth/auth.types";
 import { PrismaService } from "../infrastructure/prisma/prisma.service";
 import { RealtimeService } from "../realtime/realtime.service";
 import { PieceImageStorage } from "./piece-image.storage";
+import { parseHtmlTableRecords, readXlsxRows } from "../infrastructure/spreadsheets/spreadsheet";
 
 type PieceImageRecord = {
   id: string;
@@ -237,43 +237,10 @@ function materialProfileKey(value: string): string {
   return value.trim().replace(/\s+/g, "").toLocaleUpperCase();
 }
 
-function decodeHtml(value: string): string {
-  return value
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&apos;/gi, "'")
-    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, code: string) => String.fromCodePoint(parseInt(code, 16)));
-}
-
-function stripMarkup(value: string): string {
-  return decodeHtml(value.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "")).trim();
-}
-
-function parseHtmlTableRecords(content: string): string[][] {
-  const rows: string[][] = [];
-  for (const rowMatch of content.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
-    const row = [...rowMatch[1].matchAll(/<(?:td|th)\b[^>]*>([\s\S]*?)<\/(?:td|th)>/gi)].map(
-      (cell) => stripMarkup(cell[1]),
-    );
-    if (row.length > 0) rows.push(row);
-  }
-  return rows;
-}
-
-function parseSpreadsheetRecords(buffer: Buffer): string[][] {
+async function parseSpreadsheetRecords(buffer: Buffer): Promise<string[][]> {
   try {
-    const workbook = XLSX.read(buffer, { type: "buffer", cellDates: false, raw: false });
-    const firstSheetName = workbook.SheetNames[0];
-    if (!firstSheetName) return [];
-    const sheet = workbook.Sheets[firstSheetName];
-    return XLSX.utils.sheet_to_json<string[]>(sheet, {
-      header: 1,
-      raw: false,
-      defval: "",
-      blankrows: false,
-    });
+    const rows = await readXlsxRows(buffer);
+    return rows.map((row) => row.map((value) => String(value ?? "")));
   } catch {
     throw new BadRequestException({
       code: "INVALID_EXCEL_FORMAT",
@@ -295,11 +262,11 @@ function decodeImportBuffer(content: string, encoding: "text" | "base64"): Buffe
   return Buffer.from(content, "utf8");
 }
 
-function parseImportRecords(
+async function parseImportRecords(
   filename: string,
   content: string,
   encoding: "text" | "base64",
-): ParsedImportRecords {
+): Promise<ParsedImportRecords> {
   const extension = filename.toLowerCase().split(".").pop() ?? "";
   if (extension === "csv") {
     const csvContent =
@@ -325,7 +292,7 @@ function parseImportRecords(
   if (extension === "xls" && /<\s*(?:html|table|meta)\b/i.test(htmlText)) {
     return { records: parseHtmlTableRecords(htmlText), sourceFormat: "TEKLA_XLS" };
   }
-  return { records: parseSpreadsheetRecords(buffer), sourceFormat: "XLSX" };
+  return { records: await parseSpreadsheetRecords(buffer), sourceFormat: "XLSX" };
 }
 
 function parseLocalizedNumber(value: string | undefined): number | undefined {
@@ -850,7 +817,7 @@ export class PiecesService {
       });
     }
 
-    const { records, sourceFormat } = parseImportRecords(
+    const { records, sourceFormat } = await parseImportRecords(
       parsedRequest.data.filename,
       parsedRequest.data.content,
       parsedRequest.data.encoding,

@@ -47,7 +47,7 @@ import {
 } from "@/features/auth/auth-client";
 import { toast } from "sonner";
 import { getInitialListParam, useListQueryState } from "@/lib/list-query-state";
-import { TabletHeader, TabletProblem, formatTabletDate } from "./tablet-ui";
+import { TabletHeader, TabletProblem, formatTabletDate, tabletQueueHref } from "./tablet-ui";
 
 function errorMessage(error: unknown): string {
   return error instanceof ApiError ? error.message : "Le serveur de production est indisponible.";
@@ -60,6 +60,10 @@ function initials(operator: Pick<OperatorIdentity, "displayName">): string {
     .map((part) => part[0] ?? "")
     .join("")
     .toUpperCase();
+}
+
+function getSelectedOfferFromSession(): string {
+  return getInitialListParam("offerId");
 }
 
 function TeamMember({ member }: { member: MachineSessionMember }): React.ReactNode {
@@ -100,7 +104,7 @@ export function OperatorTabletSessionView(): React.ReactNode {
       ? Number(getInitialListParam("pageSize", "20"))
       : 20,
   );
-  const [selectedOfferId, setSelectedOfferId] = useState("");
+  const [selectedOfferId, setSelectedOfferId] = useState(getSelectedOfferFromSession);
   useEffect(() => {
     const timer = window.setTimeout(() => setQueueSearchDebounced(queueSearch.trim()), 250);
     return () => window.clearTimeout(timer);
@@ -115,6 +119,13 @@ export function OperatorTabletSessionView(): React.ReactNode {
   useEffect(() => {
     updateUrl({ search: queueSearch.trim(), page: queuePage, pageSize: queuePageSize });
   }, [queueSearch, queuePage, queuePageSize, updateUrl]);
+  const urlOfferId = urlParams.get("offerId");
+  useEffect(() => {
+    if (selectedOfferId === urlOfferId) return;
+    setSelectedOfferId(urlOfferId ?? "");
+    setQueuePage(1);
+    setQueueSearch("");
+  }, [selectedOfferId, urlOfferId]);
   const operatorQuery = useQuery({
     queryKey: ["tablet", "operator"],
     queryFn: getCurrentTabletOperatorRequest,
@@ -192,6 +203,8 @@ export function OperatorTabletSessionView(): React.ReactNode {
     mutationFn: endMachineSessionRequest,
     onSuccess: async () => {
       setSessionEndOpen(false);
+      setSelectedOfferId("");
+      updateUrl({ offerId: null, page: 1 });
       await queryClient.invalidateQueries({ queryKey: ["tablet", "current"] });
       await queryClient.invalidateQueries({ queryKey: ["tablet", "machines"] });
       await queryClient.invalidateQueries({ queryKey: ["tablet", "available-operators"] });
@@ -311,6 +324,7 @@ export function OperatorTabletSessionView(): React.ReactNode {
         <TabletHeader
           operator={operator}
           machineName={session.machineName}
+          homeHref={tabletQueueHref(selectedOfferId || activeRun?.offerId)}
           action={
             isSessionLead ? (
               <Button
@@ -583,6 +597,12 @@ export function OperatorTabletSessionView(): React.ReactNode {
                           setSelectedOfferId(offer.id);
                           setQueuePage(1);
                           setQueueSearch("");
+                          window.history.pushState(
+                            window.history.state,
+                            "",
+                            tabletQueueHref(offer.id),
+                          );
+                          window.dispatchEvent(new Event("nim:list-query-change"));
                         }}
                         className={
                           "flex min-h-16 items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nim-red " +
@@ -624,6 +644,7 @@ export function OperatorTabletSessionView(): React.ReactNode {
                       onClick={() => {
                         setSelectedOfferId("");
                         setQueuePage(1);
+                        updateUrl({ offerId: null, page: 1 });
                       }}
                     >
                       ← Retour aux affaires
@@ -654,8 +675,16 @@ export function OperatorTabletSessionView(): React.ReactNode {
                   <Card>
                     <CardContent className="p-6">
                       <EmptyState
-                        title="Aucune barre trouvée"
-                        description="Changez la recherche ou choisissez une autre affaire."
+                        title={
+                          selectedOffer.barCount === 0
+                            ? "Aucune barre en attente sur cette machine"
+                            : "Aucune barre trouvée"
+                        }
+                        description={
+                          selectedOffer.barCount === 0
+                            ? "Aucune autre barre affectée n’attend sur cette machine pour cette affaire. Revenez aux affaires ou attendez une nouvelle affectation."
+                            : "Changez la recherche ou choisissez une autre affaire."
+                        }
                       />
                     </CardContent>
                   </Card>

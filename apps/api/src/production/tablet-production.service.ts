@@ -507,11 +507,30 @@ export class TabletProductionService {
       }))
       .sort((left, right) => left.reference.localeCompare(right.reference, "fr"));
     if (options.offerId && !offers.some((offer) => offer.id === options.offerId)) {
-      throw new BadRequestException({
-        code: "OFFER_NOT_ASSIGNED_TO_MACHINE",
-        message:
-          "Cette affaire n’a plus de barre en attente sur cette machine. Actualisez la file.",
+      // Keep the operator in the Affair they just worked on after its final bar
+      // completes. Scope this empty queue to a real run from this machine session.
+      const sessionRun = await this.prisma.productionRun.findFirst({
+        where: { machineSessionId: session.id, cuttingBar: { offerId: options.offerId } },
+        select: { id: true },
       });
+      if (!sessionRun) {
+        throw new BadRequestException({
+          code: "OFFER_NOT_ASSIGNED_TO_MACHINE",
+          message: "Cette affaire n'est pas disponible dans votre session machine.",
+        });
+      }
+      const completedOffer = await this.prisma.offer.findUnique({
+        where: { id: options.offerId },
+        select: { id: true, reference: true, name: true },
+      });
+      if (!completedOffer) {
+        throw new BadRequestException({
+          code: "OFFER_NOT_ASSIGNED_TO_MACHINE",
+          message: "Cette affaire n'est pas disponible dans votre session machine.",
+        });
+      }
+      offers.push({ ...completedOffer, barCount: 0 });
+      offers.sort((left, right) => left.reference.localeCompare(right.reference, "fr"));
     }
     const queueWhere: Prisma.MachineBarAssignmentWhereInput = {
       machineId: session.machineId,

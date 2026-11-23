@@ -117,6 +117,81 @@ function runRecord(input: {
 }
 
 describe("TabletProductionService", () => {
+  it("keeps the just-completed Affair selected with an empty queue in the same session", async () => {
+    const session = {
+      id: "machine-session-1",
+      machineId: machine.id,
+      leadOperatorId: auth.operator.id,
+      status: "ACTIVE",
+      startedAt: new Date("2026-01-01T08:00:00Z"),
+      endedAt: null,
+      machine,
+      members: [teamMember],
+    };
+    const prisma = {
+      machineSessionOperator: {
+        findFirst: vi.fn().mockResolvedValue({ machineSession: session }),
+      },
+      cuttingBar: { groupBy: vi.fn().mockResolvedValue([]) },
+      productionRun: {
+        findFirst: vi
+          .fn()
+          .mockResolvedValueOnce({ id: "completed-run" })
+          .mockResolvedValueOnce(null),
+      },
+      offer: {
+        findUnique: vi.fn().mockResolvedValue({
+          id: "offer-1",
+          reference: "OFF-2026-0042",
+          name: "Atelier Nord",
+        }),
+      },
+      machineBarAssignment: {
+        findMany: vi.fn().mockResolvedValue([]),
+        count: vi.fn().mockResolvedValue(0),
+      },
+    };
+    const service = new TabletProductionService(prisma as never, {} as never);
+
+    await expect(service.getCurrentSession(auth, { offerId: "offer-1" })).resolves.toMatchObject({
+      offers: [{ id: "offer-1", reference: "OFF-2026-0042", barCount: 0 }],
+      bars: [],
+      activeRun: null,
+      pagination: { total: 0 },
+    });
+    expect(prisma.productionRun.findFirst).toHaveBeenCalledWith({
+      where: { machineSessionId: session.id, cuttingBar: { offerId: "offer-1" } },
+      select: { id: true },
+    });
+  });
+
+  it("does not allow an operator to reopen an Affair never worked in this machine session", async () => {
+    const session = {
+      id: "machine-session-1",
+      machineId: machine.id,
+      leadOperatorId: auth.operator.id,
+      status: "ACTIVE",
+      startedAt: new Date("2026-01-01T08:00:00Z"),
+      endedAt: null,
+      machine,
+      members: [teamMember],
+    };
+    const prisma = {
+      machineSessionOperator: {
+        findFirst: vi.fn().mockResolvedValue({ machineSession: session }),
+      },
+      cuttingBar: { groupBy: vi.fn().mockResolvedValue([]) },
+      productionRun: { findFirst: vi.fn().mockResolvedValue(null) },
+      offer: { findUnique: vi.fn() },
+    };
+    const service = new TabletProductionService(prisma as never, {} as never);
+
+    await expect(
+      service.getCurrentSession(auth, { offerId: "unrelated-offer" }),
+    ).rejects.toBeInstanceOf(BadRequestException);
+    expect(prisma.offer.findUnique).not.toHaveBeenCalled();
+  });
+
   it("shows available operators with a live presence signal and puts online operators first", async () => {
     const prisma = {
       user: {
@@ -158,9 +233,7 @@ describe("TabletProductionService", () => {
           {
             id: "busy",
             displayName: "Zied Busy",
-            machineSessionMemberships: [
-              { machineSession: { machine: { name: "Kaltenbach 01" } } },
-            ],
+            machineSessionMemberships: [{ machineSession: { machine: { name: "Kaltenbach 01" } } }],
           },
           { id: "free", displayName: "Sami Free", machineSessionMemberships: [] },
         ]),

@@ -50,7 +50,13 @@ import {
   reportTabletNonConformityRequest,
 } from "@/features/auth/auth-client";
 import type { ProductionNonConformityReason } from "@nim/types";
-import { TabletHeader, TabletProblem, elapsedTimeLabel, formatTabletDate } from "./tablet-ui";
+import {
+  TabletHeader,
+  TabletProblem,
+  elapsedTimeLabel,
+  formatTabletDate,
+  tabletQueueHref,
+} from "./tablet-ui";
 
 const reasonLabels: Record<ProductionNonConformityReason, string> = {
   DIMENSION: "Défaut dimensionnel",
@@ -127,7 +133,10 @@ export function OperatorTabletRunView(): React.ReactNode {
     onSuccess: async ({ run }) => {
       setFinishOpen(false);
       await invalidateProduction();
-      if (run.status === "COMPLETED") toast.success(`Fabrication de ${run.barReference} terminée`);
+      if (run.status === "COMPLETED") {
+        toast.success(`Fabrication de ${run.barReference} terminée`);
+        router.replace(tabletQueueHref(run.offerId));
+      }
     },
   });
   const cancelMutation = useMutation({
@@ -136,7 +145,7 @@ export function OperatorTabletRunView(): React.ReactNode {
       setCancelOpen(false);
       await invalidateProduction();
       toast.success("Lancement annulé. La barre est de nouveau dans la file de la machine.");
-      router.replace("/production/tablet");
+      router.replace(tabletQueueHref(run.offerId));
     },
   });
   useEffect(() => {
@@ -212,6 +221,7 @@ export function OperatorTabletRunView(): React.ReactNode {
       <TabletHeader
         operator={operator}
         machineName={run.machineName}
+        homeHref={tabletQueueHref(run.offerId)}
         action={
           <StatusBadge
             tone={running ? "warning" : run.status === "CANCELLED" ? "neutral" : "active"}
@@ -223,7 +233,7 @@ export function OperatorTabletRunView(): React.ReactNode {
       />
       <main className="mx-auto max-w-4xl space-y-4 p-4 pt-5 sm:p-6 sm:pt-7">
         <Button asChild variant="ghost" className="min-h-11 px-0">
-          <ReturnLink href="/production/tablet">
+          <ReturnLink href={tabletQueueHref(run.offerId)}>
             <ArrowLeft className="size-5" />
             Retour
           </ReturnLink>
@@ -407,7 +417,7 @@ export function OperatorTabletRunView(): React.ReactNode {
           </div>
         ) : (
           <Button asChild className="h-14 w-full text-base sm:mx-auto sm:max-w-md">
-            <Link href="/production/tablet">
+            <Link href={tabletQueueHref(run.offerId)}>
               <CheckCircle2 className="size-5" />
               Barre suivante
             </Link>

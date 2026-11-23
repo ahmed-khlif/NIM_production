@@ -432,6 +432,7 @@ export type RealtimeEvent = {
   entityType: string;
   entityId: string;
   actorUserId?: string;
+  recipientUserIds?: string[];
   occurredAt: string;
 };
 

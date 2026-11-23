@@ -47,7 +47,7 @@ describe("AuthService", () => {
   });
 
   it("creates a session and history event after valid credentials", async () => {
-    const passwordHash = await argon2.hash("NimAdmin!2026", { type: argon2.argon2id });
+    const passwordHash = await argon2.hash("test-password", { type: argon2.argon2id });
     const userRecord = {
       id: "user-1",
       username: "admin",
@@ -71,7 +71,7 @@ describe("AuthService", () => {
     const service = createService(prisma as never);
 
     const result = await service.login(
-      { username: "ADMIN", password: "NimAdmin!2026" },
+      { username: "ADMIN", password: "test-password" },
       { ipAddress: "127.0.0.1" },
     );
 

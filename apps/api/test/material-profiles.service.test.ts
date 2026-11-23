@@ -2,13 +2,29 @@ import { BadRequestException, ConflictException } from "@nestjs/common";
 import { Prisma } from "@prisma/client";
 import { describe, expect, it, vi } from "vitest";
 import { MaterialProfilesService } from "../src/material-profiles/material-profiles.service";
-import * as XLSX from "xlsx";
+import ExcelJS from "exceljs";
 
 const actor = {
   user: { id: "admin-1", username: "admin", displayName: "Admin", role: "ADMIN" as const },
   sessionId: "s1",
   tokenHash: "h1",
 };
+
+async function workbookBase64(rows: readonly (readonly unknown[])[]): Promise<string> {
+  const workbook = new ExcelJS.Workbook();
+  const worksheet = workbook.addWorksheet("Profils");
+  rows.forEach((row) => worksheet.addRow([...row]));
+  return Buffer.from(await workbook.xlsx.writeBuffer()).toString("base64");
+}
+
+async function readWorkbookRows(buffer: Buffer): Promise<unknown[][]> {
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.load(buffer as never);
+  const worksheet = workbook.worksheets[0];
+  return worksheet
+    ? worksheet.getSheetValues().slice(1).map((row) => (Array.isArray(row) ? row.slice(1) : []))
+    : [];
+}
 
 describe("MaterialProfilesService", () => {
   it("does not overwrite existing profiles unless the admin explicitly opts in", async () => {
@@ -76,8 +92,7 @@ describe("MaterialProfilesService", () => {
       materialProfile: { findMany: vi.fn().mockResolvedValue(rows) },
     } as never);
     const buffer = await service.exportWorkbook();
-    const book = XLSX.read(buffer, { type: "buffer" });
-    expect(XLSX.utils.sheet_to_json(book.Sheets[book.SheetNames[0]!]!, { header: 1 })).toEqual([
+    await expect(readWorkbookRows(buffer)).resolves.toEqual([
       [
         "D\u00e9signation",
         "Alias",
@@ -91,16 +106,11 @@ describe("MaterialProfilesService", () => {
   });
 
   it("previews the supplied French Excel catalogue columns and reports invalid rows", async () => {
-    const sheet = XLSX.utils.aoa_to_sheet([
+    const dataBase64 = await workbookBase64([
       ["Designation", "Poids (kg/m)", "Longeure 1", "Longeure 2", "Longeure 3"],
       ["IPE200", 22.4, 12100, 15100, null],
       ["UPN200", 0, null, null, null],
     ]);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, sheet, "Profils");
-    const dataBase64 = Buffer.from(
-      XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }),
-    ).toString("base64");
     const findMany = vi
       .fn()
       .mockResolvedValue([
@@ -140,16 +150,11 @@ describe("MaterialProfilesService", () => {
   });
 
   it("reports cross-row canonical and alias collisions before catalogue import", async () => {
-    const sheet = XLSX.utils.aoa_to_sheet([
+    const dataBase64 = await workbookBase64([
       ["Designation", "Alias", "Poids (kg/m)", "Longueur 1"],
       ["IPE200", "UPN200", 22.4, 12100],
       ["UPN200", "", 19.9, 12100],
     ]);
-    const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, sheet, "Profils");
-    const dataBase64 = Buffer.from(
-      XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }),
-    ).toString("base64");
     const service = new MaterialProfilesService({
       materialProfile: { findMany: vi.fn().mockResolvedValue([]) },
     } as never);

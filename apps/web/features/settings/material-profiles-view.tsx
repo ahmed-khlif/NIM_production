@@ -726,6 +726,7 @@ export function MaterialProfilesView(): React.ReactNode {
                               type="button"
                               variant="ghost"
                               size="sm"
+                              aria-label={`Modifier ${profile.profile}`}
                               onClick={() => beginEdit(profile)}
                             >
                               <Pencil className="size-4" />

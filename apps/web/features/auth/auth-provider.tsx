@@ -3,7 +3,7 @@
 import type { AuthenticatedUser } from "@nim/types";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createContext, useContext, useMemo } from "react";
-import { ApiError, getCurrentUser, logoutRequest } from "./auth-client";
+import { abortAuthenticatedRequests, ApiError, getCurrentUser, logoutRequest } from "./auth-client";
 
 type AuthContextValue = {
   user: AuthenticatedUser | null;
@@ -29,8 +29,13 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
       return result.data?.user ?? null;
     },
     logout: async () => {
-      await logoutRequest();
-      queryClient.setQueryData(["auth", "me"], null);
+      try {
+        await logoutRequest();
+      } finally {
+        abortAuthenticatedRequests();
+        await queryClient.cancelQueries();
+        queryClient.clear();
+      }
     },
   }), [query.data?.user, query.error, query.isLoading, query.refetch, queryClient]);
 
