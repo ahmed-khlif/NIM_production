@@ -1,0 +1,2 @@
+Error: HiGHS unavailable. Install the API workspace dependencies and verify its native/WASM loader. No result will be labelled HiGHS.
+    at main (/tmp/nim_bench_revision/validation/benchmarks/run-comparison.cjs:78:47)

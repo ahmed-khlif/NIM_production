@@ -1,0 +1,9 @@
+POST /auth/login -> 201
+POST /auth/login -> session established (cookie omitted from evidence)
+POST /offers -> 201
+POST /offers/cmxhc2359001pdffo1yup7g9i/pieces -> 201
+POST /offers/cmxhc2359001pdffo1yup7g9i/pieces -> 201
+POST /offers/cmxhc2359001pdffo1yup7g9i/pieces -> 201
+POST /offers/cmxhc2359001pdffo1yup7g9i/faconnage/optimize -> 201
+POST /offers/cmxhc2359001pdffo1yup7g9i/faconnage/plans/d6f31349-8b37-4645-9736-ce15d22ed228/validate -> 201
+POST /offers/cmxhc2359001pdffo1yup7g9i/faconnage/plans/d6f31349-8b37-4645-9736-ce15d22ed228/validate -> 409

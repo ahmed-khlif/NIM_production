@@ -564,7 +564,9 @@ export function OperatorTabletSessionView(): React.ReactNode {
                   </p>
                 </div>
                 <Button asChild className="min-h-14 text-base">
-                  <Link href={`/production/tablet/runs/${activeRun.id}`}>
+                  <Link
+                    href={`/production/tablet/runs/${activeRun.id}?offerId=${encodeURIComponent(activeRun.offerId)}`}
+                  >
                     Reprendre la fabrication
                     <ArrowRight className="size-5" />
                   </Link>

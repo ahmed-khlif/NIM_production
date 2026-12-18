@@ -105,6 +105,21 @@ function patternCutsSignature(cuts: number[]): string {
   return cuts.join(",");
 }
 
+function cutCount(cuts: number[]): number {
+  return cuts.reduce((sum, count) => sum + count, 0);
+}
+
+function physicalUsedLength(
+  requirements: NormalizedRequirement[],
+  cuts: number[],
+  kerfMm: number,
+): number {
+  return requirements.reduce(
+    (sum, requirement, index) => sum + requirement.lengthMm * (cuts[index] ?? 0),
+    0,
+  ) + kerfMm * cutCount(cuts);
+}
+
 @Injectable()
 export class CuttingOptimizer {
   private readonly highs = new HighsCuttingSolver();
@@ -120,7 +135,7 @@ export class CuttingOptimizer {
     const rawStockLimits: RawStockLimit[] = [...stockLimits.entries()].map(([lengthMm, quantity]) => ({ lengthMm, quantity }));
     const stockLimited = rawStockLimits.length > 0;
     const rawLengths = [...new Set(input.rawLengths.map((option) => option.lengthMm))].sort((a, b) => a - b);
-    const heuristic = this.bestFitDecreasing(requirements, rawLengths, stockLimited ? stockLimits : undefined);
+    const heuristic = this.bestFitDecreasing(requirements, rawLengths, input.kerfMm, stockLimited ? stockLimits : undefined);
     const objectiveScale = requirements.reduce((sum, item) => sum + item.quantity, 0) + 1;
 
     let recommended: CuttingPlanAlternative | null = heuristic;
@@ -131,14 +146,16 @@ export class CuttingOptimizer {
     let columnGenerationConverged = false;
     let exhaustivePatternSet = false;
     let solverAvailable = false;
+    let solverAttempted = false;
 
-    const exhaustive = this.generateExhaustivePatterns(requirements, rawLengths, stockLimited);
+    const exhaustive = this.generateExhaustivePatterns(requirements, rawLengths, input.kerfMm, stockLimited);
     generatedPatternCount = exhaustive.patterns.length;
     exhaustivePatternSet = !exhaustive.truncated;
 
     solverAvailable = await this.highs.available();
 
     if (solverAvailable && exhaustive.patterns.length > 0 && (exhaustivePatternSet || stockLimited)) {
+      solverAttempted = true;
       const mip = await this.highs.solveIntegerMaster(
         requirements,
         exhaustive.patterns,
@@ -147,7 +164,7 @@ export class CuttingOptimizer {
         rawStockLimits,
       );
       if (mip?.feasible) {
-        const solverPlan = this.planFromPatternCounts(requirements, exhaustive.patterns, mip.counts);
+        const solverPlan = this.planFromPatternCounts(requirements, exhaustive.patterns, mip.counts, input.kerfMm);
         if (!recommended || this.comparePlans(solverPlan, recommended) <= 0) recommended = solverPlan;
         status = mip.optimal && exhaustivePatternSet ? "OPTIMAL" : "FEASIBLE";
         method = "HIGHS_MILP_EXHAUSTIVE";
@@ -155,10 +172,12 @@ export class CuttingOptimizer {
     }
 
     if (solverAvailable && !stockLimited && (!exhaustivePatternSet || status === "HEURISTIC")) {
+      solverAttempted = true;
       const columnResult = await this.solveWithColumnGeneration(
         requirements,
         rawLengths,
-        heuristic ?? this.bestFitDecreasing(requirements, rawLengths)!,
+        input.kerfMm,
+        heuristic ?? this.bestFitDecreasing(requirements, rawLengths, input.kerfMm)!,
         objectiveScale,
       );
       generatedPatternCount = Math.max(generatedPatternCount, columnResult.patternCount);
@@ -186,7 +205,7 @@ export class CuttingOptimizer {
           stockLimited ? stockLimits : undefined,
         );
         if (exact) {
-          const exactPlan = this.planFromPatterns(requirements, exhaustive.patterns, exact.patternIds);
+          const exactPlan = this.planFromPatterns(requirements, exhaustive.patterns, exact.patternIds, input.kerfMm);
           if (!recommended || this.comparePlans(exactPlan, recommended) <= 0) recommended = exactPlan;
           status = "OPTIMAL";
           method = "PATTERN_INTEGER_SEARCH_FALLBACK";
@@ -195,7 +214,7 @@ export class CuttingOptimizer {
     }
 
     if (!recommended) throw new RawStockLimitError(input.profile);
-    const alternatives = stockLimited ? [] : this.buildAlternatives(requirements, rawLengths, recommended);
+    const alternatives = stockLimited ? [] : this.buildAlternatives(requirements, rawLengths, input.kerfMm, recommended);
     const producedByLength = new Map<number, number>();
     for (const bar of recommended.bars) {
       for (const cut of bar.cuts) {
@@ -205,6 +224,7 @@ export class CuttingOptimizer {
 
     return {
       profile: input.profile,
+      kerfMm: input.kerfMm,
       status,
       ...recommended,
       requirementSummary: requirements.map((item) => ({
@@ -215,7 +235,10 @@ export class CuttingOptimizer {
       alternatives,
       diagnostics: {
         method,
-        solver: solverAvailable ? "HIGHS" : "INTERNAL",
+        solver: method === "HIGHS_MILP_EXHAUSTIVE" || method === "COLUMN_GENERATION_MILP" ? "HIGHS" : "INTERNAL",
+        solverAvailable,
+        solverAttempted,
+        solverResolved: method === "HIGHS_MILP_EXHAUSTIVE" || method === "COLUMN_GENERATION_MILP",
         generatedPatternCount,
         columnGenerationIterations,
         columnGenerationConverged,
@@ -242,6 +265,7 @@ export class CuttingOptimizer {
   private bestFitDecreasing(
     requirements: NormalizedRequirement[],
     rawLengths: number[],
+    kerfMm: number,
     stockLimits?: Map<number, number>,
   ): CuttingPlanAlternative | null {
     type OpenBar = { rawLengthMm: number; remainingMm: number; cuts: number[] };
@@ -255,7 +279,7 @@ export class CuttingOptimizer {
         let bestBarIndex = -1;
         let bestRemaining = Number.POSITIVE_INFINITY;
         for (let barIndex = 0; barIndex < bars.length; barIndex += 1) {
-          const after = bars[barIndex].remainingMm - requirement.lengthMm;
+          const after = bars[barIndex].remainingMm - requirement.lengthMm - kerfMm;
           if (after >= 0 && after < bestRemaining) {
             bestRemaining = after;
             bestBarIndex = barIndex;
@@ -264,25 +288,26 @@ export class CuttingOptimizer {
 
         if (bestBarIndex === -1) {
           const rawLength = rawLengths.find(
-            (value) => value >= requirement.lengthMm &&
+            (value) => value >= requirement.lengthMm + kerfMm &&
               (!stockLimits?.has(value) || (usedByLength.get(value) ?? 0) < (stockLimits.get(value) ?? 0)),
           );
           if (rawLength === undefined) return null;
           usedByLength.set(rawLength, (usedByLength.get(rawLength) ?? 0) + 1);
           const cuts = Array.from({ length: requirements.length }, () => 0);
           cuts[typeIndex] = 1;
-          bars.push({ rawLengthMm: rawLength, remainingMm: rawLength - requirement.lengthMm, cuts });
+          bars.push({ rawLengthMm: rawLength, remainingMm: rawLength - requirement.lengthMm - kerfMm, cuts });
         } else {
-          bars[bestBarIndex].remainingMm -= requirement.lengthMm;
+          bars[bestBarIndex].remainingMm -= requirement.lengthMm + kerfMm;
           bars[bestBarIndex].cuts[typeIndex] += 1;
         }
       }
     }
 
     const plans = bars.map((bar) => {
-      const usedLengthMm = bar.rawLengthMm - bar.remainingMm;
+      const usedLengthMm = physicalUsedLength(requirements, bar.cuts, kerfMm);
       return {
         rawLengthMm: bar.rawLengthMm,
+        kerfMm,
         cuts: aggregateCuts(lengths, bar.cuts),
         usedLengthMm,
         wasteMm: bar.remainingMm,
@@ -302,6 +327,7 @@ export class CuttingOptimizer {
   private generateExhaustivePatterns(
     requirements: NormalizedRequirement[],
     rawLengths: number[],
+    kerfMm: number,
     preserveRawLength = false,
   ): GeneratedPatterns {
     const globalByCuts = new Map<string, Pattern>();
@@ -310,7 +336,7 @@ export class CuttingOptimizer {
     for (const rawLengthMm of rawLengths) {
       let generatedForRaw = 0;
       const cuts = Array.from({ length: requirements.length }, () => 0);
-      const visit = (index: number, remainingMm: number, usedLengthMm: number): void => {
+      const visit = (index: number, remainingMm: number): void => {
         if (
           generatedForRaw >= MAX_EXHAUSTIVE_PATTERNS_PER_RAW_LENGTH ||
           globalByCuts.size >= MAX_EXHAUSTIVE_TOTAL_PATTERNS
@@ -325,26 +351,23 @@ export class CuttingOptimizer {
             id: -1,
             rawLengthMm,
             cuts: [...cuts],
-            usedLengthMm,
-            wasteMm: rawLengthMm - usedLengthMm,
+            usedLengthMm: physicalUsedLength(requirements, cuts, kerfMm),
+            wasteMm: rawLengthMm - physicalUsedLength(requirements, cuts, kerfMm),
           }, preserveRawLength);
           return;
         }
 
         const requirement = requirements[index];
-        const maxCount = Math.min(requirement.quantity, Math.floor(remainingMm / requirement.lengthMm));
+        const perCutLength = requirement.lengthMm + kerfMm;
+        const maxCount = Math.min(requirement.quantity, Math.floor(remainingMm / perCutLength));
         for (let count = maxCount; count >= 0; count -= 1) {
           cuts[index] = count;
-          visit(
-            index + 1,
-            remainingMm - count * requirement.lengthMm,
-            usedLengthMm + count * requirement.lengthMm,
-          );
+          visit(index + 1, remainingMm - count * perCutLength);
           if (truncated && globalByCuts.size >= MAX_EXHAUSTIVE_TOTAL_PATTERNS) break;
         }
         cuts[index] = 0;
       };
-      visit(0, rawLengthMm, 0);
+      visit(0, rawLengthMm);
     }
 
     return {
@@ -356,13 +379,14 @@ export class CuttingOptimizer {
   private initialColumnGenerationPatterns(
     requirements: NormalizedRequirement[],
     rawLengths: number[],
+    kerfMm: number,
     heuristic: CuttingPlanAlternative,
   ): Pattern[] {
     const byCuts = new Map<string, Pattern>();
 
     // Single-piece columns guarantee an exact-demand feasible master problem.
     for (let pieceIndex = 0; pieceIndex < requirements.length; pieceIndex += 1) {
-      const rawLengthMm = rawLengths.find((raw) => raw >= requirements[pieceIndex].lengthMm);
+      const rawLengthMm = rawLengths.find((raw) => raw >= requirements[pieceIndex].lengthMm + kerfMm);
       if (rawLengthMm === undefined) continue;
       const cuts = requirements.map(() => 0);
       cuts[pieceIndex] = 1;
@@ -370,8 +394,8 @@ export class CuttingOptimizer {
         id: -1,
         rawLengthMm,
         cuts,
-        usedLengthMm: requirements[pieceIndex].lengthMm,
-        wasteMm: rawLengthMm - requirements[pieceIndex].lengthMm,
+        usedLengthMm: requirements[pieceIndex].lengthMm + kerfMm,
+        wasteMm: rawLengthMm - requirements[pieceIndex].lengthMm - kerfMm,
       });
     }
 
@@ -380,12 +404,12 @@ export class CuttingOptimizer {
       for (let pieceIndex = 0; pieceIndex < requirements.length; pieceIndex += 1) {
         const maxCount = Math.min(
           requirements[pieceIndex].quantity,
-          Math.floor(rawLengthMm / requirements[pieceIndex].lengthMm),
+          Math.floor(rawLengthMm / (requirements[pieceIndex].lengthMm + kerfMm)),
         );
         if (maxCount <= 0) continue;
         const cuts = requirements.map(() => 0);
         cuts[pieceIndex] = maxCount;
-        const usedLengthMm = maxCount * requirements[pieceIndex].lengthMm;
+        const usedLengthMm = maxCount * (requirements[pieceIndex].lengthMm + kerfMm);
         this.addDominantPattern(byCuts, {
           id: -1,
           rawLengthMm,
@@ -419,11 +443,12 @@ export class CuttingOptimizer {
   private async solveWithColumnGeneration(
     requirements: NormalizedRequirement[],
     rawLengths: number[],
+    kerfMm: number,
     heuristic: CuttingPlanAlternative,
     objectiveScale: number,
   ): Promise<{ plan: CuttingPlanAlternative | null; patternCount: number; iterations: number; optimalProof: boolean; converged: boolean }> {
     const byCuts = new Map<string, Pattern>();
-    for (const pattern of this.initialColumnGenerationPatterns(requirements, rawLengths, heuristic)) {
+    for (const pattern of this.initialColumnGenerationPatterns(requirements, rawLengths, kerfMm, heuristic)) {
       this.addDominantPattern(byCuts, pattern);
     }
 
@@ -443,10 +468,10 @@ export class CuttingOptimizer {
 
       let added = 0;
       for (const rawLengthMm of rawLengths) {
-        const priced = this.pricePattern(requirements, rawLengthMm, lp.rowDuals);
+        const priced = this.pricePattern(requirements, rawLengthMm, kerfMm, lp.rowDuals);
         if (!priced || priced.cuts.every((value) => value === 0)) continue;
         const usedLengthMm = priced.cuts.reduce(
-          (sum, count, index) => sum + count * requirements[index].lengthMm,
+          (sum, count, index) => sum + count * (requirements[index].lengthMm + kerfMm),
           0,
         );
         const candidate: Pattern = {
@@ -485,7 +510,7 @@ export class CuttingOptimizer {
     // integer global optimality without full branch-and-price. We therefore only
     // claim OPTIMAL when the pattern universe was exhaustive elsewhere.
     return {
-      plan: this.planFromPatternCounts(requirements, patterns, mip.counts),
+      plan: this.planFromPatternCounts(requirements, patterns, mip.counts, kerfMm),
       patternCount: patterns.length,
       iterations,
       optimalProof: false,
@@ -496,16 +521,17 @@ export class CuttingOptimizer {
   private pricePattern(
     requirements: NormalizedRequirement[],
     rawLengthMm: number,
+    kerfMm: number,
     duals: number[],
   ): PricingResult | null {
     const activeIndices = requirements
       .map((requirement, index) => ({ requirement, index, dual: duals[index] ?? 0 }))
-      .filter((item) => item.dual > COLUMN_EPSILON && item.requirement.lengthMm <= rawLengthMm);
+      .filter((item) => item.dual > COLUMN_EPSILON && item.requirement.lengthMm + kerfMm <= rawLengthMm);
     if (activeIndices.length === 0) return null;
 
     const divisor = activeIndices.reduce(
-      (current, item) => gcd(current, item.requirement.lengthMm),
-      activeIndices[0].requirement.lengthMm,
+      (current, item) => gcd(current, item.requirement.lengthMm + kerfMm),
+      activeIndices[0].requirement.lengthMm + kerfMm,
     );
     const capacity = Math.floor(rawLengthMm / divisor);
     if (capacity <= 0) return null;
@@ -517,7 +543,7 @@ export class CuttingOptimizer {
       while (remaining > 0) {
         const take = Math.min(chunk, remaining);
         items.push({
-          weight: (item.requirement.lengthMm / divisor) * take,
+          weight: ((item.requirement.lengthMm + kerfMm) / divisor) * take,
           value: item.dual * take,
           typeIndex: item.index,
           count: take,
@@ -668,16 +694,18 @@ export class CuttingOptimizer {
     requirements: NormalizedRequirement[],
     patterns: Pattern[],
     patternIds: number[],
+    kerfMm: number,
   ): CuttingPlanAlternative {
     const counts = patterns.map(() => 0);
     for (const patternId of patternIds) counts[patternId] += 1;
-    return this.planFromPatternCounts(requirements, patterns, counts);
+    return this.planFromPatternCounts(requirements, patterns, counts, kerfMm);
   }
 
   private planFromPatternCounts(
     requirements: NormalizedRequirement[],
     patterns: Pattern[],
     counts: number[],
+    kerfMm: number,
   ): CuttingPlanAlternative {
     const lengths = requirements.map((item) => item.lengthMm);
     const bars: CuttingBarPlan[] = [];
@@ -687,6 +715,7 @@ export class CuttingOptimizer {
       const pattern = patterns[patternIndex];
       const bar: CuttingBarPlan = {
         rawLengthMm: pattern.rawLengthMm,
+        kerfMm,
         cuts: aggregateCuts(lengths, pattern.cuts),
         usedLengthMm: pattern.usedLengthMm,
         wasteMm: pattern.wasteMm,
@@ -718,14 +747,15 @@ export class CuttingOptimizer {
   private buildAlternatives(
     requirements: NormalizedRequirement[],
     rawLengths: number[],
+    kerfMm: number,
     recommended: CuttingPlanAlternative,
   ): CuttingPlanAlternative[] {
     const candidates: CuttingPlanAlternative[] = [];
-    const bestFit = this.bestFitDecreasing(requirements, rawLengths);
+    const bestFit = this.bestFitDecreasing(requirements, rawLengths, kerfMm);
     if (bestFit) candidates.push(bestFit);
     for (const rawLength of rawLengths) {
-      if (requirements.every((requirement) => requirement.lengthMm <= rawLength)) {
-        const candidate = this.bestFitDecreasing(requirements, [rawLength]);
+      if (requirements.every((requirement) => requirement.lengthMm + kerfMm <= rawLength)) {
+        const candidate = this.bestFitDecreasing(requirements, [rawLength], kerfMm);
         if (candidate) candidates.push(candidate);
       }
     }

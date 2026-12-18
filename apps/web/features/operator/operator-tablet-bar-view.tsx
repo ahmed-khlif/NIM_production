@@ -59,7 +59,9 @@ export function OperatorTabletBarView(): React.ReactNode {
         queryClient.invalidateQueries({ queryKey: ["offer"] }),
         queryClient.invalidateQueries({ queryKey: ["machines"] }),
       ]);
-      router.push(`/production/tablet/runs/${run.id}`);
+      router.push(
+        `/production/tablet/runs/${run.id}?offerId=${encodeURIComponent(run.offerId)}`,
+      );
     },
   });
   useEffect(() => {

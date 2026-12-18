@@ -35,6 +35,8 @@ Available-piece profiles are grouped against active catalogue designations and a
 
 Optimization runs the solver before opening its write transaction. Plan/proposal persistence, availability recheck, and the history event remain atomic; the transaction allows up to 30 seconds for large valid plans instead of Prisma's 5-second default.
 
+The persisted optimization diagnostics distinguish solver availability from the result actually selected: `solverAvailable` means the HiGHS runtime loaded, `solverAttempted` means an adapter solve was invoked, and `solverResolved` means the retained plan came from HiGHS. The `solver` value is `HIGHS` only for `HIGHS_MILP_EXHAUSTIVE` or `COLUMN_GENERATION_MILP`; adapter failures remain eligible for the existing internal fallback and are reported as `INTERNAL`.
+
 `GET /offers/:id/production-summary` supports `page`, `pageSize`, `search` (reference/profile) and `status` (`PLANNED`, `ASSIGNED`, `IN_PROGRESS`, `COMPLETED`, `DELAYED`). `pagination.total` follows those row filters; `totals` remains the full-offer production summary.
 
 Offer totals expose `activeBarAssignments` and `activeProductionRuns` from canonical records for the bar cards. `activeAssignments` remains a compatibility count of unit-level assignment rows and can include the PieceUnits represented by those bars; do not add it to the bar count. `activeOperations` counts standalone legacy operations only; operations linked to currently assigned bars are excluded.

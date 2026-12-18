@@ -7,6 +7,7 @@ describe("CuttingOptimizerExecution", () => {
     const result = await execution.optimize([
       {
         profile: "IPE200",
+        kerfMm: 3,
         requirements: [{ lengthMm: 1_000, quantity: 1 }],
         rawLengths: [{ lengthMm: 6_000 }],
       },

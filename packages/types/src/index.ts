@@ -336,6 +336,7 @@ export type MaterialProfileCatalogItem = {
   profile: string;
   aliases?: string[];
   kgPerMeter: number;
+  kerfMm?: number;
   rawLengthsMm: number[];
   isActive: boolean;
   updatedAt: string;

@@ -61,6 +61,7 @@ describe("FaconnageService partial plan validation", () => {
     const optimizer = {
       optimize: vi.fn().mockResolvedValue({
         profile: "IPE200",
+        kerfMm: 3,
         status: "HEURISTIC",
         totalBars: 1,
         totalRawLengthMm: 6000,
@@ -70,6 +71,7 @@ describe("FaconnageService partial plan validation", () => {
         bars: [
           {
             rawLengthMm: 6000,
+            kerfMm: 3,
             cuts: [{ lengthMm: 3200, quantity: 1 }],
             usedLengthMm: 3200,
             wasteMm: 2800,
@@ -81,6 +83,9 @@ describe("FaconnageService partial plan validation", () => {
         diagnostics: {
           method: "BEST_FIT_DECREASING_FALLBACK",
           solver: "INTERNAL",
+          solverAvailable: false,
+          solverAttempted: false,
+          solverResolved: false,
           generatedPatternCount: 1,
           columnGenerationIterations: 0,
           columnGenerationConverged: false,
@@ -113,6 +118,7 @@ describe("FaconnageService partial plan validation", () => {
       profiles: [
         {
           profile: "IPE200",
+          kerfMm: 3,
           requirements: [{ lengthMm: 3200, quantity: 1 }],
           rawLengths: [{ lengthMm: 6000, quantity: 4 }],
         },
@@ -135,6 +141,7 @@ describe("FaconnageService partial plan validation", () => {
     }));
     expect(optimizer.optimize).toHaveBeenCalledWith(expect.objectContaining({
       profile: "IPE200",
+      kerfMm: 3,
       rawLengths: [{ lengthMm: 6000, quantity: 4 }],
     }));
     expect(prisma.pieceUnit.findMany).toHaveBeenCalledWith(expect.objectContaining({

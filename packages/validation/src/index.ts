@@ -107,6 +107,7 @@ const materialProfileBaseSchema = z.object({
     .max(30)
     .default([]),
   kgPerMeter: z.number().positive().max(100000),
+  kerfMm: z.number().int().positive().max(100).default(3),
   rawLengthsMm: z.array(z.number().int().positive().max(1000000)).min(1).max(12),
 });
 const materialProfileLengthsAreUnique = <T extends { rawLengthsMm: number[] }>(

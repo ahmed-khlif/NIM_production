@@ -1,0 +1,5 @@
+Command:
+pnpm --filter @nim/api exec node -e "import('highs').then(({default: highs}) => console.log('HiGHS createModel:', typeof highs?.createModel))"
+
+Output:
+HiGHS createModel: function

@@ -1,0 +1,2755 @@
+{
+  "environment": {
+    "node": "v22.16.0",
+    "typescript": "5.8.3",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "platform": "linux",
+    "repetitions": 21,
+    "suite": "reference",
+    "mode": "internal",
+    "highsAvailable": null,
+    "decoratorStub": true,
+    "hashes": {
+      "cutting-optimizer": "b069c5b0bfc71afa89f304c50e4ad6a7b56deca30a605d9ba23edeee372b06e0",
+      "faconnage.types": "75a16fdbf0b639aa9ff725f113fdf63e7cbdd56c4497764d3c36da5fc49f27fd",
+      "highs-cutting-solver": "8330df4a73835f7fb128d81a68e4d7bc16e04dc77be1246c2e7489b023d78f4c"
+    },
+    "highsResolved": null
+  },
+  "results": [
+    {
+      "id": "I1",
+      "input": {
+        "profile": "I1",
+        "kerfMm": 3,
+        "requirements": [
+          {
+            "lengthMm": 1997,
+            "quantity": 3
+          },
+          {
+            "lengthMm": 2997,
+            "quantity": 2
+          }
+        ],
+        "rawLengths": [
+          {
+            "lengthMm": 6000
+          }
+        ]
+      },
+      "bfd": {
+        "plan": {
+          "bars": [
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2997,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 6000,
+              "wasteMm": 0,
+              "utilizationRate": 100
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 1997,
+                  "quantity": 3
+                }
+              ],
+              "usedLengthMm": 6000,
+              "wasteMm": 0,
+              "utilizationRate": 100
+            }
+          ],
+          "totalBars": 2,
+          "totalRawLengthMm": 12000,
+          "totalUsedLengthMm": 12000,
+          "totalWasteMm": 0,
+          "utilizationRate": 100
+        },
+        "medianMs": 0.005649000000005344,
+        "timesMs": [
+          0.04949499999997897,
+          0.015724000000034266,
+          0.010866000000021359,
+          0.03524299999997993,
+          0.010245999999995092,
+          0.006439000000000306,
+          0.005868999999961488,
+          0.005649000000005344,
+          0.008752999999956046,
+          0.006279000000006363,
+          0.003834999999980937,
+          0.0035149999999930515,
+          0.0033950000000118052,
+          0.0034549999999740066,
+          0.003405000000043401,
+          0.01860799999997198,
+          0.004547000000002299,
+          0.003275000000030559,
+          0.0031240000000138934,
+          0.0030250000000364707,
+          0.0029250000000047294
+        ],
+        "feasible": true
+      },
+      "optimized": {
+        "internal": {
+          "plan": {
+            "profile": "I1",
+            "kerfMm": 3,
+            "status": "OPTIMAL",
+            "bars": [
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 1997,
+                    "quantity": 3
+                  }
+                ],
+                "usedLengthMm": 6000,
+                "wasteMm": 0,
+                "utilizationRate": 100
+              },
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2997,
+                    "quantity": 2
+                  }
+                ],
+                "usedLengthMm": 6000,
+                "wasteMm": 0,
+                "utilizationRate": 100
+              }
+            ],
+            "totalBars": 2,
+            "totalRawLengthMm": 12000,
+            "totalUsedLengthMm": 12000,
+            "totalWasteMm": 0,
+            "utilizationRate": 100,
+            "requirementSummary": [
+              {
+                "lengthMm": 2997,
+                "requestedQuantity": 2,
+                "producedQuantity": 2
+              },
+              {
+                "lengthMm": 1997,
+                "requestedQuantity": 3,
+                "producedQuantity": 3
+              }
+            ],
+            "alternatives": [],
+            "diagnostics": {
+              "method": "PATTERN_INTEGER_SEARCH_FALLBACK",
+              "solver": "INTERNAL",
+              "generatedPatternCount": 6,
+              "columnGenerationIterations": 0,
+              "columnGenerationConverged": false,
+              "exhaustivePatternSet": true,
+              "solveTimeMs": 8
+            }
+          },
+          "medianMs": 0.04414600000001201,
+          "timesMs": [
+            0.15780799999998862,
+            0.07405199999999468,
+            0.14241399999997384,
+            0.19301999999998998,
+            0.25084699999996474,
+            0.08928500000001804,
+            0.045228000000008706,
+            0.06363600000003089,
+            0.041772999999977856,
+            0.035833000000025095,
+            0.10318599999999378,
+            0.03963899999996556,
+            0.03400099999998929,
+            0.032668999999998505,
+            0.03448200000002544,
+            0.032779000000005,
+            0.07074599999998554,
+            0.04414600000001201,
+            0.03503200000000106,
+            0.033269999999959055,
+            0.03400100000004613
+          ],
+          "feasible": true
+        }
+      }
+    },
+    {
+      "id": "I2",
+      "input": {
+        "profile": "I2",
+        "kerfMm": 0,
+        "requirements": [
+          {
+            "lengthMm": 9000,
+            "quantity": 1
+          },
+          {
+            "lengthMm": 2000,
+            "quantity": 4
+          }
+        ],
+        "rawLengths": [
+          {
+            "lengthMm": 8000
+          },
+          {
+            "lengthMm": 10000
+          }
+        ]
+      },
+      "bfd": {
+        "plan": {
+          "bars": [
+            {
+              "rawLengthMm": 10000,
+              "kerfMm": 0,
+              "cuts": [
+                {
+                  "lengthMm": 9000,
+                  "quantity": 1
+                }
+              ],
+              "usedLengthMm": 9000,
+              "wasteMm": 1000,
+              "utilizationRate": 90
+            },
+            {
+              "rawLengthMm": 8000,
+              "kerfMm": 0,
+              "cuts": [
+                {
+                  "lengthMm": 2000,
+                  "quantity": 4
+                }
+              ],
+              "usedLengthMm": 8000,
+              "wasteMm": 0,
+              "utilizationRate": 100
+            }
+          ],
+          "totalBars": 2,
+          "totalRawLengthMm": 18000,
+          "totalUsedLengthMm": 17000,
+          "totalWasteMm": 1000,
+          "utilizationRate": 94.44
+        },
+        "medianMs": 0.003145000000017717,
+        "timesMs": [
+          0.008442000000002281,
+          0.004116000000010445,
+          0.0036059999999906722,
+          0.003134999999986121,
+          0.0031549999999924694,
+          0.003145000000017717,
+          0.0034849999999551073,
+          0.003133999999988646,
+          0.003084999999998672,
+          0.003376000000002932,
+          0.0031749999999988177,
+          0.0031549999999924694,
+          0.0031139999999822976,
+          0.003505000000018299,
+          0.003064999999992324,
+          0.003084999999998672,
+          0.003104000000007545,
+          0.0031250000000113687,
+          0.0031050000000050204,
+          0.0030939999999759493,
+          0.0031549999999924694
+        ],
+        "feasible": true
+      },
+      "optimized": {
+        "internal": {
+          "plan": {
+            "profile": "I2",
+            "kerfMm": 0,
+            "status": "OPTIMAL",
+            "bars": [
+              {
+                "rawLengthMm": 8000,
+                "kerfMm": 0,
+                "cuts": [
+                  {
+                    "lengthMm": 2000,
+                    "quantity": 4
+                  }
+                ],
+                "usedLengthMm": 8000,
+                "wasteMm": 0,
+                "utilizationRate": 100
+              },
+              {
+                "rawLengthMm": 10000,
+                "kerfMm": 0,
+                "cuts": [
+                  {
+                    "lengthMm": 9000,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 9000,
+                "wasteMm": 1000,
+                "utilizationRate": 90
+              }
+            ],
+            "totalBars": 2,
+            "totalRawLengthMm": 18000,
+            "totalUsedLengthMm": 17000,
+            "totalWasteMm": 1000,
+            "utilizationRate": 94.44,
+            "requirementSummary": [
+              {
+                "lengthMm": 9000,
+                "requestedQuantity": 1,
+                "producedQuantity": 1
+              },
+              {
+                "lengthMm": 2000,
+                "requestedQuantity": 4,
+                "producedQuantity": 4
+              }
+            ],
+            "alternatives": [
+              {
+                "bars": [
+                  {
+                    "rawLengthMm": 10000,
+                    "kerfMm": 0,
+                    "cuts": [
+                      {
+                        "lengthMm": 9000,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 9000,
+                    "wasteMm": 1000,
+                    "utilizationRate": 90
+                  },
+                  {
+                    "rawLengthMm": 10000,
+                    "kerfMm": 0,
+                    "cuts": [
+                      {
+                        "lengthMm": 2000,
+                        "quantity": 4
+                      }
+                    ],
+                    "usedLengthMm": 8000,
+                    "wasteMm": 2000,
+                    "utilizationRate": 80
+                  }
+                ],
+                "totalBars": 2,
+                "totalRawLengthMm": 20000,
+                "totalUsedLengthMm": 17000,
+                "totalWasteMm": 3000,
+                "utilizationRate": 85
+              }
+            ],
+            "diagnostics": {
+              "method": "PATTERN_INTEGER_SEARCH_FALLBACK",
+              "solver": "INTERNAL",
+              "generatedPatternCount": 5,
+              "columnGenerationIterations": 0,
+              "columnGenerationConverged": false,
+              "exhaustivePatternSet": true,
+              "solveTimeMs": 1
+            }
+          },
+          "medianMs": 0.039338999999984026,
+          "timesMs": [
+            0.042372999999997774,
+            0.039338999999984026,
+            0.03691599999996242,
+            0.03581400000001622,
+            0.03462200000001303,
+            0.034532000000012886,
+            0.03583400000002257,
+            0.03560399999997799,
+            0.033981000000039785,
+            0.03399100000001454,
+            0.034092000000043754,
+            0.034090999999989435,
+            0.1719889999999964,
+            0.15987999999998692,
+            0.16724199999998746,
+            0.15332100000000537,
+            0.36792400000001635,
+            0.3060609999999997,
+            0.19801799999999048,
+            0.19087799999999788,
+            0.15022700000002942
+          ],
+          "feasible": true
+        }
+      }
+    },
+    {
+      "id": "I3",
+      "input": {
+        "profile": "I3",
+        "kerfMm": 3,
+        "requirements": [
+          {
+            "lengthMm": 3200,
+            "quantity": 5
+          },
+          {
+            "lengthMm": 1800,
+            "quantity": 4
+          },
+          {
+            "lengthMm": 900,
+            "quantity": 3
+          }
+        ],
+        "rawLengths": [
+          {
+            "lengthMm": 6000
+          },
+          {
+            "lengthMm": 7500
+          }
+        ]
+      },
+      "bfd": {
+        "plan": {
+          "bars": [
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 3200,
+                  "quantity": 1
+                },
+                {
+                  "lengthMm": 1800,
+                  "quantity": 1
+                },
+                {
+                  "lengthMm": 900,
+                  "quantity": 1
+                }
+              ],
+              "usedLengthMm": 5909,
+              "wasteMm": 91,
+              "utilizationRate": 98.48
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 3200,
+                  "quantity": 1
+                },
+                {
+                  "lengthMm": 1800,
+                  "quantity": 1
+                },
+                {
+                  "lengthMm": 900,
+                  "quantity": 1
+                }
+              ],
+              "usedLengthMm": 5909,
+              "wasteMm": 91,
+              "utilizationRate": 98.48
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 3200,
+                  "quantity": 1
+                },
+                {
+                  "lengthMm": 1800,
+                  "quantity": 1
+                },
+                {
+                  "lengthMm": 900,
+                  "quantity": 1
+                }
+              ],
+              "usedLengthMm": 5909,
+              "wasteMm": 91,
+              "utilizationRate": 98.48
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 3200,
+                  "quantity": 1
+                },
+                {
+                  "lengthMm": 1800,
+                  "quantity": 1
+                }
+              ],
+              "usedLengthMm": 5006,
+              "wasteMm": 994,
+              "utilizationRate": 83.43
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 3200,
+                  "quantity": 1
+                }
+              ],
+              "usedLengthMm": 3203,
+              "wasteMm": 2797,
+              "utilizationRate": 53.38
+            }
+          ],
+          "totalBars": 5,
+          "totalRawLengthMm": 30000,
+          "totalUsedLengthMm": 25936,
+          "totalWasteMm": 4064,
+          "utilizationRate": 86.45
+        },
+        "medianMs": 0.022252999999977874,
+        "timesMs": [
+          0.04444699999999102,
+          0.019679999999993925,
+          0.01896900000002688,
+          0.03430099999997083,
+          0.022252999999977874,
+          0.019398999999964417,
+          0.018988999999976386,
+          0.029493999999999687,
+          0.03486200000003237,
+          0.018827999999984968,
+          0.03198900000001004,
+          0.028743000000019947,
+          0.01787699999999859,
+          0.01854800000000978,
+          0.062013000000035845,
+          0.03052599999995209,
+          0.01823699999999917,
+          0.01883900000001404,
+          0.028543000000013308,
+          0.029334000000005744,
+          0.018748000000016418
+        ],
+        "feasible": true
+      },
+      "optimized": {
+        "internal": {
+          "plan": {
+            "profile": "I3",
+            "kerfMm": 3,
+            "status": "OPTIMAL",
+            "bars": [
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 3200,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 900,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 5909,
+                "wasteMm": 91,
+                "utilizationRate": 98.48
+              },
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 3200,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 900,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 5909,
+                "wasteMm": 91,
+                "utilizationRate": 98.48
+              },
+              {
+                "rawLengthMm": 7500,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 3200,
+                    "quantity": 2
+                  },
+                  {
+                    "lengthMm": 900,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 7309,
+                "wasteMm": 191,
+                "utilizationRate": 97.45
+              },
+              {
+                "rawLengthMm": 7500,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 3200,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 2
+                  }
+                ],
+                "usedLengthMm": 6809,
+                "wasteMm": 691,
+                "utilizationRate": 90.79
+              }
+            ],
+            "totalBars": 4,
+            "totalRawLengthMm": 27000,
+            "totalUsedLengthMm": 25936,
+            "totalWasteMm": 1064,
+            "utilizationRate": 96.06,
+            "requirementSummary": [
+              {
+                "lengthMm": 3200,
+                "requestedQuantity": 5,
+                "producedQuantity": 5
+              },
+              {
+                "lengthMm": 1800,
+                "requestedQuantity": 4,
+                "producedQuantity": 4
+              },
+              {
+                "lengthMm": 900,
+                "requestedQuantity": 3,
+                "producedQuantity": 3
+              }
+            ],
+            "alternatives": [
+              {
+                "bars": [
+                  {
+                    "rawLengthMm": 7500,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 3200,
+                        "quantity": 2
+                      },
+                      {
+                        "lengthMm": 900,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 7309,
+                    "wasteMm": 191,
+                    "utilizationRate": 97.45
+                  },
+                  {
+                    "rawLengthMm": 7500,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 3200,
+                        "quantity": 2
+                      },
+                      {
+                        "lengthMm": 900,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 7309,
+                    "wasteMm": 191,
+                    "utilizationRate": 97.45
+                  },
+                  {
+                    "rawLengthMm": 7500,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 3200,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 6809,
+                    "wasteMm": 691,
+                    "utilizationRate": 90.79
+                  },
+                  {
+                    "rawLengthMm": 7500,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 2
+                      },
+                      {
+                        "lengthMm": 900,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 4509,
+                    "wasteMm": 2991,
+                    "utilizationRate": 60.12
+                  }
+                ],
+                "totalBars": 4,
+                "totalRawLengthMm": 30000,
+                "totalUsedLengthMm": 25936,
+                "totalWasteMm": 4064,
+                "utilizationRate": 86.45
+              },
+              {
+                "bars": [
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 3200,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 900,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 5909,
+                    "wasteMm": 91,
+                    "utilizationRate": 98.48
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 3200,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 900,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 5909,
+                    "wasteMm": 91,
+                    "utilizationRate": 98.48
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 3200,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 900,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 5909,
+                    "wasteMm": 91,
+                    "utilizationRate": 98.48
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 3200,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 5006,
+                    "wasteMm": 994,
+                    "utilizationRate": 83.43
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 3200,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 3203,
+                    "wasteMm": 2797,
+                    "utilizationRate": 53.38
+                  }
+                ],
+                "totalBars": 5,
+                "totalRawLengthMm": 30000,
+                "totalUsedLengthMm": 25936,
+                "totalWasteMm": 4064,
+                "utilizationRate": 86.45
+              }
+            ],
+            "diagnostics": {
+              "method": "PATTERN_INTEGER_SEARCH_FALLBACK",
+              "solver": "INTERNAL",
+              "generatedPatternCount": 25,
+              "columnGenerationIterations": 0,
+              "columnGenerationConverged": false,
+              "exhaustivePatternSet": true,
+              "solveTimeMs": 3
+            }
+          },
+          "medianMs": 1.7518980000000397,
+          "timesMs": [
+            2.5856729999999857,
+            2.217168000000015,
+            2.051819000000023,
+            2.125380000000007,
+            4.158141999999998,
+            0.6329529999999863,
+            0.641586000000018,
+            0.614264999999989,
+            0.5634890000000041,
+            0.5673049999999762,
+            0.9382029999999872,
+            2.122265000000027,
+            2.999727000000007,
+            2.237489000000039,
+            1.526077999999984,
+            1.7518980000000397,
+            1.9569769999999949,
+            3.460591000000022,
+            0.6121710000000462,
+            0.5538839999999823,
+            0.5310100000000375
+          ],
+          "feasible": true
+        }
+      }
+    },
+    {
+      "id": "I4",
+      "input": {
+        "profile": "I4",
+        "kerfMm": 3,
+        "requirements": [
+          {
+            "lengthMm": 2997,
+            "quantity": 4
+          }
+        ],
+        "rawLengths": [
+          {
+            "lengthMm": 6000
+          },
+          {
+            "lengthMm": 12000
+          }
+        ]
+      },
+      "bfd": {
+        "plan": {
+          "bars": [
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2997,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 6000,
+              "wasteMm": 0,
+              "utilizationRate": 100
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2997,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 6000,
+              "wasteMm": 0,
+              "utilizationRate": 100
+            }
+          ],
+          "totalBars": 2,
+          "totalRawLengthMm": 12000,
+          "totalUsedLengthMm": 12000,
+          "totalWasteMm": 0,
+          "utilizationRate": 100
+        },
+        "medianMs": 0.002603999999962525,
+        "timesMs": [
+          0.0031139999999822976,
+          0.0031639999999697466,
+          0.04845299999999497,
+          0.0036450000000058935,
+          0.002793999999994412,
+          0.002533000000028096,
+          0.002793999999994412,
+          0.0025239999999939755,
+          0.0026439999999752217,
+          0.0025730000000407927,
+          0.002953999999988355,
+          0.002552999999977601,
+          0.0025039999999876272,
+          0.0025739999999814245,
+          0.002603999999962525,
+          0.0025440000000003238,
+          0.0025239999999939755,
+          0.003364999999973861,
+          0.0028949999999667853,
+          0.0025039999999876272,
+          0.002514000000019223
+        ],
+        "feasible": true
+      },
+      "optimized": {
+        "internal": {
+          "plan": {
+            "profile": "I4",
+            "kerfMm": 3,
+            "status": "OPTIMAL",
+            "bars": [
+              {
+                "rawLengthMm": 12000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2997,
+                    "quantity": 4
+                  }
+                ],
+                "usedLengthMm": 12000,
+                "wasteMm": 0,
+                "utilizationRate": 100
+              }
+            ],
+            "totalBars": 1,
+            "totalRawLengthMm": 12000,
+            "totalUsedLengthMm": 12000,
+            "totalWasteMm": 0,
+            "utilizationRate": 100,
+            "requirementSummary": [
+              {
+                "lengthMm": 2997,
+                "requestedQuantity": 4,
+                "producedQuantity": 4
+              }
+            ],
+            "alternatives": [
+              {
+                "bars": [
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2997,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 6000,
+                    "wasteMm": 0,
+                    "utilizationRate": 100
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2997,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 6000,
+                    "wasteMm": 0,
+                    "utilizationRate": 100
+                  }
+                ],
+                "totalBars": 2,
+                "totalRawLengthMm": 12000,
+                "totalUsedLengthMm": 12000,
+                "totalWasteMm": 0,
+                "utilizationRate": 100
+              }
+            ],
+            "diagnostics": {
+              "method": "PATTERN_INTEGER_SEARCH_FALLBACK",
+              "solver": "INTERNAL",
+              "generatedPatternCount": 4,
+              "columnGenerationIterations": 0,
+              "columnGenerationConverged": false,
+              "exhaustivePatternSet": true,
+              "solveTimeMs": 1
+            }
+          },
+          "medianMs": 0.02676000000002432,
+          "timesMs": [
+            0.03194899999999734,
+            0.02788199999997687,
+            0.02676000000002432,
+            0.02653999999995449,
+            0.02665999999999258,
+            0.027811999999983072,
+            0.026891000000034637,
+            0.055012999999974,
+            0.027842000000021017,
+            0.026800000000037016,
+            0.02635000000003629,
+            0.027512000000001535,
+            0.026579999999967185,
+            0.027732000000014523,
+            0.026058999999975185,
+            0.026679999999998927,
+            0.02651000000003023,
+            0.026208999999994376,
+            0.026971000000003187,
+            0.026279999999985648,
+            0.026599999999973534
+          ],
+          "feasible": true
+        }
+      }
+    },
+    {
+      "id": "I5",
+      "input": {
+        "profile": "I5",
+        "kerfMm": 3,
+        "requirements": [
+          {
+            "lengthMm": 2700,
+            "quantity": 8
+          },
+          {
+            "lengthMm": 1850,
+            "quantity": 6
+          },
+          {
+            "lengthMm": 950,
+            "quantity": 10
+          }
+        ],
+        "rawLengths": [
+          {
+            "lengthMm": 6000
+          },
+          {
+            "lengthMm": 9000
+          },
+          {
+            "lengthMm": 12000
+          }
+        ]
+      },
+      "bfd": {
+        "plan": {
+          "bars": [
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2700,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 5406,
+              "wasteMm": 594,
+              "utilizationRate": 90.1
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2700,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 5406,
+              "wasteMm": 594,
+              "utilizationRate": 90.1
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2700,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 5406,
+              "wasteMm": 594,
+              "utilizationRate": 90.1
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2700,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 5406,
+              "wasteMm": 594,
+              "utilizationRate": 90.1
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 1850,
+                  "quantity": 3
+                }
+              ],
+              "usedLengthMm": 5559,
+              "wasteMm": 441,
+              "utilizationRate": 92.65
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 1850,
+                  "quantity": 3
+                }
+              ],
+              "usedLengthMm": 5559,
+              "wasteMm": 441,
+              "utilizationRate": 92.65
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 950,
+                  "quantity": 6
+                }
+              ],
+              "usedLengthMm": 5718,
+              "wasteMm": 282,
+              "utilizationRate": 95.3
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 950,
+                  "quantity": 4
+                }
+              ],
+              "usedLengthMm": 3812,
+              "wasteMm": 2188,
+              "utilizationRate": 63.53
+            }
+          ],
+          "totalBars": 8,
+          "totalRawLengthMm": 48000,
+          "totalUsedLengthMm": 42272,
+          "totalWasteMm": 5728,
+          "utilizationRate": 88.07
+        },
+        "medianMs": 0.010856000000046606,
+        "timesMs": [
+          0.012147999999967851,
+          0.03367100000002665,
+          0.011548000000004777,
+          0.010945999999989908,
+          0.010746000000040112,
+          0.010815999999977066,
+          0.01069599999999582,
+          0.01072599999997692,
+          0.011007000000006428,
+          0.011787000000026637,
+          0.010765999999989617,
+          0.010856000000046606,
+          0.010837000000037733,
+          0.010766999999987092,
+          0.012187999999980548,
+          0.011167000000000371,
+          0.01090700000003153,
+          0.010556000000008225,
+          0.010815999999977066,
+          0.010576000000014574,
+          0.018138000000021748
+        ],
+        "feasible": true
+      },
+      "optimized": {
+        "internal": {
+          "plan": {
+            "profile": "I5",
+            "kerfMm": 3,
+            "status": "OPTIMAL",
+            "bars": [
+              {
+                "rawLengthMm": 12000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2700,
+                    "quantity": 2
+                  },
+                  {
+                    "lengthMm": 1850,
+                    "quantity": 2
+                  },
+                  {
+                    "lengthMm": 950,
+                    "quantity": 3
+                  }
+                ],
+                "usedLengthMm": 11971,
+                "wasteMm": 29,
+                "utilizationRate": 99.76
+              },
+              {
+                "rawLengthMm": 12000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2700,
+                    "quantity": 2
+                  },
+                  {
+                    "lengthMm": 1850,
+                    "quantity": 2
+                  },
+                  {
+                    "lengthMm": 950,
+                    "quantity": 3
+                  }
+                ],
+                "usedLengthMm": 11971,
+                "wasteMm": 29,
+                "utilizationRate": 99.76
+              },
+              {
+                "rawLengthMm": 12000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2700,
+                    "quantity": 2
+                  },
+                  {
+                    "lengthMm": 1850,
+                    "quantity": 2
+                  },
+                  {
+                    "lengthMm": 950,
+                    "quantity": 3
+                  }
+                ],
+                "usedLengthMm": 11971,
+                "wasteMm": 29,
+                "utilizationRate": 99.76
+              },
+              {
+                "rawLengthMm": 9000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2700,
+                    "quantity": 2
+                  },
+                  {
+                    "lengthMm": 950,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 6359,
+                "wasteMm": 2641,
+                "utilizationRate": 70.66
+              }
+            ],
+            "totalBars": 4,
+            "totalRawLengthMm": 45000,
+            "totalUsedLengthMm": 42272,
+            "totalWasteMm": 2728,
+            "utilizationRate": 93.94,
+            "requirementSummary": [
+              {
+                "lengthMm": 2700,
+                "requestedQuantity": 8,
+                "producedQuantity": 8
+              },
+              {
+                "lengthMm": 1850,
+                "requestedQuantity": 6,
+                "producedQuantity": 6
+              },
+              {
+                "lengthMm": 950,
+                "requestedQuantity": 10,
+                "producedQuantity": 10
+              }
+            ],
+            "alternatives": [
+              {
+                "bars": [
+                  {
+                    "rawLengthMm": 12000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2700,
+                        "quantity": 4
+                      },
+                      {
+                        "lengthMm": 950,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 11765,
+                    "wasteMm": 235,
+                    "utilizationRate": 98.04
+                  },
+                  {
+                    "rawLengthMm": 12000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2700,
+                        "quantity": 4
+                      },
+                      {
+                        "lengthMm": 950,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 11765,
+                    "wasteMm": 235,
+                    "utilizationRate": 98.04
+                  },
+                  {
+                    "rawLengthMm": 12000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 1850,
+                        "quantity": 6
+                      }
+                    ],
+                    "usedLengthMm": 11118,
+                    "wasteMm": 882,
+                    "utilizationRate": 92.65
+                  },
+                  {
+                    "rawLengthMm": 12000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 950,
+                        "quantity": 8
+                      }
+                    ],
+                    "usedLengthMm": 7624,
+                    "wasteMm": 4376,
+                    "utilizationRate": 63.53
+                  }
+                ],
+                "totalBars": 4,
+                "totalRawLengthMm": 48000,
+                "totalUsedLengthMm": 42272,
+                "totalWasteMm": 5728,
+                "utilizationRate": 88.07
+              },
+              {
+                "bars": [
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2700,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 5406,
+                    "wasteMm": 594,
+                    "utilizationRate": 90.1
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2700,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 5406,
+                    "wasteMm": 594,
+                    "utilizationRate": 90.1
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2700,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 5406,
+                    "wasteMm": 594,
+                    "utilizationRate": 90.1
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2700,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 5406,
+                    "wasteMm": 594,
+                    "utilizationRate": 90.1
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 1850,
+                        "quantity": 3
+                      }
+                    ],
+                    "usedLengthMm": 5559,
+                    "wasteMm": 441,
+                    "utilizationRate": 92.65
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 1850,
+                        "quantity": 3
+                      }
+                    ],
+                    "usedLengthMm": 5559,
+                    "wasteMm": 441,
+                    "utilizationRate": 92.65
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 950,
+                        "quantity": 6
+                      }
+                    ],
+                    "usedLengthMm": 5718,
+                    "wasteMm": 282,
+                    "utilizationRate": 95.3
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 950,
+                        "quantity": 4
+                      }
+                    ],
+                    "usedLengthMm": 3812,
+                    "wasteMm": 2188,
+                    "utilizationRate": 63.53
+                  }
+                ],
+                "totalBars": 8,
+                "totalRawLengthMm": 48000,
+                "totalUsedLengthMm": 42272,
+                "totalWasteMm": 5728,
+                "utilizationRate": 88.07
+              }
+            ],
+            "diagnostics": {
+              "method": "PATTERN_INTEGER_SEARCH_FALLBACK",
+              "solver": "INTERNAL",
+              "generatedPatternCount": 106,
+              "columnGenerationIterations": 0,
+              "columnGenerationConverged": false,
+              "exhaustivePatternSet": true,
+              "solveTimeMs": 5
+            }
+          },
+          "medianMs": 5.068311999999992,
+          "timesMs": [
+            5.192489000000023,
+            5.081040999999971,
+            4.9383960000000116,
+            4.889441999999974,
+            4.563752000000079,
+            4.281397000000084,
+            4.254806999999914,
+            7.377024000000006,
+            5.152808999999934,
+            5.068311999999992,
+            5.38375700000006,
+            5.554574000000002,
+            4.788319999999999,
+            4.622449999999958,
+            5.001612000000023,
+            4.931024999999977,
+            5.5446190000000115,
+            4.737483999999995,
+            7.648527000000058,
+            10.039987999999994,
+            10.939702999999895
+          ],
+          "feasible": true
+        }
+      }
+    },
+    {
+      "id": "I6",
+      "input": {
+        "profile": "I6",
+        "kerfMm": 3,
+        "requirements": [
+          {
+            "lengthMm": 5000,
+            "quantity": 3
+          }
+        ],
+        "rawLengths": [
+          {
+            "lengthMm": 6000,
+            "quantity": 1
+          },
+          {
+            "lengthMm": 12000,
+            "quantity": 1
+          }
+        ]
+      },
+      "bfd": {
+        "plan": {
+          "bars": [
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 5000,
+                  "quantity": 1
+                }
+              ],
+              "usedLengthMm": 5003,
+              "wasteMm": 997,
+              "utilizationRate": 83.38
+            },
+            {
+              "rawLengthMm": 12000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 5000,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 10006,
+              "wasteMm": 1994,
+              "utilizationRate": 83.38
+            }
+          ],
+          "totalBars": 2,
+          "totalRawLengthMm": 18000,
+          "totalUsedLengthMm": 15009,
+          "totalWasteMm": 2991,
+          "utilizationRate": 83.38
+        },
+        "medianMs": 0.0026540000000068176,
+        "timesMs": [
+          0.005407999999988533,
+          0.003244999999992615,
+          0.0030039999999189604,
+          0.002713999999969019,
+          0.00266399999998157,
+          0.0026340000000573127,
+          2.070739000000003,
+          0.006669999999985521,
+          0.003435000000081345,
+          0.0030349999999543797,
+          0.002644000000032065,
+          0.002533999999968728,
+          0.0028239999999186693,
+          0.0025540000000319196,
+          0.0026540000000068176,
+          0.0025739999999814245,
+          0.002533999999968728,
+          0.0025040000000444707,
+          0.002543000000059692,
+          0.002644000000032065,
+          0.002514000000019223
+        ],
+        "feasible": true
+      },
+      "optimized": {
+        "internal": {
+          "plan": {
+            "profile": "I6",
+            "kerfMm": 3,
+            "status": "OPTIMAL",
+            "bars": [
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 5000,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 5003,
+                "wasteMm": 997,
+                "utilizationRate": 83.38
+              },
+              {
+                "rawLengthMm": 12000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 5000,
+                    "quantity": 2
+                  }
+                ],
+                "usedLengthMm": 10006,
+                "wasteMm": 1994,
+                "utilizationRate": 83.38
+              }
+            ],
+            "totalBars": 2,
+            "totalRawLengthMm": 18000,
+            "totalUsedLengthMm": 15009,
+            "totalWasteMm": 2991,
+            "utilizationRate": 83.38,
+            "requirementSummary": [
+              {
+                "lengthMm": 5000,
+                "requestedQuantity": 3,
+                "producedQuantity": 3
+              }
+            ],
+            "alternatives": [],
+            "diagnostics": {
+              "method": "PATTERN_INTEGER_SEARCH_FALLBACK",
+              "solver": "INTERNAL",
+              "generatedPatternCount": 3,
+              "columnGenerationIterations": 0,
+              "columnGenerationConverged": false,
+              "exhaustivePatternSet": true,
+              "solveTimeMs": 0
+            }
+          },
+          "medianMs": 0.016475000000014006,
+          "timesMs": [
+            0.03316000000006625,
+            0.022093000000040774,
+            0.019420000000081927,
+            0.15988000000004376,
+            0.02240299999994022,
+            0.017627000000061344,
+            0.016475000000014006,
+            0.018376999999986765,
+            0.016164999999887186,
+            0.016024000000015803,
+            0.016865000000052532,
+            0.01634400000000369,
+            0.015974000000028354,
+            0.016104000000041196,
+            0.015794000000028063,
+            0.015783999999939624,
+            0.015783999999939624,
+            0.01620500000001357,
+            0.01647499999990032,
+            0.018026999999960935,
+            0.017345999999974993
+          ],
+          "feasible": true
+        }
+      }
+    },
+    {
+      "id": "I7",
+      "input": {
+        "profile": "I7",
+        "kerfMm": 3,
+        "requirements": [
+          {
+            "lengthMm": 2400,
+            "quantity": 6
+          },
+          {
+            "lengthMm": 1800,
+            "quantity": 6
+          },
+          {
+            "lengthMm": 1200,
+            "quantity": 6
+          }
+        ],
+        "rawLengths": [
+          {
+            "lengthMm": 6000
+          }
+        ]
+      },
+      "bfd": {
+        "plan": {
+          "bars": [
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2400,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 4806,
+              "wasteMm": 1194,
+              "utilizationRate": 80.1
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2400,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 4806,
+              "wasteMm": 1194,
+              "utilizationRate": 80.1
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2400,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 4806,
+              "wasteMm": 1194,
+              "utilizationRate": 80.1
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 1800,
+                  "quantity": 3
+                }
+              ],
+              "usedLengthMm": 5409,
+              "wasteMm": 591,
+              "utilizationRate": 90.15
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 1800,
+                  "quantity": 3
+                }
+              ],
+              "usedLengthMm": 5409,
+              "wasteMm": 591,
+              "utilizationRate": 90.15
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 1200,
+                  "quantity": 4
+                }
+              ],
+              "usedLengthMm": 4812,
+              "wasteMm": 1188,
+              "utilizationRate": 80.2
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 1200,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 2406,
+              "wasteMm": 3594,
+              "utilizationRate": 40.1
+            }
+          ],
+          "totalBars": 7,
+          "totalRawLengthMm": 42000,
+          "totalUsedLengthMm": 32454,
+          "totalWasteMm": 9546,
+          "utilizationRate": 77.27
+        },
+        "medianMs": 0.00831299999993007,
+        "timesMs": [
+          0.009603999999967527,
+          0.008692999999993845,
+          0.008343000000081702,
+          0.008283000000005813,
+          0.008413000000018656,
+          0.008223000000043612,
+          0.008602999999993699,
+          0.00831299999993007,
+          0.008292999999980566,
+          0.00829199999998309,
+          0.008431999999970685,
+          0.008482000000071821,
+          0.008402000000046428,
+          0.008282000000008338,
+          0.008192000000008193,
+          0.008223000000043612,
+          0.008463000000006105,
+          0.00822199999993245,
+          0.008251999999970394,
+          0.008251999999970394,
+          0.008552999999892563
+        ],
+        "feasible": true
+      },
+      "optimized": {
+        "internal": {
+          "plan": {
+            "profile": "I7",
+            "kerfMm": 3,
+            "status": "OPTIMAL",
+            "bars": [
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2400,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1200,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 5409,
+                "wasteMm": 591,
+                "utilizationRate": 90.15
+              },
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2400,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1200,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 5409,
+                "wasteMm": 591,
+                "utilizationRate": 90.15
+              },
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2400,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1200,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 5409,
+                "wasteMm": 591,
+                "utilizationRate": 90.15
+              },
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2400,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1200,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 5409,
+                "wasteMm": 591,
+                "utilizationRate": 90.15
+              },
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2400,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1200,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 5409,
+                "wasteMm": 591,
+                "utilizationRate": 90.15
+              },
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2400,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1200,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 5409,
+                "wasteMm": 591,
+                "utilizationRate": 90.15
+              }
+            ],
+            "totalBars": 6,
+            "totalRawLengthMm": 36000,
+            "totalUsedLengthMm": 32454,
+            "totalWasteMm": 3546,
+            "utilizationRate": 90.15,
+            "requirementSummary": [
+              {
+                "lengthMm": 2400,
+                "requestedQuantity": 6,
+                "producedQuantity": 6
+              },
+              {
+                "lengthMm": 1800,
+                "requestedQuantity": 6,
+                "producedQuantity": 6
+              },
+              {
+                "lengthMm": 1200,
+                "requestedQuantity": 6,
+                "producedQuantity": 6
+              }
+            ],
+            "alternatives": [
+              {
+                "bars": [
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2400,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 4806,
+                    "wasteMm": 1194,
+                    "utilizationRate": 80.1
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2400,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 4806,
+                    "wasteMm": 1194,
+                    "utilizationRate": 80.1
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2400,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 4806,
+                    "wasteMm": 1194,
+                    "utilizationRate": 80.1
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 3
+                      }
+                    ],
+                    "usedLengthMm": 5409,
+                    "wasteMm": 591,
+                    "utilizationRate": 90.15
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 3
+                      }
+                    ],
+                    "usedLengthMm": 5409,
+                    "wasteMm": 591,
+                    "utilizationRate": 90.15
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 1200,
+                        "quantity": 4
+                      }
+                    ],
+                    "usedLengthMm": 4812,
+                    "wasteMm": 1188,
+                    "utilizationRate": 80.2
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 1200,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 2406,
+                    "wasteMm": 3594,
+                    "utilizationRate": 40.1
+                  }
+                ],
+                "totalBars": 7,
+                "totalRawLengthMm": 42000,
+                "totalUsedLengthMm": 32454,
+                "totalWasteMm": 9546,
+                "utilizationRate": 77.27
+              }
+            ],
+            "diagnostics": {
+              "method": "PATTERN_INTEGER_SEARCH_FALLBACK",
+              "solver": "INTERNAL",
+              "generatedPatternCount": 17,
+              "columnGenerationIterations": 0,
+              "columnGenerationConverged": false,
+              "exhaustivePatternSet": true,
+              "solveTimeMs": 3
+            }
+          },
+          "medianMs": 0.2631059999999934,
+          "timesMs": [
+            0.7882970000000569,
+            0.8029690000000755,
+            3.855134000000021,
+            0.8405149999999821,
+            2.427535999999918,
+            0.23746800000003532,
+            0.2531609999999773,
+            0.2631059999999934,
+            0.22614099999998416,
+            0.2177679999999782,
+            0.22059200000001056,
+            0.7284620000000359,
+            0.24278499999991254,
+            0.27159900000003745,
+            0.2249890000000505,
+            0.22777300000007017,
+            0.25955100000010134,
+            0.6209550000000945,
+            0.40402800000003936,
+            0.4905390000000125,
+            0.23742699999991146
+          ],
+          "feasible": true
+        }
+      }
+    },
+    {
+      "id": "I8",
+      "input": {
+        "profile": "I8",
+        "kerfMm": 3,
+        "requirements": [
+          {
+            "lengthMm": 4100,
+            "quantity": 4
+          },
+          {
+            "lengthMm": 2900,
+            "quantity": 4
+          },
+          {
+            "lengthMm": 1800,
+            "quantity": 4
+          },
+          {
+            "lengthMm": 800,
+            "quantity": 4
+          }
+        ],
+        "rawLengths": [
+          {
+            "lengthMm": 6000
+          },
+          {
+            "lengthMm": 9000
+          }
+        ]
+      },
+      "bfd": {
+        "plan": {
+          "bars": [
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 4100,
+                  "quantity": 1
+                },
+                {
+                  "lengthMm": 1800,
+                  "quantity": 1
+                }
+              ],
+              "usedLengthMm": 5906,
+              "wasteMm": 94,
+              "utilizationRate": 98.43
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 4100,
+                  "quantity": 1
+                },
+                {
+                  "lengthMm": 1800,
+                  "quantity": 1
+                }
+              ],
+              "usedLengthMm": 5906,
+              "wasteMm": 94,
+              "utilizationRate": 98.43
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 4100,
+                  "quantity": 1
+                },
+                {
+                  "lengthMm": 1800,
+                  "quantity": 1
+                }
+              ],
+              "usedLengthMm": 5906,
+              "wasteMm": 94,
+              "utilizationRate": 98.43
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 4100,
+                  "quantity": 1
+                },
+                {
+                  "lengthMm": 1800,
+                  "quantity": 1
+                }
+              ],
+              "usedLengthMm": 5906,
+              "wasteMm": 94,
+              "utilizationRate": 98.43
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2900,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 5806,
+              "wasteMm": 194,
+              "utilizationRate": 96.77
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 2900,
+                  "quantity": 2
+                }
+              ],
+              "usedLengthMm": 5806,
+              "wasteMm": 194,
+              "utilizationRate": 96.77
+            },
+            {
+              "rawLengthMm": 6000,
+              "kerfMm": 3,
+              "cuts": [
+                {
+                  "lengthMm": 800,
+                  "quantity": 4
+                }
+              ],
+              "usedLengthMm": 3212,
+              "wasteMm": 2788,
+              "utilizationRate": 53.53
+            }
+          ],
+          "totalBars": 7,
+          "totalRawLengthMm": 42000,
+          "totalUsedLengthMm": 38448,
+          "totalWasteMm": 3552,
+          "utilizationRate": 91.54
+        },
+        "medianMs": 0.00871299999994335,
+        "timesMs": [
+          0.009724000000005617,
+          0.008813000000031934,
+          0.00871299999994335,
+          0.00855300000000625,
+          0.008593000000018947,
+          0.009664999999927204,
+          0.009585000000015498,
+          0.05138699999997698,
+          0.01358099999993101,
+          0.010074999999915235,
+          0.008702999999968597,
+          0.009024000000067645,
+          0.008582999999930507,
+          0.008613000000082138,
+          0.008522999999968306,
+          0.008703000000082284,
+          0.008723000000031789,
+          0.008612999999968451,
+          0.008972999999969034,
+          0.008412999999904969,
+          0.008551999999895088
+        ],
+        "feasible": true
+      },
+      "optimized": {
+        "internal": {
+          "plan": {
+            "profile": "I8",
+            "kerfMm": 3,
+            "status": "OPTIMAL",
+            "bars": [
+              {
+                "rawLengthMm": 6000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 4100,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 5906,
+                "wasteMm": 94,
+                "utilizationRate": 98.43
+              },
+              {
+                "rawLengthMm": 9000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 4100,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 2900,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 8809,
+                "wasteMm": 191,
+                "utilizationRate": 97.88
+              },
+              {
+                "rawLengthMm": 9000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 4100,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 2900,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 8809,
+                "wasteMm": 191,
+                "utilizationRate": 97.88
+              },
+              {
+                "rawLengthMm": 9000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 4100,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 2900,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 1800,
+                    "quantity": 1
+                  }
+                ],
+                "usedLengthMm": 8809,
+                "wasteMm": 191,
+                "utilizationRate": 97.88
+              },
+              {
+                "rawLengthMm": 9000,
+                "kerfMm": 3,
+                "cuts": [
+                  {
+                    "lengthMm": 2900,
+                    "quantity": 1
+                  },
+                  {
+                    "lengthMm": 800,
+                    "quantity": 4
+                  }
+                ],
+                "usedLengthMm": 6115,
+                "wasteMm": 2885,
+                "utilizationRate": 67.94
+              }
+            ],
+            "totalBars": 5,
+            "totalRawLengthMm": 42000,
+            "totalUsedLengthMm": 38448,
+            "totalWasteMm": 3552,
+            "utilizationRate": 91.54,
+            "requirementSummary": [
+              {
+                "lengthMm": 4100,
+                "requestedQuantity": 4,
+                "producedQuantity": 4
+              },
+              {
+                "lengthMm": 2900,
+                "requestedQuantity": 4,
+                "producedQuantity": 4
+              },
+              {
+                "lengthMm": 1800,
+                "requestedQuantity": 4,
+                "producedQuantity": 4
+              },
+              {
+                "lengthMm": 800,
+                "requestedQuantity": 4,
+                "producedQuantity": 4
+              }
+            ],
+            "alternatives": [
+              {
+                "bars": [
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 4100,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 5906,
+                    "wasteMm": 94,
+                    "utilizationRate": 98.43
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 4100,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 5906,
+                    "wasteMm": 94,
+                    "utilizationRate": 98.43
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 4100,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 5906,
+                    "wasteMm": 94,
+                    "utilizationRate": 98.43
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 4100,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 1
+                      }
+                    ],
+                    "usedLengthMm": 5906,
+                    "wasteMm": 94,
+                    "utilizationRate": 98.43
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2900,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 5806,
+                    "wasteMm": 194,
+                    "utilizationRate": 96.77
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2900,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 5806,
+                    "wasteMm": 194,
+                    "utilizationRate": 96.77
+                  },
+                  {
+                    "rawLengthMm": 6000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 800,
+                        "quantity": 4
+                      }
+                    ],
+                    "usedLengthMm": 3212,
+                    "wasteMm": 2788,
+                    "utilizationRate": 53.53
+                  }
+                ],
+                "totalBars": 7,
+                "totalRawLengthMm": 42000,
+                "totalUsedLengthMm": 38448,
+                "totalWasteMm": 3552,
+                "utilizationRate": 91.54
+              },
+              {
+                "bars": [
+                  {
+                    "rawLengthMm": 9000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 4100,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 8206,
+                    "wasteMm": 794,
+                    "utilizationRate": 91.18
+                  },
+                  {
+                    "rawLengthMm": 9000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 4100,
+                        "quantity": 2
+                      }
+                    ],
+                    "usedLengthMm": 8206,
+                    "wasteMm": 794,
+                    "utilizationRate": 91.18
+                  },
+                  {
+                    "rawLengthMm": 9000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2900,
+                        "quantity": 3
+                      }
+                    ],
+                    "usedLengthMm": 8709,
+                    "wasteMm": 291,
+                    "utilizationRate": 96.77
+                  },
+                  {
+                    "rawLengthMm": 9000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 2900,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 3
+                      }
+                    ],
+                    "usedLengthMm": 8312,
+                    "wasteMm": 688,
+                    "utilizationRate": 92.36
+                  },
+                  {
+                    "rawLengthMm": 9000,
+                    "kerfMm": 3,
+                    "cuts": [
+                      {
+                        "lengthMm": 1800,
+                        "quantity": 1
+                      },
+                      {
+                        "lengthMm": 800,
+                        "quantity": 4
+                      }
+                    ],
+                    "usedLengthMm": 5015,
+                    "wasteMm": 3985,
+                    "utilizationRate": 55.72
+                  }
+                ],
+                "totalBars": 5,
+                "totalRawLengthMm": 45000,
+                "totalUsedLengthMm": 38448,
+                "totalWasteMm": 6552,
+                "utilizationRate": 85.44
+              }
+            ],
+            "diagnostics": {
+              "method": "PATTERN_INTEGER_SEARCH_FALLBACK",
+              "solver": "INTERNAL",
+              "generatedPatternCount": 60,
+              "columnGenerationIterations": 0,
+              "columnGenerationConverged": false,
+              "exhaustivePatternSet": true,
+              "solveTimeMs": 1
+            }
+          },
+          "medianMs": 0.9105110000000423,
+          "timesMs": [
+            0.9043619999999919,
+            0.8203250000000253,
+            2.4208099999999604,
+            1.4855259999999362,
+            1.6819329999999582,
+            1.6583679999999958,
+            1.8471720000000005,
+            0.9105110000000423,
+            0.8553679999999986,
+            0.7849619999999504,
+            1.5626630000000432,
+            1.2412990000000264,
+            0.7958579999999529,
+            0.7729640000000018,
+            0.7794340000000375,
+            1.0487489999999298,
+            0.7759489999999687,
+            0.79214300000001,
+            0.7682069999999612,
+            1.1129359999999906,
+            1.1642940000000408
+          ],
+          "feasible": true
+        }
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "id": "stock",
+      "mode": "internal",
+      "result": "expected rejection"
+    },
+    {
+      "id": "kerf",
+      "mode": "internal",
+      "result": "expected rejection"
+    }
+  ]
+}

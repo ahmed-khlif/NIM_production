@@ -43,8 +43,9 @@ type Requirement = { profile: string; lengthMm: number; quantity: number };
 const familyLabel: Record<ProfileFamily, string> = { IPE: "IPE", HEA: "HEA", UPN: "UPN", L: "L", ROND: "ROND", OTHER: "Autres profils" };
 type RawLengthRow = { length: string; quantity: string };
 type RawLengthState = Record<string, RawLengthRow[]>;
+type KerfState = Record<string, string>;
 const commonRawBarLengths = [6000, 12100, 15100];
-type MaterialProfileLengths = Record<string, { kgPerMeter: number; rawLengthsMm: number[] }>;
+type MaterialProfileLengths = Record<string, { kgPerMeter: number; kerfMm?: number; rawLengthsMm: number[] }>;
 
 function catalogProfileKey(profile: string): string {
   return profile.trim().replace(/\s+/g, "").toLocaleUpperCase();
@@ -113,7 +114,8 @@ function CuttingBar({
 
       <div className="flex h-12 w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-900" aria-label={`Plan de coupe de la barre ${index + 1}`}>
         {bar.cuts.map((cut, cutIndex) => {
-          const total = cut.lengthMm * cut.quantity;
+          const kerfMm = bar.kerfMm ?? 0;
+          const total = (cut.lengthMm + kerfMm) * cut.quantity;
           const width = (total / bar.rawLengthMm) * 100;
           return (
             <div
@@ -137,7 +139,7 @@ function CuttingBar({
         ) : null}
       </div>
 
-      <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
+      <div className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
         <div>
           <p className="text-slate-400">Utilisé</p>
           <p className="font-semibold text-slate-700 dark:text-slate-200">{formatMm(bar.usedLengthMm)}</p>
@@ -149,6 +151,10 @@ function CuttingBar({
         <div>
           <p className="text-slate-400">Coupes</p>
           <p className="font-semibold text-slate-700 dark:text-slate-200">{bar.cuts.reduce((sum, cut) => sum + cut.quantity, 0)}</p>
+        </div>
+        <div>
+          <p className="text-slate-400">Traits de scie</p>
+          <p className="font-semibold text-slate-700 dark:text-slate-200">{formatMm((bar.kerfMm ?? 0) * bar.cuts.reduce((sum, cut) => sum + cut.quantity, 0))}</p>
         </div>
       </div>
     </div>
@@ -256,6 +262,7 @@ function ProfileResult({
             proposal={proposal}
             bar={{
               rawLengthMm: proposal.rawLengthMm,
+              kerfMm: result.kerfMm,
               cuts: proposal.cuts,
               usedLengthMm: proposal.usedLengthMm,
               wasteMm: proposal.wasteMm,
@@ -475,6 +482,9 @@ export function FaconnageOptimizationPanel({ offerId, requirements, profileFamil
   const [rawLengths, setRawLengths] = useState<RawLengthState>(() =>
     Object.fromEntries(activeRequirements.map((group) => [group.profile, defaultRawLengthRows(group.profile, group.requirements, materialProfiles)])),
   );
+  const [kerfMm, setKerfMm] = useState<KerfState>(() =>
+    Object.fromEntries(activeRequirements.map((group) => [group.profile, String(materialProfiles[catalogProfileKey(group.profile)]?.kerfMm ?? 3)])),
+  );
   const activeProfilesKey = activeRequirements.map((group) => group.profile).join("|");
   useEffect(() => {
     const names = activeProfilesKey ? activeProfilesKey.split("|") : [];
@@ -482,6 +492,12 @@ export function FaconnageOptimizationPanel({ offerId, requirements, profileFamil
   }, [activeProfilesKey]);
   useEffect(() => {
     setRawLengths((current) => Object.fromEntries(activeRequirements.map((group) => [group.profile, current[group.profile] ?? defaultRawLengthRows(group.profile, group.requirements, materialProfiles)])));
+  }, [activeProfilesKey, materialProfiles]);
+  useEffect(() => {
+    setKerfMm((current) => Object.fromEntries(activeRequirements.map((group) => [
+      group.profile,
+      current[group.profile] ?? String(materialProfiles[catalogProfileKey(group.profile)]?.kerfMm ?? 3),
+    ])));
   }, [activeProfilesKey, materialProfiles]);
   const [optimization, setOptimization] = useState<FaconnageOptimizationBatchResult | null>(null);
   const [clientError, setClientError] = useState<string | null>(null);
@@ -539,11 +555,17 @@ export function FaconnageOptimizationPanel({ offerId, requirements, profileFamil
     });
   };
 
+  const updateKerf = (profile: string, value: string): void => {
+    setOptimization(null);
+    setKerfMm((current) => ({ ...current, [profile]: value.replace(/[^0-9]/g, "") }));
+  };
+
   const reset = (): void => {
     setOptimization(null);
     setClientError(null);
     optimizeMutation.reset();
     setRawLengths(Object.fromEntries(activeRequirements.map((group) => [group.profile, defaultRawLengthRows(group.profile, group.requirements, materialProfiles)])));
+    setKerfMm(Object.fromEntries(activeRequirements.map((group) => [group.profile, String(materialProfiles[catalogProfileKey(group.profile)]?.kerfMm ?? 3)])));
   };
 
   const submit = (): void => {
@@ -553,6 +575,11 @@ export function FaconnageOptimizationPanel({ offerId, requirements, profileFamil
       return;
     }
     for (const group of activeRequirements) {
+      const measuredKerfMm = Number(kerfMm[group.profile]);
+      if (!Number.isInteger(measuredKerfMm) || measuredKerfMm <= 0 || measuredKerfMm > 100) {
+                setClientError(`Saisissez un trait de scie valide pour ${group.profile} (1 à 100 mm).`);
+        return;
+      }
       const values = (rawLengths[group.profile] ?? []).map((row) => ({
         lengthMm: Number(row.length),
         quantity: row.quantity === "" ? undefined : Number(row.quantity),
@@ -562,12 +589,13 @@ export function FaconnageOptimizationPanel({ offerId, requirements, profileFamil
         return;
       }
       const longestPiece = Math.max(...group.requirements.map((item) => item.lengthMm));
-      if (Math.max(...values.map((row) => row.lengthMm)) < longestPiece) {
-        setClientError(`Pour ${group.profile}, aucune longueur brute ne peut contenir la pièce de ${formatMm(longestPiece)}.`);
+      if (Math.max(...values.map((row) => row.lengthMm)) < longestPiece + measuredKerfMm) {
+        setClientError(`Pour ${group.profile}, aucune longueur brute ne peut contenir la pièce de ${formatMm(longestPiece)} avec le trait de scie de ${formatMm(measuredKerfMm)}.`);
         return;
       }
       profiles.push({
         profile: group.profile,
+        kerfMm: measuredKerfMm,
         requirements: group.requirements,
         rawLengths: values,
       });
@@ -645,6 +673,19 @@ export function FaconnageOptimizationPanel({ offerId, requirements, profileFamil
                     </span>
                   ))}
                 </div>
+              </div>
+
+              <div className="max-w-sm">
+                <label htmlFor={`kerf-${group.profile}`} className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-400">Trait de scie mesuré (mm)</label>
+                <Input
+                  id={`kerf-${group.profile}`}
+                  inputMode="numeric"
+                  value={kerfMm[group.profile] ?? ""}
+                  onChange={(event) => updateKerf(group.profile, event.target.value)}
+                  placeholder="3"
+                  aria-describedby={`kerf-help-${group.profile}`}
+                />
+                <p id={`kerf-help-${group.profile}`} className="mt-1 text-xs text-slate-500">Valeur catalogue proposée automatiquement. Modifiez-la si la lame utilisée diffère ; elle sera conservée dans le plan.</p>
               </div>
 
               <div>

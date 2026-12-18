@@ -15,6 +15,8 @@ export interface RawLengthOptionInput {
 
 export interface ProfileOptimizationInput {
   profile: string;
+  /** Measured saw kerf consumed once for every cut piece. */
+  kerfMm: number;
   requirements: CuttingRequirementInput[];
   rawLengths: RawLengthOptionInput[];
 }
@@ -28,6 +30,7 @@ export class RawStockLimitError extends Error {
 
 export interface CuttingBarPlan {
   rawLengthMm: number;
+  kerfMm: number;
   cuts: Array<{ lengthMm: number; quantity: number }>;
   usedLengthMm: number;
   wasteMm: number;
@@ -45,6 +48,7 @@ export interface CuttingPlanAlternative {
 
 export interface ProfileOptimizationResult extends CuttingPlanAlternative {
   profile: string;
+  kerfMm: number;
   status: OptimizationStatus;
   requirementSummary: Array<{
     lengthMm: number;
@@ -59,6 +63,9 @@ export interface ProfileOptimizationResult extends CuttingPlanAlternative {
       | "PATTERN_INTEGER_SEARCH_FALLBACK"
       | "BEST_FIT_DECREASING_FALLBACK";
     solver: "HIGHS" | "INTERNAL";
+    solverAvailable: boolean;
+    solverAttempted: boolean;
+    solverResolved: boolean;
     generatedPatternCount: number;
     columnGenerationIterations: number;
     columnGenerationConverged: boolean;

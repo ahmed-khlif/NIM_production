@@ -8,6 +8,7 @@ describe("CuttingOptimizer", () => {
   it("creates a zero-waste plan when an exact combination exists", async () => {
     const result = await optimizer.optimize({
       profile: "IPE200",
+      kerfMm: 0,
       requirements: [
         { lengthMm: 7000, quantity: 2 },
         { lengthMm: 5000, quantity: 2 },
@@ -24,6 +25,7 @@ describe("CuttingOptimizer", () => {
   it("can mix raw lengths when the mixed plan is globally better", async () => {
     const result = await optimizer.optimize({
       profile: "HEA140",
+      kerfMm: 0,
       requirements: [
         { lengthMm: 9000, quantity: 1 },
         { lengthMm: 2000, quantity: 4 },
@@ -38,6 +40,7 @@ describe("CuttingOptimizer", () => {
   it("fulfills every requested quantity exactly", async () => {
     const result = await optimizer.optimize({
       profile: "UPN120",
+      kerfMm: 0,
       requirements: [
         { lengthMm: 3200, quantity: 5 },
         { lengthMm: 1800, quantity: 4 },
@@ -55,6 +58,7 @@ describe("CuttingOptimizer", () => {
   it("uses deterministic lexicographic objectives: waste/raw material first, bars second", async () => {
     const result = await optimizer.optimize({
       profile: "IPE_TEST",
+      kerfMm: 0,
       requirements: [{ lengthMm: 3000, quantity: 4 }],
       rawLengths: [{ lengthMm: 6000 }, { lengthMm: 12000 }],
     });
@@ -69,6 +73,7 @@ describe("CuttingOptimizer", () => {
   it("returns optimization diagnostics without exposing implementation to the business model", async () => {
     const result = await optimizer.optimize({
       profile: "ROND30",
+      kerfMm: 0,
       requirements: [{ lengthMm: 1800, quantity: 5 }],
       rawLengths: [{ lengthMm: 6000 }],
     });
@@ -81,6 +86,7 @@ describe("CuttingOptimizer", () => {
   it("never recommends more raw bars than the optional stock limits", async () => {
     const result = await optimizer.optimize({
       profile: "IPE200",
+      kerfMm: 0,
       requirements: [{ lengthMm: 5000, quantity: 3 }],
       rawLengths: [{ lengthMm: 6000, quantity: 1 }, { lengthMm: 12000, quantity: 1 }],
     });
@@ -94,8 +100,43 @@ describe("CuttingOptimizer", () => {
   it("rejects a request when the optional stock limits cannot meet demand", async () => {
     await expect(optimizer.optimize({
       profile: "HEA140",
+      kerfMm: 0,
       requirements: [{ lengthMm: 3000, quantity: 3 }],
       rawLengths: [{ lengthMm: 6000, quantity: 1 }],
     })).rejects.toBeInstanceOf(RawStockLimitError);
+  });
+
+  it("rejects a length combination that only fits when saw kerf is ignored", async () => {
+    await expect(optimizer.optimize({
+      profile: "IPE200",
+      kerfMm: 3,
+      requirements: [{ lengthMm: 4000, quantity: 3 }],
+      rawLengths: [{ lengthMm: 12000, quantity: 1 }],
+    })).rejects.toBeInstanceOf(RawStockLimitError);
+  });
+
+  it("includes one measured kerf for every piece cut in used length and waste", async () => {
+    const result = await optimizer.optimize({
+      profile: "IPE200",
+      kerfMm: 3,
+      requirements: [{ lengthMm: 3997, quantity: 3 }],
+      rawLengths: [{ lengthMm: 12000 }],
+    });
+
+    expect(result.kerfMm).toBe(3);
+    expect(result.totalBars).toBe(1);
+    expect(result.bars[0]).toMatchObject({ usedLengthMm: 12000, wasteMm: 0, kerfMm: 3 });
+  });
+
+  it("requires the kerf allowance when selecting the shortest raw format", async () => {
+    const result = await optimizer.optimize({
+      profile: "IPE200",
+      kerfMm: 3,
+      requirements: [{ lengthMm: 5998, quantity: 1 }],
+      rawLengths: [{ lengthMm: 6000 }, { lengthMm: 7000 }],
+    });
+
+    expect(result.bars[0].rawLengthMm).toBe(7000);
+    expect(result.bars[0].usedLengthMm).toBe(6001);
   });
 });

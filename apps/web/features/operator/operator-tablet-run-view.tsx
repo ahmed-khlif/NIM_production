@@ -13,7 +13,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ReturnLink } from "@/components/navigation/return-navigation";
@@ -77,6 +77,8 @@ export function OperatorTabletRunView(): React.ReactNode {
   const params = useParams<{ runId: string }>();
   const runId = params.runId;
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const routeOfferId = searchParams.get("offerId")?.trim() || null;
   const queryClient = useQueryClient();
   const [now, setNow] = useState(Date.now());
   const [finishOpen, setFinishOpen] = useState(false);
@@ -135,7 +137,7 @@ export function OperatorTabletRunView(): React.ReactNode {
       await invalidateProduction();
       if (run.status === "COMPLETED") {
         toast.success(`Fabrication de ${run.barReference} terminée`);
-        router.replace(tabletQueueHref(run.offerId));
+        router.replace(tabletQueueHref(run.offerId || routeOfferId));
       }
     },
   });
@@ -145,7 +147,7 @@ export function OperatorTabletRunView(): React.ReactNode {
       setCancelOpen(false);
       await invalidateProduction();
       toast.success("Lancement annulé. La barre est de nouveau dans la file de la machine.");
-      router.replace(tabletQueueHref(run.offerId));
+      router.replace(tabletQueueHref(run.offerId || routeOfferId));
     },
   });
   useEffect(() => {
@@ -192,6 +194,7 @@ export function OperatorTabletRunView(): React.ReactNode {
     );
 
   const run = runQuery.data.run;
+  const queueHref = tabletQueueHref(run.offerId || routeOfferId);
   const running = run.status === "RUNNING";
   const isRunStarter = run.startedByOperatorId === operator.id;
   const duration = elapsedTimeLabel(
@@ -221,7 +224,7 @@ export function OperatorTabletRunView(): React.ReactNode {
       <TabletHeader
         operator={operator}
         machineName={run.machineName}
-        homeHref={tabletQueueHref(run.offerId)}
+        homeHref={queueHref}
         action={
           <StatusBadge
             tone={running ? "warning" : run.status === "CANCELLED" ? "neutral" : "active"}
@@ -233,7 +236,7 @@ export function OperatorTabletRunView(): React.ReactNode {
       />
       <main className="mx-auto max-w-4xl space-y-4 p-4 pt-5 sm:p-6 sm:pt-7">
         <Button asChild variant="ghost" className="min-h-11 px-0">
-          <ReturnLink href={tabletQueueHref(run.offerId)}>
+          <ReturnLink href={queueHref}>
             <ArrowLeft className="size-5" />
             Retour
           </ReturnLink>
@@ -417,7 +420,7 @@ export function OperatorTabletRunView(): React.ReactNode {
           </div>
         ) : (
           <Button asChild className="h-14 w-full text-base sm:mx-auto sm:max-w-md">
-            <Link href={tabletQueueHref(run.offerId)}>
+            <Link href={queueHref}>
               <CheckCircle2 className="size-5" />
               Barre suivante
             </Link>

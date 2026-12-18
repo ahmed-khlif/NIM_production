@@ -387,6 +387,7 @@ model MaterialProfile {
   profile      String   @unique
   profileKey   String   @unique
   kgPerMeter   Decimal  @db.Decimal(12, 6)
+  kerfMm       Int      @default(3)
   rawLengthsMm Int[]
   aliases      String[] @default([])
   isActive     Boolean  @default(true)

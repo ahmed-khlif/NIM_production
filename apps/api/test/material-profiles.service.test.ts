@@ -84,6 +84,7 @@ describe("MaterialProfilesService", () => {
         profile: "IPE200",
         aliases: ["IPE200-ANCIEN"],
         kgPerMeter: new Prisma.Decimal(22.4),
+        kerfMm: 3,
         rawLengthsMm: [12100, 15100],
         isActive: true,
       },
@@ -97,11 +98,12 @@ describe("MaterialProfilesService", () => {
         "D\u00e9signation",
         "Alias",
         "Poids (kg/m)",
+        "Trait de scie (mm)",
         "Longeure 1",
         "Longeure 2",
         "Actif",
       ],
-      ["IPE200", "IPE200-ANCIEN", 22.4, 12100, 15100, "Oui"],
+      ["IPE200", "IPE200-ANCIEN", 22.4, 3, 12100, 15100, "Oui"],
     ]);
   });
 
@@ -134,6 +136,7 @@ describe("MaterialProfilesService", () => {
           row: 2,
           profile: "IPE200",
           kgPerMeter: 22.4,
+          kerfMm: 3,
           rawLengthsMm: [12100, 15100],
           existing: { profile: "IPE200", kgPerMeter: 21.8, rawLengthsMm: [12000] },
           errors: [],
@@ -255,6 +258,7 @@ describe("MaterialProfilesService", () => {
           profileKey: "IPE200",
           aliases: ["IPE 200 OLD"],
           kgPerMeter: 22.4,
+          kerfMm: 3,
           rawLengthsMm: [12100, 15100],
         },
       }),
@@ -311,6 +315,7 @@ describe("MaterialProfilesService", () => {
       profileKey: "IPE200",
       aliases: [],
       kgPerMeter: new Prisma.Decimal(22.4),
+      kerfMm: 3,
       rawLengthsMm: [12100],
       isActive: true,
     };
@@ -338,6 +343,7 @@ describe("MaterialProfilesService", () => {
       service.update(actor, "profile-1", {
         profile: " IPE200-RENOVE ",
         kgPerMeter: 22.4,
+        kerfMm: 3,
         rawLengthsMm: [12100],
         isActive: true,
       }),
@@ -349,6 +355,7 @@ describe("MaterialProfilesService", () => {
         profileKey: "IPE200-RENOVE",
         aliases: [],
         kgPerMeter: 22.4,
+        kerfMm: 3,
         rawLengthsMm: [12100],
         isActive: true,
       },

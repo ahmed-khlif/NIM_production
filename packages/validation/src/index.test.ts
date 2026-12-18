@@ -139,7 +139,7 @@ describe("foundation validation", () => {
   });
 
   it("validates exact material profiles and their distinct positive raw lengths", () => {
-    expect(materialProfileSchema.parse({ profile: " IPE 200 ", kgPerMeter: 22.4, rawLengthsMm: [12100, 15100] }).profile).toBe("IPE 200");
+    expect(materialProfileSchema.parse({ profile: " IPE 200 ", kgPerMeter: 22.4, rawLengthsMm: [12100, 15100] })).toMatchObject({ profile: "IPE 200", kerfMm: 3 });
     expect(materialProfileSchema.parse({ reference: "legacy-ref", profile: "IPE200", kgPerMeter: 22.4, rawLengthsMm: [12100] })).not.toHaveProperty("reference");
     expect(materialProfileSchema.parse({ profile: "IPE200", aliases: ["IPE-200", " IPE 200 ANCIEN "], kgPerMeter: 22.4, rawLengthsMm: [12100] }).aliases).toEqual(["IPE-200", "IPE 200 ANCIEN"]);
     expect(materialProfileSchema.safeParse({ profile: "IPE200", aliases: ["IPE-200", " IPE - 200 "], kgPerMeter: 22.4, rawLengthsMm: [12100] }).success).toBe(false);

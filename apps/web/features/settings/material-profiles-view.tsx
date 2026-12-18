@@ -52,6 +52,7 @@ type ProfileForm = {
   profile: string;
   aliases: string[];
   kgPerMeter: string;
+  kerfMm: string;
   rawLengthsMm: string[];
   isActive: boolean;
 };
@@ -59,6 +60,7 @@ const emptyForm: ProfileForm = {
   profile: "",
   aliases: [],
   kgPerMeter: "",
+  kerfMm: "3",
   rawLengthsMm: [""],
   isActive: true,
 };
@@ -69,6 +71,7 @@ function toForm(profile: MaterialProfileCatalogItem): ProfileForm {
     profile: profile.profile,
     aliases: profile.aliases ?? [],
     kgPerMeter: String(profile.kgPerMeter),
+    kerfMm: String(profile.kerfMm ?? 3),
     rawLengthsMm: profile.rawLengthsMm.map(String),
     isActive: profile.isActive,
   };
@@ -110,6 +113,7 @@ export function MaterialProfilesView(): React.ReactNode {
         profile: form.profile,
         aliases: form.aliases,
         kgPerMeter: Number(form.kgPerMeter),
+        kerfMm: Number(form.kerfMm),
         rawLengthsMm: form.rawLengthsMm.map((length) => Number(length)),
       });
       if (!parsed.success)
@@ -366,6 +370,23 @@ export function MaterialProfilesView(): React.ReactNode {
                   placeholder="22,4"
                   required
                 />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="catalog-kerf">Trait de scie par défaut (mm)</Label>
+                <Input
+                  id="catalog-kerf"
+                  type="number"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value={form.kerfMm}
+                  onChange={(event) => setForm({ ...form, kerfMm: event.target.value })}
+                  placeholder="3"
+                  required
+                />
+                <p className="text-xs text-muted-foreground">
+                  Utilisé automatiquement au façonnage pour ce profil. Il reste modifiable pour un calcul précis.
+                </p>
               </div>
               <fieldset className="space-y-2">
                 <legend className="text-sm font-medium">Longueurs brutes disponibles (mm)</legend>
@@ -694,6 +715,7 @@ export function MaterialProfilesView(): React.ReactNode {
                         <th className="px-4">Désignation</th>
                         <th className="px-4">Alias reconnus</th>
                         <th className="px-4 text-right">kg/m</th>
+                        <th className="px-4 text-right">Kerf (mm)</th>
                         <th className="px-4">Longueurs brutes</th>
                         <th className="px-4">État</th>
                         <th className="px-4 text-right" data-sortable="false">
@@ -713,6 +735,7 @@ export function MaterialProfilesView(): React.ReactNode {
                               profile.kgPerMeter,
                             )}
                           </td>
+                          <td className="px-4 text-right tabular-nums">{profile.kerfMm ?? 3}</td>
                           <td className="px-4 text-muted-foreground">
                             {formatLengths(profile.rawLengthsMm)}
                           </td>

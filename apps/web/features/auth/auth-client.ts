@@ -66,6 +66,7 @@ export function createMaterialProfileRequest(input: {
   profile: string;
   aliases?: string[];
   kgPerMeter: number;
+  kerfMm?: number;
   rawLengthsMm: number[];
 }): Promise<{ profile: MaterialProfileCatalogItem }> {
   return request("/material-profiles", { method: "POST", body: JSON.stringify(input) });
@@ -76,6 +77,8 @@ export type MaterialProfileImportRow = {
   profile: string;
   aliases?: string[];
   kgPerMeter: number;
+  kerfMm: number;
+  kerfProvided?: boolean;
   rawLengthsMm: number[];
   errors: string[];
   existing?: {
@@ -99,7 +102,7 @@ export function previewMaterialProfileImportRequest(
 }
 export function importMaterialProfilesRequest(
   items: Array<
-    Pick<MaterialProfileImportRow, "profile" | "aliases" | "kgPerMeter" | "rawLengthsMm">
+    Pick<MaterialProfileImportRow, "profile" | "aliases" | "kgPerMeter" | "kerfMm" | "kerfProvided" | "rawLengthsMm">
   >,
   updateExisting: boolean,
 ): Promise<{ created: number; updated: number; skipped: number; total: number }> {
@@ -385,6 +388,7 @@ export type FaconnageOptimizationStatus = "OPTIMAL" | "FEASIBLE" | "HEURISTIC";
 export type FaconnageOptimizationRequest = {
   profiles: Array<{
     profile: string;
+    kerfMm: number;
     requirements: Array<{ lengthMm: number; quantity: number }>;
     rawLengths: Array<{ lengthMm: number; quantity?: number }>;
   }>;
@@ -392,6 +396,7 @@ export type FaconnageOptimizationRequest = {
 
 export type FaconnageCuttingBarPlan = {
   rawLengthMm: number;
+  kerfMm?: number;
   cuts: Array<{ lengthMm: number; quantity: number }>;
   usedLengthMm: number;
   wasteMm: number;
@@ -409,6 +414,7 @@ export type FaconnageCuttingPlanAlternative = {
 
 export type FaconnageProfileOptimizationResult = FaconnageCuttingPlanAlternative & {
   profile: string;
+  kerfMm?: number;
   status: FaconnageOptimizationStatus;
   requirementSummary: Array<{
     lengthMm: number;

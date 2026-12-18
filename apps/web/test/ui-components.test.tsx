@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
+import type { TabletProductionRun } from "@nim/types";
 import { useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -46,6 +47,7 @@ import { OfferBarAssignmentsView } from "@/features/offers/offer-bar-assignments
 import { OfferBarsView } from "@/features/offers/offer-bars-view";
 import { OperatorTabletLoginView } from "@/features/operator/operator-tablet-login-view";
 import { OperatorTabletSessionView } from "@/features/operator/operator-tablet-session-view";
+import { OperatorTabletRunView } from "@/features/operator/operator-tablet-run-view";
 import {
   getOffersRequest,
   getPiecesRequest,
@@ -77,6 +79,8 @@ import {
   getProductionNonConformitiesRequest,
   getCurrentTabletOperatorRequest,
   getCurrentMachineSessionRequest,
+  getTabletRunRequest,
+  finishTabletRunRequest,
   operatorTabletLoginRequest,
   getNotificationsRequest,
   markNotificationReadRequest,
@@ -105,7 +109,7 @@ vi.mock("next/navigation", () => ({
   usePathname: () => sidebarTestState.pathname,
   useSearchParams: () => new URLSearchParams(sidebarTestState.searchParams),
   useRouter: () => ({ replace: sidebarTestState.replace, push: sidebarTestState.push }),
-  useParams: () => ({ id: "piece-1" }),
+  useParams: () => ({ id: "piece-1", runId: "run-1", barId: "bar-1" }),
 }));
 vi.mock("next/image", () => ({
   default: ({ priority: _priority, fill: _fill, ...props }: Record<string, unknown>) => (
@@ -161,6 +165,10 @@ vi.mock("@/features/auth/auth-client", () => ({
   getCurrentMachineSessionRequest: vi
     .fn()
     .mockResolvedValue({ session: null, bars: [], activeRun: null }),
+  getTabletRunRequest: vi.fn(),
+  finishTabletRunRequest: vi.fn(),
+  cancelTabletRunRequest: vi.fn(),
+  reportTabletNonConformityRequest: vi.fn(),
   getTabletMachinesRequest: vi.fn().mockResolvedValue({ machines: [] }),
   getAvailableOperatorsRequest: vi.fn().mockResolvedValue({ operators: [] }),
   getTabletNotificationsRequest: vi.fn().mockResolvedValue({ notifications: [], unreadCount: 0 }),
@@ -1207,6 +1215,88 @@ describe("shared UI foundation", () => {
     window.history.replaceState({}, "", previousUrl);
   });
 
+  it("returns to the current Affair queue after terminating a bar", async () => {
+    const run = {
+      id: "run-1",
+      offerId: "offer-1",
+      offerReference: "OFF-2026-0042",
+      cuttingBarId: "bar-1",
+      barReference: "OFF42-B001",
+      profile: "IPE200",
+      rawLengthMm: 12000,
+      status: "RUNNING",
+      machineId: "machine-1",
+      machineName: "Kaltenbach 01",
+      machineInternalNumber: "KAL-01",
+      machineSessionId: "session-1",
+      startedByOperatorId: "operator-1",
+      startedBy: { id: "operator-1", displayName: "Ahmed Ben Ali" },
+      startedAt: "2026-01-01T08:00:00.000Z",
+      finishedAt: null,
+      team: [{ id: "operator-1", displayName: "Ahmed Ben Ali", role: "LEAD" }],
+      pieceCount: 1,
+      openNonConformityCount: 0,
+      bar: {
+        id: "bar-1",
+        offerId: "offer-1",
+        offerReference: "OFF-2026-0042",
+        cuttingPlanId: "plan-1",
+        reference: "OFF42-B001",
+        profile: "IPE200",
+        rawLengthMm: 12000,
+        usedLengthMm: 3200,
+        wasteMm: 8800,
+        status: "LANCEE",
+        machine: { id: "machine-1", name: "Kaltenbach 01", internalNumber: "KAL-01" },
+        items: [
+          {
+            id: "bar-item-1",
+            pieceUnitId: "unit-1",
+            pieceId: "piece-1",
+            reference: "P-001",
+            sequenceNumber: 1,
+            lengthMm: 3200,
+            weightKg: 71.2,
+            status: "IN_PROGRESS",
+            productionStatus: "LANCEE",
+            qualityStatus: "NOT_INSPECTED",
+            active: true,
+          },
+        ],
+        assignmentHistory: [],
+        createdAt: "2026-01-01T07:00:00.000Z",
+      },
+      nonConformities: [],
+    } as unknown as TabletProductionRun;
+    const completedRun = {
+      ...run,
+      status: "COMPLETED",
+      finishedAt: "2026-01-01T09:00:00.000Z",
+    } as TabletProductionRun;
+    vi.mocked(getCurrentTabletOperatorRequest).mockResolvedValueOnce({
+      operator: { id: "operator-1", displayName: "Ahmed Ben Ali" },
+    });
+    vi.mocked(getTabletRunRequest).mockResolvedValue({ run });
+    vi.mocked(finishTabletRunRequest).mockResolvedValueOnce({ run: completedRun });
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <OperatorTabletRunView />
+      </QueryClientProvider>,
+    );
+
+    await userEvent.click(await screen.findByRole("button", { name: "Terminer la barre" }));
+    const confirmButtons = await screen.findAllByRole("button", { name: "Terminer la barre" });
+    await userEvent.click(confirmButtons.at(-1)!);
+
+    await waitFor(() =>
+      expect(sidebarTestState.replace).toHaveBeenCalledWith(
+        "/production/tablet?offerId=offer-1",
+      ),
+    );
+  });
+
   it("renders the Offer-first workspace with a useful empty state", async () => {
     vi.mocked(getOffersRequest).mockResolvedValueOnce({
       offers: [],
@@ -1619,6 +1709,11 @@ describe("shared UI foundation", () => {
     Object.defineProperty(HTMLElement.prototype, "releasePointerCapture", { configurable: true, value: () => undefined });
     Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: () => undefined });
     const today = dateKeyInTunis(new Date());
+    const [currentYear, currentMonth] = today.split("-");
+    const firstSelectedDate = `${currentYear}-${currentMonth}-18`;
+    const secondSelectedDate = `${currentYear}-${currentMonth}-19`;
+    const dateLabel = (dateKey: string) => new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" }).format(new Date(`${dateKey}T12:00:00.000Z`));
+    const inputDate = (dateKey: string) => dateKey.split("-").reverse().join("/");
     const event = (id: string, reference: string, startMinute: number) => {
       const startAt = tunisDateTimeToUtc(today, Math.floor(startMinute / 60), startMinute % 60).toISOString();
       const endAt = tunisDateTimeToUtc(today, Math.floor((startMinute + 30) / 60), (startMinute + 30) % 60).toISOString();
@@ -1694,11 +1789,11 @@ describe("shared UI foundation", () => {
     expect(screen.getByTestId("planning-month-grid")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Mois" })).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(screen.getByRole("button", { name: "Aller à une date dans le planning" }));
-    await userEvent.click(within(screen.getByRole("dialog", { name: "Choisir une date" })).getByRole("button", { name: "18 novembre 2026" }));
-    expect(screen.getByRole("button", { name: "Aller à une date dans le planning" })).toHaveTextContent("18/11/2026");
+    await userEvent.click(within(screen.getByRole("dialog", { name: "Choisir une date" })).getByRole("button", { name: dateLabel(firstSelectedDate) }));
+    expect(screen.getByRole("button", { name: "Aller à une date dans le planning" })).toHaveTextContent(inputDate(firstSelectedDate));
     await userEvent.click(screen.getByRole("button", { name: "Nouvel événement" }));
-    expect(screen.getByRole("button", { name: "Date de début" })).toHaveTextContent("18/11/2026");
-    expect(screen.getByRole("button", { name: "Date de fin" })).toHaveTextContent("18/11/2026");
+    expect(screen.getByRole("button", { name: "Date de début" })).toHaveTextContent(inputDate(firstSelectedDate));
+    expect(screen.getByRole("button", { name: "Date de fin" })).toHaveTextContent(inputDate(firstSelectedDate));
     expect(screen.getByRole("group", { name: "Heure de début" })).toBeInTheDocument();
     await userEvent.click(screen.getByRole("combobox", { name: "Heure de début, heure" }));
     await userEvent.click(screen.getByRole("option", { name: "09" }));
@@ -1707,8 +1802,8 @@ describe("shared UI foundation", () => {
     expect(screen.getByRole("combobox", { name: "Heure de début, heure" })).toHaveTextContent("09");
     expect(screen.getByRole("combobox", { name: "Heure de début, minutes" })).toHaveTextContent("15");
     await userEvent.click(screen.getByRole("button", { name: "Date de début" }));
-    await userEvent.click(within(screen.getByRole("dialog", { name: "Choisir une date" })).getByRole("button", { name: "19 novembre 2026" }));
-    expect(screen.getByRole("button", { name: "Date de début" })).toHaveTextContent("19/11/2026");
+    await userEvent.click(within(screen.getByRole("dialog", { name: "Choisir une date" })).getByRole("button", { name: dateLabel(secondSelectedDate) }));
+    expect(screen.getByRole("button", { name: "Date de début" })).toHaveTextContent(inputDate(secondSelectedDate));
   });
 
   it("starts the Planning calendar at the earliest event date for its Affaire", async () => {
@@ -2654,6 +2749,7 @@ describe("shared UI foundation", () => {
     fireEvent.click(screen.getByRole("button", { name: /Continuer vers Fa.*onnage/ }));
     await screen.findByTestId("faconnage-preparation-result");
     expect(screen.getByRole("button", { name: "Masquer les longueurs IPE200" })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByLabelText(/Trait de scie mesur/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Configurer les longueurs HEA300" })).toHaveAttribute("aria-expanded", "false");
 
     fireEvent.click(screen.getByRole("button", { name: "Configurer les longueurs HEA300" }));
@@ -3323,6 +3419,7 @@ describe("shared UI foundation", () => {
         profile: "UPN140",
         aliases: [],
         kgPerMeter: 16,
+        kerfMm: 3,
         rawLengthsMm: [12100, 15100],
       }),
     );
@@ -3361,6 +3458,7 @@ describe("shared UI foundation", () => {
         profile: "IPE200-RENOVE",
         aliases: [],
         kgPerMeter: 22.4,
+        kerfMm: 3,
         rawLengthsMm: [6000, 12100, 15100],
         isActive: true,
       }),

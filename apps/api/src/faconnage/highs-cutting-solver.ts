@@ -1,3 +1,4 @@
+import highsLoader from "highs";
 import type { CuttingRequirementInput } from "./faconnage.types";
 
 export interface SolverPattern {
@@ -36,7 +37,6 @@ type HighsModel = {
   options: { set(options: Record<string, string | number | boolean>): void };
   addRow(lowerBound: number, upperBound: number, coefficients: { indices: number[]; values: number[] }): void;
   addCol(cost: number, lowerBound: number, upperBound: number, coefficients: { indices: number[]; values: number[] }): void;
-  getNumCol(): number;
   changeColIntegrality(columnIndex: number, variableType: unknown): void;
   run(): void;
   getModelStatus(): unknown;
@@ -53,20 +53,13 @@ type HighsModule = {
   createModel(): HighsModel;
 };
 
-const dynamicImport = Function("specifier", "return import(specifier)") as (
-  specifier: string,
-) => Promise<{ default?: unknown }>;
-
 let highsPromise: Promise<HighsModule | null> | null = null;
 
 async function loadHighsRuntime(): Promise<HighsModule | null> {
   if (!highsPromise) {
     highsPromise = (async () => {
       try {
-        const imported = await dynamicImport("highs");
-        const loader = imported.default ?? imported;
-        if (typeof loader !== "function") return null;
-        return await loader();
+        return (await highsLoader()) as HighsModule;
       } catch {
         return null;
       }
@@ -91,6 +84,7 @@ function addPatternColumn(
   cost: number,
   integer: boolean,
   upperBound: number,
+  columnIndex: number,
   stockRows?: Map<number, number>,
 ): void {
   const indices: number[] = [];
@@ -106,7 +100,6 @@ function addPatternColumn(
     values.push(1);
   }
 
-  const columnIndex = model.getNumCol();
   model.addCol(cost, 0, upperBound, { indices, values });
   if (integer) {
     const integerType = highs.constants?.variableType?.integer;
@@ -150,7 +143,7 @@ export class HighsCuttingSolver {
       addMasterRows(model, requirements);
       const upperBound = requirements.reduce((sum, item) => sum + item.quantity, 0);
       patterns.forEach((pattern, index) => {
-        addPatternColumn(model, highs, pattern, costs[index], false, upperBound);
+        addPatternColumn(model, highs, pattern, costs[index], false, upperBound, index);
       });
 
       model.run();
@@ -198,7 +191,7 @@ export class HighsCuttingSolver {
       });
       const upperBound = requirements.reduce((sum, item) => sum + item.quantity, 0);
       patterns.forEach((pattern, index) => {
-        addPatternColumn(model, highs, pattern, costs[index], true, upperBound, stockRows);
+        addPatternColumn(model, highs, pattern, costs[index], true, upperBound, index, stockRows);
       });
 
       model.run();

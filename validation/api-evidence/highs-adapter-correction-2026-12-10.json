@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-10",
+  "environment": {
+    "api": "http://localhost:4000",
+    "database": "local PostgreSQL development database",
+    "credentials": "redacted",
+    "cookies": "omitted"
+  },
+  "login": {
+    "request": { "path": "/auth/login", "body": { "username": "<redacted>", "password": "<redacted>" } },
+    "response": { "status": 201, "role": "ADMIN" }
+  },
+  "profile": {
+    "response": { "status": 200, "profile": "HEA 100", "kerfMm": 3, "rawLengthsMm": [12100] }
+  },
+  "offer": {
+    "request": {
+      "path": "/offers",
+      "body": {
+        "reference": "NIM-HIGHS-1796900920108-2720",
+        "revision": "A",
+        "name": "HiGHS adapter correction validation",
+        "clientId": "cl_88841f9f2a991b2fc3bc0141bf3be77d",
+        "site": "Local"
+      }
+    },
+    "response": {
+      "status": 201,
+      "id": "cmxhgevjz000pdftwvmdfmdbt",
+      "statusValue": "DRAFT"
+    }
+  },
+  "pieces": [
+    { "request": { "path": "/offers/cmxhgevjz000pdftwvmdfmdbt/pieces", "body": { "reference": "HS-2400", "quantity": 6, "profile": "HEA 100", "lengthMm": 2400 } }, "response": { "status": 201 } },
+    { "request": { "path": "/offers/cmxhgevjz000pdftwvmdfmdbt/pieces", "body": { "reference": "HS-1800", "quantity": 6, "profile": "HEA 100", "lengthMm": 1800 } }, "response": { "status": 201 } },
+    { "request": { "path": "/offers/cmxhgevjz000pdftwvmdfmdbt/pieces", "body": { "reference": "HS-1200", "quantity": 6, "profile": "HEA 100", "lengthMm": 1200 } }, "response": { "status": 201 } }
+  ],
+  "optimize": {
+    "request": {
+      "path": "/offers/cmxhgevjz000pdftwvmdfmdbt/faconnage/optimize",
+      "body": {
+        "profiles": [
+          {
+            "profile": "HEA 100",
+            "kerfMm": 3,
+            "requirements": [
+              { "lengthMm": 2400, "quantity": 6 },
+              { "lengthMm": 1800, "quantity": 6 },
+              { "lengthMm": 1200, "quantity": 6 }
+            ],
+            "rawLengths": [{ "lengthMm": 6000 }]
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": 201,
+      "planId": "86bedf73-48ee-42fd-b71f-afd325ccd73e",
+      "planStatus": "DRAFT",
+      "proposalCount": 6,
+      "summary": {
+        "totalBars": 6,
+        "totalRawLengthMm": 36000,
+        "totalUsedLengthMm": 32454,
+        "totalWasteMm": 3546,
+        "utilizationRate": 90.15
+      },
+      "diagnostics": {
+        "method": "HIGHS_MILP_EXHAUSTIVE",
+        "solver": "HIGHS",
+        "solverAvailable": true,
+        "solverAttempted": true,
+        "solverResolved": true,
+        "generatedPatternCount": 17,
+        "columnGenerationIterations": 0,
+        "columnGenerationConverged": false,
+        "exhaustivePatternSet": true
+      }
+    }
+  },
+  "selectiveValidation": {
+    "request": {
+      "path": "/offers/cmxhgevjz000pdftwvmdfmdbt/faconnage/plans/86bedf73-48ee-42fd-b71f-afd325ccd73e/validate",
+      "body": { "proposalIds": ["c3bc6e8a-ac12-42cf-9cff-5f3165cbf8e7"] }
+    },
+    "response": {
+      "status": 201,
+      "planStatus": "PARTIALLY_VALIDATED",
+      "validatedBarCount": 1,
+      "remainingBarCount": 5,
+      "barsCreated": 1
+    }
+  },
+  "duplicateValidation": {
+    "request": {
+      "path": "/offers/cmxhgevjz000pdftwvmdfmdbt/faconnage/plans/86bedf73-48ee-42fd-b71f-afd325ccd73e/validate",
+      "body": { "proposalIds": ["c3bc6e8a-ac12-42cf-9cff-5f3165cbf8e7"] }
+    },
+    "response": {
+      "status": 409,
+      "code": "CUTTING_PLAN_PROPOSAL_ALREADY_VALIDATED"
+    }
+  }
+}

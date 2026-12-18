@@ -24,6 +24,7 @@ const requirementSchema = z.object({
 
 const profileSchema = z.object({
   profile: z.string().trim().min(1).max(120),
+  kerfMm: z.number().int().positive().max(100).optional(),
   requirements: z.array(requirementSchema).min(1).max(64),
   rawLengths: z
     .array(z.object({
@@ -621,7 +622,19 @@ export class FaconnageService {
       });
     }
 
+    const materialProfiles = await this.prisma.materialProfile.findMany({
+      where: { isActive: true },
+      select: { profile: true, aliases: true, kerfMm: true },
+    });
+    const catalogueKerfByName = new Map<string, number>();
+    for (const item of materialProfiles) {
+      for (const name of [item.profile, ...item.aliases]) {
+        catalogueKerfByName.set(profileKey(name), item.kerfMm);
+      }
+    }
+
     const profiles = parsed.data.profiles.map((profile): ProfileOptimizationInput => {
+      const effectiveKerfMm = profile.kerfMm ?? catalogueKerfByName.get(profileKey(profile.profile)) ?? 3;
       const grouped = new Map<number, number>();
       for (const requirement of profile.requirements) {
         grouped.set(
@@ -649,19 +662,15 @@ export class FaconnageService {
         .map(([lengthMm, quantity]) => ({ lengthMm, ...(quantity === undefined ? {} : { quantity }) }));
       const longestPiece = Math.max(...requirements.map((item) => item.lengthMm));
       const longestRaw = Math.max(...rawLengths.map((item) => item.lengthMm));
-      if (longestPiece > longestRaw) {
+      if (longestPiece + effectiveKerfMm > longestRaw) {
         throw new BadRequestException({
           code: "FACONNAGE_RAW_LENGTH_TOO_SHORT",
-          message: `Le profil ${profile.profile} contient une pièce de ${longestPiece} mm, mais aucune longueur brute saisie ne peut la contenir.`,
+          message: `Le profil ${profile.profile} contient une pièce de ${longestPiece} mm et un trait de scie de ${effectiveKerfMm} mm, mais aucune longueur brute saisie ne peut la contenir.`,
         });
       }
-      return { profile: normalizeProfile(profile.profile), requirements, rawLengths };
+      return { profile: normalizeProfile(profile.profile), kerfMm: effectiveKerfMm, requirements, rawLengths };
     });
 
-    const materialProfiles = await this.prisma.materialProfile.findMany({
-      where: { isActive: true },
-      select: { profile: true, aliases: true },
-    });
     const catalogueKeyByName = new Map<string, string>();
     const catalogueNameByKey = new Map<string, string>();
     for (const item of materialProfiles) {
@@ -898,6 +907,7 @@ export class FaconnageService {
               proposalCount: proposals.length,
               profiles: results.map((result) => ({
                 profile: result.profile,
+                kerfMm: result.kerfMm,
                 status: result.status,
                 totalBars: result.totalBars,
                 totalWasteMm: result.totalWasteMm,

@@ -16,6 +16,7 @@ type MaterialProfileRecord = {
   profile: string;
   aliases: string[];
   kgPerMeter: Prisma.Decimal;
+  kerfMm: number;
   rawLengthsMm: number[];
   isActive: boolean;
   updatedAt: Date;
@@ -37,6 +38,7 @@ function toCatalogItem(item: MaterialProfileRecord): MaterialProfileCatalogItem 
     profile: item.profile,
     aliases: item.aliases,
     kgPerMeter: Number(item.kgPerMeter),
+    kerfMm: item.kerfMm,
     rawLengthsMm: item.rawLengthsMm,
     isActive: item.isActive,
     updatedAt: item.updatedAt.toISOString(),
@@ -135,6 +137,9 @@ export class MaterialProfilesService {
         "designations alternatives",
       ].includes(name),
     );
+    const kerfCol = header.findIndex((name) =>
+      ["kerf (mm)", "kerf mm", "trait de scie (mm)", "trait de scie mm", "trait de scie"].includes(name),
+    );
     const weightCol = header.findIndex((name) =>
       ["poids (kg/m)", "poids kg/m", "kg/m", "kg par metre"].includes(name),
     );
@@ -170,6 +175,8 @@ export class MaterialProfilesService {
                 .map((alias) => alias.trim().replace(/\s+/g, " ").toLocaleUpperCase())
                 .filter(Boolean);
         const weight = Number(row[weightCol]);
+        const kerfProvided = kerfCol >= 0 && String(row[kerfCol] ?? "").trim() !== "";
+        const kerfMm = kerfProvided ? Number(row[kerfCol]) : 3;
         const lengths = [
           ...new Set(
             lengthCols
@@ -181,6 +188,7 @@ export class MaterialProfilesService {
         const errors: string[] = [];
         if (!profile || profile.length > 80) errors.push("Désignation manquante ou trop longue");
         if (!Number.isFinite(weight) || weight <= 0) errors.push("Poids kg/m invalide");
+        if (!Number.isInteger(kerfMm) || kerfMm <= 0 || kerfMm > 100) errors.push("Trait de scie invalide (1 à 100 mm)");
         if (!lengths.length) errors.push("Au moins une longueur brute positive est requise");
         if (aliases) {
           const aliasKeys = aliases.map(profileKey);
@@ -203,6 +211,8 @@ export class MaterialProfilesService {
           profile,
           ...(aliases === undefined ? {} : { aliases }),
           kgPerMeter: weight,
+          kerfMm,
+          kerfProvided,
           rawLengthsMm: lengths,
           errors,
         };
@@ -216,6 +226,7 @@ export class MaterialProfilesService {
         profileKey: true,
         aliases: true,
         kgPerMeter: true,
+        kerfMm: true,
         rawLengthsMm: true,
         isActive: true,
       },
@@ -233,6 +244,7 @@ export class MaterialProfilesService {
             profile: prior.profile,
             aliases: prior.aliases,
             kgPerMeter: Number(prior.kgPerMeter),
+            kerfMm: prior.kerfMm,
             rawLengthsMm: prior.rawLengthsMm,
             isActive: prior.isActive,
           },
@@ -279,6 +291,7 @@ export class MaterialProfilesService {
             profile: string;
             aliases: string[];
             kgPerMeter: number;
+            kerfMm: number;
             rawLengthsMm: number[];
           };
         }
@@ -287,6 +300,7 @@ export class MaterialProfilesService {
       return {
         ...data,
         aliasesProvided: Object.prototype.hasOwnProperty.call(source, "aliases"),
+        kerfProvided: source.kerfProvided === true,
       };
     });
     if (new Set(entries.map((item) => profileKey(item.profile))).size !== entries.length) {
@@ -309,12 +323,14 @@ export class MaterialProfilesService {
         const aliases = item.aliasesProvided
           ? normalizeAliases(item.aliases)
           : (before?.aliases ?? []);
+        const kerfMm = item.kerfProvided ? item.kerfMm : (before?.kerfMm ?? 3);
         await this.assertUniqueNames(tx, item.profile, aliases, before?.id);
         const data = {
           profile: item.profile,
           profileKey: key,
           aliases,
           kgPerMeter: item.kgPerMeter,
+          kerfMm,
           rawLengthsMm: [...new Set(item.rawLengthsMm)].sort((a, b) => a - b),
           isActive: true,
         };
@@ -337,6 +353,7 @@ export class MaterialProfilesService {
                     profile: before.profile,
                     aliases: before.aliases,
                     kgPerMeter: Number(before.kgPerMeter),
+                    kerfMm: before.kerfMm,
                     rawLengthsMm: before.rawLengthsMm,
                     isActive: before.isActive,
                   }
@@ -345,6 +362,7 @@ export class MaterialProfilesService {
                 profile: profile.profile,
                 aliases: profile.aliases,
                 kgPerMeter: Number(profile.kgPerMeter),
+                kerfMm: profile.kerfMm,
                 rawLengthsMm: profile.rawLengthsMm,
                 isActive: profile.isActive,
               },
@@ -363,6 +381,7 @@ export class MaterialProfilesService {
       "Désignation",
       "Alias",
       "Poids (kg/m)",
+      "Trait de scie (mm)",
       ...Array.from({ length: maxLengths }, (_, index) => `Longeure ${index + 1}`),
       "Actif",
     ];
@@ -370,6 +389,7 @@ export class MaterialProfilesService {
       row.profile,
       row.aliases.join(" ; "),
       Number(row.kgPerMeter),
+      row.kerfMm,
       ...row.rawLengthsMm,
       ...Array(Math.max(0, maxLengths - row.rawLengthsMm.length)).fill(null),
       row.isActive ? "Oui" : "Non",
@@ -398,6 +418,7 @@ export class MaterialProfilesService {
             profileKey: profileKey(parsed.data.profile),
             aliases,
             kgPerMeter: parsed.data.kgPerMeter,
+            kerfMm: parsed.data.kerfMm,
             rawLengthsMm: [...new Set(parsed.data.rawLengthsMm)].sort((a, b) => a - b),
           },
         });
@@ -412,6 +433,7 @@ export class MaterialProfilesService {
               profile: profile.profile,
               aliases: profile.aliases,
               kgPerMeter: Number(profile.kgPerMeter),
+              kerfMm: profile.kerfMm,
               rawLengthsMm: profile.rawLengthsMm,
             },
           },
@@ -458,6 +480,7 @@ export class MaterialProfilesService {
             profileKey: profileKey(parsed.data.profile),
             aliases,
             kgPerMeter: parsed.data.kgPerMeter,
+        kerfMm: parsed.data.kerfMm,
             rawLengthsMm: [...new Set(parsed.data.rawLengthsMm)].sort((a, b) => a - b),
             isActive: parsed.data.isActive,
           },
@@ -474,6 +497,7 @@ export class MaterialProfilesService {
                 profile: before.profile,
                 aliases: before.aliases,
                 kgPerMeter: Number(before.kgPerMeter),
+                kerfMm: before.kerfMm,
                 rawLengthsMm: before.rawLengthsMm,
                 isActive: before.isActive,
               },
@@ -481,6 +505,7 @@ export class MaterialProfilesService {
                 profile: profile.profile,
                 aliases: profile.aliases,
                 kgPerMeter: Number(profile.kgPerMeter),
+                kerfMm: profile.kerfMm,
                 rawLengthsMm: profile.rawLengthsMm,
                 isActive: profile.isActive,
               },
