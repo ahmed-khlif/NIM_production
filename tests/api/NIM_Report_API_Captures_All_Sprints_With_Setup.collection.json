@@ -1,0 +1,1242 @@
+{
+  "info": {
+    "_postman_id": "e9f5c301-9d6b-4b01-9011-000000000011",
+    "name": "NIM Report API Captures - All Sprints With Setup",
+    "description": "Only the eight API scenarios selected for the report, with the minimum setup requests required to create their data. Run Sprint 1, then Sprint 2, Sprint 3 and Sprint 4 in order with NIM_Sprints_Local.postman_environment.json. SETUP requests are not report captures.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "SPRINT 1 - Report captures and setup",
+      "item": [
+        {
+          "name": "REPORT API 1 - Admin login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin login succeeds', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Admin role returned', function () { pm.expect(json.user.role).to.eql('ADMIN'); });",
+                  "pm.test('Session cookie returned', function () { pm.expect(pm.cookies.get('nim_session') || pm.response.headers.get('Set-Cookie')).to.exist; });"
+                ]
+              }
+            }
+          ],
+          "description": "Report capture 1. Successful administrator login."
+        },
+        {
+          "name": "SETUP - Create client (not a report capture)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('sprint1ClientName', 'NIM Sprint 1 Client ' + Date.now());",
+                  "pm.environment.set('sprint1ClientTaxId', 'S1' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Client is created', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.environment.set('sprint1ClientId', json.id);",
+                  "pm.environment.set('clientId', json.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{sprint1ClientName}}\",\n  \"taxId\": \"{{sprint1ClientTaxId}}\",\n  \"phoneNumbers\": [\"+216 70 000 001\"],\n  \"emails\": [\"sprint1@example.test\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/clients"
+          },
+          "description": "Setup only: creates the active client required by POST /offers."
+        },
+        {
+          "name": "REPORT API 2 - Create offer",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('sprint1OfferReference', 'S1-OFFER-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Offer is created', function () { pm.response.to.have.status(201); });",
+                  "const json = pm.response.json();",
+                  "pm.environment.set('sprint1OfferId', json.offer.id);",
+                  "pm.environment.set('offerId', json.offer.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"{{sprint1OfferReference}}\",\n  \"revision\": \"A\",\n  \"name\": \"Sprint 1 API Offer\",\n  \"clientId\": \"{{sprint1ClientId}}\",\n  \"site\": \"Local Workshop\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/offers"
+          },
+          "description": "Report capture 2. Offer must be returned in DRAFT."
+        }
+      ]
+    },
+    {
+      "name": "SPRINT 2 - Report captures and setup",
+      "item": [
+        {
+          "name": "SETUP - Admin login (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin login succeeds', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP - Create Sprint 2 client (not a report capture)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('sprint2ClientName', 'NIM Sprint 2 Client ' + Date.now());",
+                  "pm.environment.set('sprint2ClientTaxId', 'S2' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sprint 2 client is created', function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set('sprint2ClientId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{sprint2ClientName}}\",\n  \"taxId\": \"{{sprint2ClientTaxId}}\",\n  \"phoneNumbers\": [\"+216 70 000 101\"],\n  \"emails\": [\"sprint2@example.test\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/clients"
+          }
+        },
+        {
+          "name": "SETUP - Create Sprint 2 offer (not a report capture)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('sprint2OfferReference', 'S2-OFFER-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sprint 2 offer is created', function () { pm.response.to.have.status(201); });",
+                  "const id = pm.response.json().offer.id;",
+                  "pm.environment.set('sprint2OfferId', id);",
+                  "pm.environment.set('offerId', id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"{{sprint2OfferReference}}\",\n  \"revision\": \"A\",\n  \"name\": \"Sprint 2 Pieces and Cutting\",\n  \"clientId\": \"{{sprint2ClientId}}\",\n  \"site\": \"Sprint 2 Workshop\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/offers"
+          }
+        },
+        {
+          "name": "SETUP - Import Sprint 2 pieces (not a report capture)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const stamp = Date.now();",
+                  "pm.environment.set('sprint2PieceRef1', 'S2-2400-' + stamp);",
+                  "pm.environment.set('sprint2PieceRef2', 'S2-1800-' + stamp);",
+                  "pm.environment.set('sprint2PieceRef3', 'S2-1200-' + stamp);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Piece batch is created', function () { pm.response.to.have.status(201); });",
+                  "const pieces = pm.response.json().pieces;",
+                  "pm.expect(pieces.length).to.eql(3);",
+                  "pm.environment.set('sprint2PieceId', pieces[0].id);",
+                  "pm.environment.set('pieceId', pieces[0].id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pieces\": [\n    { \"reference\": \"{{sprint2PieceRef1}}\", \"quantity\": 6, \"profile\": \"{{sprintProfile}}\", \"lengthMm\": 2400, \"quality\": \"S235\", \"designation\": \"Sprint 2 piece 2400\" },\n    { \"reference\": \"{{sprint2PieceRef2}}\", \"quantity\": 6, \"profile\": \"{{sprintProfile}}\", \"lengthMm\": 1800, \"quality\": \"S235\", \"designation\": \"Sprint 2 piece 1800\" },\n    { \"reference\": \"{{sprint2PieceRef3}}\", \"quantity\": 6, \"profile\": \"{{sprintProfile}}\", \"lengthMm\": 1200, \"quality\": \"S235\", \"designation\": \"Sprint 2 piece 1200\" }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/offers/{{sprint2OfferId}}/pieces/batch"
+          }
+        },
+        {
+          "name": "SETUP - Prepare faconnage (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"profiles\": [\"{{sprintProfile}}\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/offers/{{sprint2OfferId}}/pieces/faconnage/prepare"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Faconnage preparation succeeds', function () { pm.response.to.have.status(201); });",
+                  "pm.expect(pm.response.json().preparation).to.be.an('object');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REPORT API 1 - Optimize faconnage",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"profiles\": [\n    {\n      \"profile\": \"{{sprintProfile}}\",\n      \"kerfMm\": 3,\n      \"requirements\": [\n        { \"lengthMm\": 2400, \"quantity\": 6 },\n        { \"lengthMm\": 1800, \"quantity\": 6 },\n        { \"lengthMm\": 1200, \"quantity\": 6 }\n      ],\n      \"rawLengths\": [{ \"lengthMm\": 6000 }]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/offers/{{sprint2OfferId}}/faconnage/optimize"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Optimization creates a draft plan', function () { pm.response.to.have.status(201); });",
+                  "const optimization = pm.response.json().optimization;",
+                  "pm.environment.set('sprint2PlanId', optimization.plan.id);",
+                  "pm.environment.set('planId', optimization.plan.id);",
+                  "pm.environment.set('sprint2ProposalId', optimization.proposals[0].id);",
+                  "pm.environment.set('proposalId', optimization.proposals[0].id);",
+                  "pm.test('Exact proposals are returned', function () { pm.expect(optimization.proposals.length).to.be.greaterThan(0); });",
+                  "pm.test('Solver diagnostics are persisted', function () { pm.expect(optimization.profiles[0].diagnostics).to.be.an('object'); });"
+                ]
+              }
+            }
+          ],
+          "description": "Report capture 1. Optimization result and HiGHS diagnostics."
+        },
+        {
+          "name": "REPORT API 2 - Validate one cutting proposal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"proposalIds\": [\"{{sprint2ProposalId}}\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/offers/{{sprint2OfferId}}/faconnage/plans/{{sprint2PlanId}}/validate"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Selected proposal is validated', function () { pm.response.to.have.status(201); });",
+                  "const plan = pm.response.json().plan;",
+                  "pm.expect(['PARTIALLY_VALIDATED', 'VALIDATED']).to.include(plan.status);"
+                ]
+              }
+            }
+          ],
+          "description": "Report capture 2. Selective validation and created bar."
+        }
+      ]
+    },
+    {
+      "name": "SPRINT 3 - Report captures and setup",
+      "item": [
+        {
+          "name": "SETUP - Admin login (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin login succeeds', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP - Create Sprint 3 client (not a report capture)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('sprint3ClientName', 'NIM Sprint 3 Client ' + Date.now());",
+                  "pm.environment.set('sprint3ClientTaxId', 'S3' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sprint 3 client is created', function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set('sprint3ClientId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{sprint3ClientName}}\",\n  \"taxId\": \"{{sprint3ClientTaxId}}\",\n  \"phoneNumbers\": [\"+216 70 000 201\"],\n  \"emails\": [\"sprint3@example.test\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/clients"
+          }
+        },
+        {
+          "name": "SETUP - Create Sprint 3 offer (not a report capture)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('sprint3OfferReference', 'S3-OFFER-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sprint 3 offer is created', function () { pm.response.to.have.status(201); });",
+                  "const id = pm.response.json().offer.id;",
+                  "pm.environment.set('sprint3OfferId', id);",
+                  "pm.environment.set('offerId', id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"{{sprint3OfferReference}}\",\n  \"revision\": \"A\",\n  \"name\": \"Sprint 3 Production Flow\",\n  \"clientId\": \"{{sprint3ClientId}}\",\n  \"site\": \"Production Workshop\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/offers"
+          }
+        },
+        {
+          "name": "SETUP - Create Sprint 3 pieces (not a report capture)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('sprint3PieceReference', 'S3-PRODUCTION-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Production piece is created', function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set('sprint3PieceId', pm.response.json().piece.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reference\": \"{{sprint3PieceReference}}\",\n  \"quantity\": 2,\n  \"profile\": \"{{sprintProfile}}\",\n  \"lengthMm\": 2400,\n  \"quality\": \"S235\",\n  \"designation\": \"Sprint 3 production piece\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/offers/{{sprint3OfferId}}/pieces"
+          }
+        },
+        {
+          "name": "SETUP - Optimize Sprint 3 bar (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"profiles\": [{\n    \"profile\": \"{{sprintProfile}}\",\n    \"kerfMm\": 3,\n    \"requirements\": [{ \"lengthMm\": 2400, \"quantity\": 2 }],\n    \"rawLengths\": [{ \"lengthMm\": 6000 }]\n  }]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/offers/{{sprint3OfferId}}/faconnage/optimize"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sprint 3 optimization succeeds', function () { pm.response.to.have.status(201); });",
+                  "const optimization = pm.response.json().optimization;",
+                  "pm.environment.set('sprint3PlanId', optimization.plan.id);",
+                  "pm.environment.set('sprint3ProposalId', optimization.proposals[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP - Validate Sprint 3 bar (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"proposalIds\": [\"{{sprint3ProposalId}}\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/offers/{{sprint3OfferId}}/faconnage/plans/{{sprint3PlanId}}/validate"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sprint 3 bar is materialized', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP - Capture generated bar ID (not a report capture)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/offers/{{sprint3OfferId}}/bars?page=1&pageSize=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sprint 3 bar is listed', function () { pm.response.to.have.status(200); });",
+                  "const bars = pm.response.json().bars || [];",
+                  "pm.expect(bars.length).to.be.greaterThan(0);",
+                  "pm.environment.set('sprint3BarId', bars[0].id);",
+                  "pm.environment.set('barId', bars[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP - Create Sprint 3 machine (not a report capture)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('sprint3MachineNumber', 'S3-' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Sprint 3 machine is created', function () { pm.response.to.have.status(201); });",
+                  "const id = pm.response.json().machine.id;",
+                  "pm.environment.set('sprint3MachineId', id);",
+                  "pm.environment.set('machineId', id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sprint 3 Production Saw\",\n  \"internalNumber\": \"{{sprint3MachineNumber}}\",\n  \"type\": \"CUTTING\",\n  \"status\": \"ACTIVE\",\n  \"location\": \"Production Workshop\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/machines"
+          }
+        },
+        {
+          "name": "SETUP - Assign bar to machine (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"machineId\": \"{{sprint3MachineId}}\",\n  \"barIds\": [\"{{sprint3BarId}}\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/offers/{{sprint3OfferId}}/bar-assignments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Bar is assigned to machine', function () { pm.expect([200, 201]).to.include(pm.response.code); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP - Create production operator (not a report capture)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('sprint3OperatorUsername', 's3_operator_' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Production operator is created', function () { pm.response.to.have.status(201); });",
+                  "const user = pm.response.json().user;",
+                  "pm.environment.set('sprint3OperatorId', user.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{sprint3OperatorUsername}}\",\n  \"displayName\": \"Sprint 3 Production Operator\",\n  \"role\": \"OPERATOR\",\n  \"password\": \"{{operatorPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "SETUP - Production operator login (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{sprint3OperatorUsername}}\",\n  \"password\": \"{{operatorPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/production/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Operator tablet login succeeds', function () { pm.response.to.have.status(201); });",
+                  "pm.test('Operator session cookie returned', function () { pm.expect(pm.cookies.get('nim_operator_session') || pm.response.headers.get('Set-Cookie')).to.exist; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP - Start machine session (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"machineId\": \"{{sprint3MachineId}}\",\n  \"helperOperatorIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/production/sessions"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Machine session starts', function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set('sprint3SessionId', pm.response.json().session.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REPORT API 1 - Create production planning slot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"PRODUCTION\",\n  \"title\": \"Sprint 3 production slot\",\n  \"notes\": \"Postman planning scenario\",\n  \"startAt\": \"2026-12-15T08:00:00.000Z\",\n  \"endAt\": \"2026-12-15T10:00:00.000Z\",\n  \"machineId\": \"{{sprint3MachineId}}\",\n  \"cuttingBarId\": \"{{sprint3BarId}}\",\n  \"leadOperatorId\": \"{{sprint3OperatorId}}\",\n  \"helperOperatorIds\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/planning/events"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Planning slot is created', function () { pm.expect([200, 201]).to.include(pm.response.code); });",
+                  "pm.environment.set('sprint3ScheduleEventId', pm.response.json().event.id);"
+                ]
+              }
+            }
+          ],
+          "description": "Report capture 1. Planning slot with machine, bar and operator."
+        },
+        {
+          "name": "REPORT API 2 - Start and finish production",
+          "description": "Report capture 2. Run the two nested requests together and capture RUNNING then FABRIQUEE/QUALITY_PENDING.",
+          "item": [
+            {
+              "name": "Start production run",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/production/bars/{{sprint3BarId}}/start"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Production run starts', function () { pm.response.to.have.status(201); });",
+                      "pm.environment.set('sprint3RunId', pm.response.json().run.id);"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Finish production run",
+              "request": {
+                "method": "POST",
+                "url": "{{baseUrl}}/production/runs/{{sprint3RunId}}/finish"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Production run finishes', function () { pm.response.to.have.status(201); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SPRINT 4 - Report captures and setup",
+      "item": [
+        {
+          "name": "SETUP - Admin login (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin login succeeds', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP - Create quality controller (not a report capture)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set('qualityUsername', 's4_quality_' + Date.now());"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Quality controller is created', function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set('qualityUserId', pm.response.json().user.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{qualityUsername}}\",\n  \"displayName\": \"Sprint 4 Quality Controller\",\n  \"role\": \"QUALITY_CONTROLLER\",\n  \"password\": \"{{qualityPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/users"
+          }
+        },
+        {
+          "name": "SETUP - Quality controller login (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{qualityUsername}}\",\n  \"password\": \"{{qualityPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/login"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Quality controller login succeeds', function () { pm.response.to.have.status(201); });",
+                  "pm.expect(pm.response.json().user.role).to.eql('QUALITY_CONTROLLER');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP - Capture quality pending units (not a report capture)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/quality/pending?offerId={{sprint3OfferId}}&page=1&pageSize=20"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Quality queue is available', function () { pm.response.to.have.status(200); });",
+                  "const units = pm.response.json().units || [];",
+                  "pm.expect(units.length).to.be.greaterThan(0);",
+                  "pm.environment.set('qualityUnitId1', units[0].pieceUnitId);",
+                  "if (units[1]) { pm.environment.set('qualityUnitId2', units[1].pieceUnitId); } else { pm.environment.set('qualityUnitId2', pm.environment.get('sprint3PieceUnitId2')); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REPORT API 1 - Control one manufactured unit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"result\": \"CONFORM\",\n  \"comment\": \"Sprint 4 conform control passed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/quality/{{qualityUnitId1}}/validate"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Conform control is recorded', function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set('qualityControlId', pm.response.json().control.id);"
+                ]
+              }
+            }
+          ],
+          "description": "Report capture 1. Persisted quality control."
+        },
+        {
+          "name": "SETUP - Mark second unit NON_CONFORM (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"result\": \"NON_CONFORM\",\n  \"comment\": \"Sprint 4 dimension defect\",\n  \"defectCategory\": \"DIMENSIONAL\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/quality/{{qualityUnitId2}}/validate"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Non-conform control is recorded', function () { pm.response.to.have.status(201); });",
+                  "pm.environment.set('qualityNonConformControlId', pm.response.json().control.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "SETUP - Admin re-login for REMAKE decision (not a report capture)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/auth/login",
+            "description": "Setup only: the REMAKE decision endpoint requires an ADMIN session."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Admin re-login succeeds', function () { pm.response.to.have.status(201); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "REPORT API 2 - Treat non-conformity with REMAKE",
+          "description": "Report capture 2. Run the REMAKE disposition request and capture the completed disposition, unit transition to PENDING and history event. REMAKE does not require a second approval call in the current API.",
+          "item": [
+            {
+              "name": "Request REMAKE disposition",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"type\": \"REMAKE\",\n  \"reason\": \"Dimension defect requires refabrication\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": "{{baseUrl}}/quality/{{qualityUnitId2}}/disposition",
+                "description": "Create the REMAKE disposition request."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('REMAKE disposition is recorded', function () { pm.response.to.have.status(201); });",
+                      "pm.environment.set('dispositionId', pm.response.json().disposition.id);"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
