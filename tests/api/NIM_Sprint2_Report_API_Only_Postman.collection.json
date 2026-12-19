@@ -1,0 +1,86 @@
+{
+  "info": {
+    "_postman_id": "c7e3a101-9d6b-4b01-9011-000000000002",
+    "name": "NIM Report API - Sprint 2 - Only Two Captures",
+    "description": "Only the two API scenarios selected for the Sprint 2 report. The environment must contain an existing offer with imported pieces and a valid session.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "SETUP - Admin login (not a report capture)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{adminUsername}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/auth/login",
+        "description": "Authentication setup only. Do not capture this request in the report."
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Admin setup login succeeds', function () { pm.response.to.have.status(201); });"] } }]
+    },
+    {
+      "name": "REPORT API 1 - Optimize faconnage",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"profiles\": [\n    {\n      \"profile\": \"{{sprintProfile}}\",\n      \"kerfMm\": 3,\n      \"rawLengths\": [{ \"lengthMm\": 6000 }]\n    }\n  ]\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/offers/{{sprint2OfferId}}/faconnage/optimize",
+        "description": "Capture the optimization response with the plan, proposals, exact quantities, material indicators and HiGHS diagnostics."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Optimization creates a draft plan', function () { pm.response.to.have.status(201); });",
+              "const optimization = pm.response.json().optimization;",
+              "pm.environment.set('sprint2PlanId', optimization.plan.id);",
+              "pm.environment.set('sprint2ProposalId', optimization.proposals[0].id);",
+              "pm.test('Six proposals are returned', function () { pm.expect(optimization.proposals.length).to.eql(6); });",
+              "pm.test('Solver diagnostics are persisted', function () { pm.expect(optimization.profiles[0].diagnostics).to.be.an('object'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "REPORT API 2 - Validate one cutting proposal",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"proposalIds\": [\"{{sprint2ProposalId}}\"]\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/offers/{{sprint2OfferId}}/faconnage/plans/{{sprint2PlanId}}/validate",
+        "description": "Capture the selective validation response. A second manual call with the same proposal may be captured separately as the expected HTTP 409 protection, but it is not a third report scenario."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Selected proposal is validated', function () { pm.response.to.have.status(201); });",
+              "const plan = pm.response.json().plan;",
+              "pm.expect(['PARTIALLY_VALIDATED', 'VALIDATED']).to.include(plan.status);"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
